@@ -1,0 +1,14 @@
+# OS and editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+
+# Never any environment or secret files in a docs repo
+.env*
+*.pem
+*.key
+
+# Local scratch
+_scratch/
+node_modules/

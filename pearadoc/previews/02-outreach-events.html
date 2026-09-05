@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outreach Events (mockup)</title>
+<style>
+  :root {
+    --background:#f9fafb; --surface:#ffffff; --surface-raised:#f3f4f6;
+    --edge:#e5e7eb; --edge-strong:#d1d5dc; --foreground:#111827;
+    --muted:#4a5565; --subtle:#6a7282; --faint:#99a1af;
+    --p-green:#5ABF34; --p-dark:#3D5B25; --p-gold:#E2A215;
+    --p-green-light:#eaf7e2; --p-gold-light:#fdf4dc; --amber-ink:#78350f;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--background); color:var(--foreground);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  header { border-bottom:1px solid var(--edge); background:var(--surface); }
+  .header-top { max-width:1024px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; }
+  .logo { font-size:18px; font-weight:700; color:var(--p-dark); }
+  .logo .gold { color:var(--p-gold); }
+  .header-right { display:flex; align-items:center; gap:14px; }
+  .username { font-size:14px; color:var(--subtle); }
+  .icon-btn { width:32px; height:32px; border-radius:999px; border:1px solid var(--edge); background:var(--surface); display:flex; align-items:center; justify-content:center; color:var(--subtle); }
+  .logout { font-size:13px; color:var(--muted); background:var(--surface-raised); border-radius:999px; padding:6px 12px; }
+  nav { max-width:1024px; margin:0 auto; padding:0 8px; }
+  .navlinks { display:flex; flex-wrap:wrap; align-items:center; gap:4px; padding-bottom:8px; }
+  .navlink { border-radius:999px; padding:8px 16px; font-size:14px; font-weight:500; color:var(--muted); white-space:nowrap; }
+  .navlink.active { background:var(--p-dark); color:#fff; }
+  .searchwrap { flex:1; min-width:160px; max-width:280px; margin-left:8px; }
+  .searchinput { width:100%; border:1px solid var(--edge-strong); background:var(--surface); border-radius:999px; padding:8px 16px; font-size:14px; color:var(--faint); }
+  main { max-width:1024px; margin:0 auto; padding:24px 16px 48px; }
+  .page-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
+  h1 { font-size:20px; font-weight:700; margin:0; }
+  .head-actions { display:flex; align-items:center; gap:8px; }
+  .btn-add { background:var(--p-dark); color:#fff; border-radius:999px; padding:8px 16px; font-size:14px; font-weight:500; white-space:nowrap; }
+  .help-btn { width:28px; height:28px; border-radius:999px; border:1px solid var(--edge-strong); color:var(--subtle); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; }
+
+  .chiprows { margin-bottom:12px; display:flex; flex-direction:column; gap:8px; }
+  .chiprow { display:flex; align-items:center; gap:8px; }
+  .chiprow-label { width:64px; flex-shrink:0; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.04em; color:var(--faint); }
+  .chiprow-scroll { display:flex; gap:6px; overflow-x:auto; padding-bottom:2px; }
+  .fchip { flex-shrink:0; border-radius:999px; padding:6px 12px; font-size:12px; font-weight:500; white-space:nowrap; }
+  .fchip.active { background:var(--p-dark); color:#fff; }
+  .fchip.inactive { border:1px solid var(--edge); background:var(--surface); color:var(--muted); }
+  .fchip .n { opacity:.6; margin-left:4px; }
+  .fchip.active .n { color:rgba(255,255,255,.7); }
+
+  .summary { margin:0 0 12px; font-size:14px; color:var(--muted); }
+  .summary .clear { margin-left:8px; font-weight:600; color:var(--p-dark); text-decoration:underline; }
+
+  .year-head { font-size:14px; font-weight:600; color:var(--subtle); margin:0 0 8px; }
+  ul.cards { list-style:none; margin:0 0 24px; padding:0; display:flex; flex-direction:column; gap:8px; }
+  .card { border:1px solid var(--edge); background:var(--surface); border-radius:12px; padding:16px; }
+  .row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .ename { font-weight:600; color:var(--foreground); }
+  .cchip { display:inline-block; border-radius:999px; padding:2px 8px; font-size:12px; font-weight:500; white-space:nowrap; }
+  .cchip.general { background:var(--p-green-light); color:var(--p-dark); }
+  .cchip.specific { background:var(--p-gold-light); color:var(--amber-ink); }
+  .legacy { display:inline-block; border-radius:999px; border:1px solid var(--edge-strong); padding:2px 8px; font-size:12px; color:var(--subtle); }
+  .edit-btn { border-radius:999px; padding:4px 10px; font-size:12px; font-weight:500; color:var(--subtle); }
+  .meta { margin-top:6px; display:flex; flex-wrap:wrap; gap:16px; font-size:12px; color:var(--subtle); }
+  .retro { margin-top:10px; }
+  .retro summary { cursor:pointer; font-size:13px; font-weight:600; color:var(--p-dark); }
+  .retro-body { margin-top:8px; display:flex; flex-direction:column; gap:8px; }
+  .retro-label { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.04em; color:var(--subtle); }
+  .retro-text { margin:2px 0 0; font-size:13px; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-top">
+    <span class="logo">The <span class="gold">Pearadoc</span></span>
+    <div class="header-right">
+      <span class="username">gwcarver</span>
+      <span class="icon-btn">&#9788;</span>
+      <span class="logout">Log out</span>
+    </div>
+  </div>
+  <nav>
+    <div class="navlinks">
+      <span class="navlink">Dashboard</span>
+      <span class="navlink">Impact Library</span>
+      <span class="navlink active">Events</span>
+      <span class="navlink">Series</span>
+      <span class="navlink">Teams Assisted</span>
+      <span class="navlink">Robots</span>
+      <div class="searchwrap"><div class="searchinput">Search the Pearadoc</div></div>
+    </div>
+  </nav>
+</header>
+<main>
+  <div class="page-head">
+    <h1>Events</h1>
+    <div class="head-actions">
+      <span class="btn-add">Add event</span>
+      <span class="help-btn">?</span>
+    </div>
+  </div>
+
+  <div class="chiprows">
+    <div class="chiprow">
+      <span class="chiprow-label">General</span>
+      <div class="chiprow-scroll">
+        <span class="fchip active">Demo<span class="n">6</span></span>
+        <span class="fchip inactive">Parade<span class="n">3</span></span>
+        <span class="fchip inactive">Sponsor visit<span class="n">4</span></span>
+        <span class="fchip inactive">Classroom visit<span class="n">5</span></span>
+        <span class="fchip inactive">Community event<span class="n">2</span></span>
+      </div>
+    </div>
+    <div class="chiprow">
+      <span class="chiprow-label">Specific</span>
+      <div class="chiprow-scroll">
+        <span class="fchip inactive">STEM night<span class="n">4</span></span>
+        <span class="fchip inactive">Library demo<span class="n">3</span></span>
+        <span class="fchip inactive">Open house<span class="n">2</span></span>
+      </div>
+    </div>
+    <div class="chiprow">
+      <span class="chiprow-label">Series</span>
+      <div class="chiprow-scroll">
+        <span class="fchip inactive">Sample Library Demo<span class="n">3</span></span>
+        <span class="fchip inactive">Demo Parade<span class="n">2</span></span>
+      </div>
+    </div>
+  </div>
+
+  <p class="summary">4 events shown, 16 hidden by this filter.<span class="clear">Clear</span></p>
+
+  <h2 class="year-head">2026</h2>
+  <ul class="cards">
+    <li class="card">
+      <div class="row">
+        <span class="ename">Sample Library Demo Night</span>
+        <span class="cchip general">Demo</span>
+        <span class="cchip specific">Library demo</span>
+        <span class="edit-btn">Edit</span>
+      </div>
+      <div class="meta">
+        <span>Sep 12</span>
+        <span>Placeholder Public Library</span>
+        <span>140 attendees</span>
+        <span>9 Pearadox members</span>
+      </div>
+      <details class="retro" open>
+        <summary>Retrospective</summary>
+        <div class="retro-body">
+          <div>
+            <div class="retro-label">What went well</div>
+            <p class="retro-text">Kids lined up for the drivetrain demo the whole two hours; brought two robots this time so nobody waited long.</p>
+          </div>
+          <div>
+            <div class="retro-label">What went poorly</div>
+            <p class="retro-text">Parking lot was smaller than expected, ran a shuttle from the overflow lot.</p>
+          </div>
+        </div>
+      </details>
+    </li>
+    <li class="card">
+      <div class="row">
+        <span class="ename">Demo Parade</span>
+        <span class="cchip general">Parade</span>
+        <span class="edit-btn">Edit</span>
+      </div>
+      <div class="meta">
+        <span>Nov 2</span>
+        <span>2 days</span>
+        <span>Downtown Placeholder</span>
+        <span>18 Pearadox members</span>
+      </div>
+    </li>
+  </ul>
+
+  <h2 class="year-head">2025</h2>
+  <ul class="cards">
+    <li class="card">
+      <div class="row">
+        <span class="ename">Example Elementary Classroom Visit</span>
+        <span class="cchip general">Classroom visit</span>
+        <span class="legacy">Legacy record</span>
+        <span class="edit-btn">Edit</span>
+      </div>
+      <div class="meta">
+        <span>Feb 20</span>
+        <span>Example Elementary</span>
+        <span>60 attendees</span>
+      </div>
+    </li>
+    <li class="card">
+      <div class="row">
+        <span class="ename">Placeholder Foundation Open House</span>
+        <span class="cchip general">Sponsor visit</span>
+        <span class="cchip specific">Open house</span>
+        <span class="edit-btn">Edit</span>
+      </div>
+      <div class="meta">
+        <span>Oct 4</span>
+        <span>Placeholder Foundation HQ</span>
+        <span>30 attendees</span>
+        <span>6 Pearadox members</span>
+      </div>
+      <details class="retro">
+        <summary>Retrospective</summary>
+      </details>
+    </li>
+  </ul>
+</main>
+</body>
+</html>

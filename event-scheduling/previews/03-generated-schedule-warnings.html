@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Competition Scheduler mockup: generation results</title>
+<style>
+  :root {
+    --p-green: #5ABF34;
+    --p-dark: #3D5B25;
+    --p-gold: #E2A215;
+    --p-green-light: #eaf7e2;
+    --p-gold-light: #fdf4dc;
+    --bg: #f9fafb;
+    --fg: #171717;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+    --red-50: #fef2f2;
+    --red-200: #fecaca;
+    --red-700: #b91c1c;
+    --red-800: #991b1b;
+    --red-900: #7f1d1d;
+    --amber-50: #fffbeb;
+    --amber-200: #fde68a;
+    --amber-800: #92400e;
+    --amber-900: #78350f;
+    --green-200: #bbf7d0;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+  }
+  .nav {
+    background: var(--p-dark); color: #fff;
+    display: flex; align-items: center; gap: 16px;
+    padding: 8px 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+  .brand .dot { width: 12px; height: 12px; border-radius: 2px; background: var(--p-green); display: inline-block; }
+  .nav a { color: #fff; text-decoration: none; font-size: 13px; }
+  .nav .links { display: flex; gap: 12px; }
+  .nav .right { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 13px; }
+  .nav .user { color: rgba(255,255,255,0.7); }
+  .nav .logout { border: 1px solid rgba(255,255,255,0.3); border-radius: 6px; padding: 5px 10px; }
+  main { max-width: 1280px; margin: 0 auto; padding: 12px 16px; }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .toolbar h1 { font-size: 19px; font-weight: 700; color: var(--p-dark); margin: 0; }
+  .pill { background: var(--gray-200); border-radius: 999px; padding: 1px 8px; font-size: 11px; color: var(--gray-700); }
+  .btns { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn { border-radius: 6px; padding: 6px 12px; font-size: 13px; border: 1px solid var(--gray-300); background: #fff; color: var(--fg); text-decoration: none; }
+  .btn-green { background: var(--p-green); border-color: var(--p-green); color: #fff; font-weight: 600; box-shadow: 0 0 0 3px rgba(90,191,52,0.25); }
+  .btn-dark { background: var(--p-dark); border-color: var(--p-dark); color: #fff; font-weight: 600; }
+
+  .toast { display: flex; align-items: center; gap: 8px; background: var(--p-green-light); border: 1px solid var(--green-200); color: var(--p-dark); border-radius: 8px; padding: 9px 14px; font-size: 13px; font-weight: 600; margin-bottom: 14px; }
+  .toast .ok { width: 18px; height: 18px; border-radius: 50%; background: var(--p-green); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
+
+  .summary-grid { display: grid; grid-template-columns: 1.1fr 1.1fr 1fr; gap: 14px; align-items: start; }
+  .panel { border: 1px solid var(--gray-200); background: #fff; border-radius: 10px; padding: 14px; }
+  .panel-err { border-top: 4px solid var(--red-700); }
+  .panel-warn { border-top: 4px solid var(--p-gold); }
+  .panel h2 { font-size: 14px; margin: 0 0 10px; color: var(--gray-900); display: flex; align-items: center; gap: 8px; }
+  .count-badge { border-radius: 999px; padding: 1px 9px; font-size: 12px; font-weight: 700; }
+  .count-badge.err { background: var(--red-50); color: var(--red-800); }
+  .count-badge.warn { background: var(--amber-50); color: var(--amber-800); }
+  ul.f { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  ul.f li { border-radius: 6px; padding: 7px 9px; font-size: 12px; line-height: 1.4; }
+  li.err { background: var(--red-50); color: var(--red-900); }
+  li.warn { background: var(--amber-50); color: var(--amber-800); }
+
+  .side-stack { display: flex; flex-direction: column; gap: 14px; }
+  table.shifts { width: 100%; font-size: 12px; border-collapse: collapse; }
+  table.shifts th { text-align: left; color: var(--gray-500); font-weight: 500; padding: 3px 4px 5px; }
+  table.shifts td { padding: 3px 4px; border-top: 1px solid var(--gray-100); }
+
+  .bars { display: flex; flex-direction: column; gap: 10px; font-size: 12px; }
+  .bar-row .lbl { display: flex; justify-content: space-between; color: var(--gray-700); margin-bottom: 3px; }
+  .bar-track { position: relative; height: 8px; border-radius: 5px; background: var(--gray-100); overflow: hidden; }
+  .bar-fill { position: absolute; top: 0; left: 0; bottom: 0; background: var(--p-green); border-radius: 5px; }
+  .bar-target { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--gray-700); }
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <span class="brand"><span class="dot"></span>Pearadox Schedule</span>
+    <span class="links"><a href="#">Events</a><a href="#">Roster</a></span>
+    <span class="right"><span class="user">rfranklin</span><span class="logout">Log out</span></span>
+  </nav>
+  <main>
+    <div class="toolbar">
+      <h1>Example Regional</h1>
+      <span class="pill">draft</span>
+      <div class="btns">
+        <a class="btn" href="#">Days &amp; setup</a>
+        <a class="btn" href="#">Roster &amp; roles</a>
+        <a class="btn btn-green" href="#">Generate</a>
+        <a class="btn" href="#">Clear generated</a>
+        <a class="btn btn-dark" href="#">Publish</a>
+      </div>
+    </div>
+
+    <div class="toast"><span class="ok">&#10003;</span> Draft generated for both days. Review the findings below, then touch up the grid.</div>
+
+    <div class="summary-grid">
+      <div class="panel panel-err">
+        <h2>Errors <span class="count-badge err">1</span></h2>
+        <ul class="f">
+          <li class="err">George Washington Carver is in Pit Crew + Scout at once (Day 1, 10:00 AM). Publishing is blocked until this clears.</li>
+        </ul>
+      </div>
+
+      <div class="panel panel-warn">
+        <h2>Warnings <span class="count-badge warn">6</span></h2>
+        <ul class="f">
+          <li class="warn">Scout below capacity on Day 1 (2 slots) [best effort]</li>
+          <li class="warn">Media below capacity on Day 1 (1 slot)</li>
+          <li class="warn">Grace Hopper has no scouting shift yet</li>
+          <li class="warn">Guion Bluford has only 15% free time (overscheduled)</li>
+          <li class="warn">Ada Lovelace is scheduled while unavailable (Day 1, 11:00 AM-12:00 PM)</li>
+          <li class="warn">Pit Crew has a half-filled pair on Day 2 (2 slots)</li>
+        </ul>
+      </div>
+
+      <div class="side-stack">
+        <div class="panel">
+          <h2>Shift counter</h2>
+          <table class="shifts">
+            <thead><tr><th>Person</th><th>Shifts</th><th>%</th><th>Scout</th></tr></thead>
+            <tbody>
+              <tr><td>Nikola Tesla</td><td>8/8</td><td>100%</td><td></td></tr>
+              <tr><td>George Washington Carver</td><td>8/8</td><td>100%</td><td>&#10003;</td></tr>
+              <tr><td>Grace Hopper</td><td>7/8</td><td>88%</td><td>&mdash;</td></tr>
+              <tr><td>Katherine Johnson</td><td>6/8</td><td>75%</td><td>&#10003;</td></tr>
+              <tr><td>Ada Lovelace</td><td>6/8</td><td>75%</td><td></td></tr>
+              <tr><td>Mae Jemison</td><td>3/8</td><td>38%</td><td>&#10003;</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel">
+          <h2>Role shares (actual vs target)</h2>
+          <div class="bars">
+            <div class="bar-row">
+              <div class="lbl"><span>Scout &middot; Katherine Johnson</span><span>38% / 40%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:38%"></div><div class="bar-target" style="left:40%"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="lbl"><span>Scout &middot; Mae Jemison</span><span>19% / 30%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:19%"></div><div class="bar-target" style="left:30%"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="lbl"><span>Scout &middot; Guion Bluford</span><span>25% / 20%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:25%"></div><div class="bar-target" style="left:20%"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="lbl"><span>Pit Crew &middot; Rosalind Franklin</span><span>62% / 50%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:62%"></div><div class="bar-target" style="left:50%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:14px;">
+      <h2>Coverage by role, both days</h2>
+      <div class="bars" style="display:grid; grid-template-columns: repeat(5, 1fr); gap:16px;">
+        <div class="bar-row">
+          <div class="lbl"><span>Pit Boss</span><span>100%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="lbl"><span>Pit Crew</span><span>75%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:75%; background: var(--p-gold);"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="lbl"><span>Scout</span><span>88%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:88%; background: var(--p-gold);"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="lbl"><span>Drive Team</span><span>100%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="lbl"><span>Media</span><span>88%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:88%; background: var(--p-gold);"></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

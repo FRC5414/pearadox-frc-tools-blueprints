@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mockup: Attendance and Hours Page</title>
+<style>
+  :root {
+    --background:#f9fafb; --surface:#ffffff;
+    --edge:#e5e7eb;
+    --foreground:#111827; --header:#3D5B25; --p-green:#5ABF34; --p-dark:#3D5B25; --p-green-light:#eaf7e2;
+    --red-50:#fef2f2; --amber-50:#fffbeb;
+    --purple-100:#f3e8ff; --purple-700:#7e22ce;
+    --gray-50:#f9fafb; --gray-100:#f3f4f6; --gray-200:#e5e7eb; --gray-300:#d1d5db; --gray-400:#9ca3af; --gray-500:#6b7280; --gray-600:#4b5563; --gray-700:#374151; --gray-900:#111827;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--background); color:var(--foreground);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size:14px; }
+  svg { display:block; }
+  .shell { display:flex; flex-direction:column; min-height:100vh; }
+  .topbar { background:var(--header); height:48px; flex-shrink:0; display:flex; align-items:center; justify-content:space-between; padding:0 16px; }
+  .topbar-left, .topbar-right { display:flex; align-items:center; gap:12px; }
+  .brand { color:#fff; font-weight:700; font-size:14px; }
+  .role-tag { color:rgba(255,255,255,.5); font-size:13px; }
+  .user-name { color:rgba(255,255,255,.6); font-size:13px; }
+  .logout { color:rgba(255,255,255,.7); font-size:13px; }
+  .body-row { display:flex; flex:1; }
+  .sidebar { width:208px; flex-shrink:0; background:var(--surface); border-right:1px solid var(--edge); padding:16px 12px; }
+  .nav-list { display:flex; flex-direction:column; gap:2px; }
+  .nav-item { display:flex; align-items:center; gap:8px; padding:8px 12px; border-radius:8px; font-size:14px; font-weight:500; color:#4a5565; text-decoration:none; }
+  .nav-item.active { background:rgba(90,191,52,.15); color:var(--p-dark); }
+  .nav-item svg { width:16px; height:16px; flex-shrink:0; }
+  .main { flex:1; min-width:0; background:var(--background); }
+  .container { max-width:640px; margin:0 auto; padding:24px 16px; display:flex; flex-direction:column; gap:16px; }
+
+  .h1 { font-size:19px; font-weight:700; color:var(--gray-900); margin:0; }
+  .sub { font-size:13px; color:var(--gray-500); margin:4px 0 0; }
+  .info-box { margin-top:10px; font-size:13px; color:var(--gray-600); background:var(--gray-50); border:1px solid var(--gray-200); border-radius:8px; padding:10px 12px; }
+  .info-box .toggle { font-weight:500; color:var(--gray-700); }
+
+  .stat-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .stat-card { background:var(--surface); border:1px solid var(--gray-200); border-radius:12px; padding:14px; }
+  .stat-label { font-size:12px; color:var(--gray-500); margin:0; }
+  .stat-value { font-size:26px; font-weight:700; color:var(--gray-900); margin:4px 0 0; }
+  .stat-note { font-size:11.5px; color:var(--gray-400); margin:3px 0 0; }
+
+  .mentoring-note { font-size:12px; color:var(--gray-500); margin:0; }
+
+  .filters { display:flex; flex-wrap:wrap; gap:16px; }
+  .filter { display:flex; align-items:center; gap:7px; font-size:12px; color:var(--gray-600); }
+  .checkbox { width:14px; height:14px; border:1px solid var(--gray-300); border-radius:3px; background:#fff; flex-shrink:0; }
+  .checkbox.checked { background:var(--p-dark); border-color:var(--p-dark); position:relative; }
+
+  .table-wrap { border:1px solid var(--gray-200); border-radius:12px; overflow:hidden; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  thead { background:var(--gray-50); }
+  th { text-align:left; padding:10px 12px; font-weight:500; color:var(--gray-500); white-space:nowrap; }
+  th.r { text-align:right; }
+  td { padding:8px 12px; color:var(--gray-700); white-space:nowrap; border-top:1px solid var(--gray-100); }
+  td.r { text-align:right; }
+  tr.missed td { background:var(--red-50); }
+  tr.partial td { background:#fefce8; }
+  .comp-tag { margin-left:6px; display:inline-block; padding:1px 6px; border-radius:4px; font-size:10px; font-weight:500; background:var(--purple-100); color:var(--purple-700); }
+  .muted-cell { color:var(--gray-400); }
+
+  .hours-card { background:var(--surface); border:1px solid var(--gray-200); border-radius:12px; padding:20px; }
+  .hours-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+  .hours-title { font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:.03em; color:var(--gray-700); margin:0; }
+  .hours-link { font-size:12px; font-weight:500; color:var(--p-dark); }
+  .hours-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .hours-tile { background:var(--gray-50); border-radius:8px; padding:12px; }
+  .hours-tile-label { font-size:12px; color:var(--gray-500); margin:0 0 4px; }
+  .hours-tile-value { font-size:24px; font-weight:700; color:var(--gray-900); margin:0; }
+  .hours-tile-note { font-size:11.5px; color:var(--gray-400); margin:2px 0 0; }
+  .pending-note { font-size:11.5px; color:#d97706; margin:2px 0 0; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <div class="topbar-left">
+      <span class="brand">Pearadox 5414</span>
+      <span class="role-tag">Member Portal</span>
+    </div>
+    <div class="topbar-right">
+      <span class="user-name">Grace Hopper</span>
+      <span class="logout">Log out</span>
+    </div>
+  </div>
+  <div class="body-row">
+    <div class="sidebar">
+      <div class="nav-list">
+        <a class="nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>Home</a>
+        <a class="nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>To Do</a>
+        <a class="nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>Training</a>
+        <a class="nav-item active" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Attendance</a>
+        <a class="nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>TIGERs/Mentoring hours</a>
+        <a class="nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>Schedule</a>
+        <a class="nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996 .608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Settings</a>
+      </div>
+    </div>
+    <div class="main">
+      <div class="container">
+
+        <div>
+          <h1 class="h1">Attendance</h1>
+          <p class="sub">Hours from kiosk sign-ins, by season.</p>
+          <div class="info-box"><span class="toggle">How are my hours counted?</span></div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <p class="stat-label">Total Hours</p>
+            <p class="stat-value">86h</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Offseason Hours</p>
+            <p class="stat-value">14h</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Comp Eligible Hours</p>
+            <p class="stat-value">61h</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Comp %</p>
+            <p class="stat-value">88%</p>
+            <p class="stat-note">of 69h possible</p>
+          </div>
+        </div>
+
+        <p class="mentoring-note">Plus 6h scanned at mentoring events here (tracked separately from meeting hours). A mentor checks those before they count, and they show up on your TIGERs/Mentoring hours page once approved.</p>
+
+        <div class="filters">
+          <label class="filter"><span class="checkbox"></span>Show missed meetings</label>
+          <label class="filter"><span class="checkbox checked"></span>Include non-scheduled meetings</label>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th class="r">Scheduled</th>
+                <th>Sign In</th>
+                <th>Sign Out</th>
+                <th class="r">Hours</th>
+                <th class="r">Credited</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Sep 4</td>
+                <td class="r">3.0h</td>
+                <td>3:45 PM</td>
+                <td>7:02 PM</td>
+                <td class="r">3.3h</td>
+                <td class="r">3.0h</td>
+              </tr>
+              <tr class="partial">
+                <td>Sep 6<span class="comp-tag">Comp</span></td>
+                <td class="r">6.0h</td>
+                <td>9:10 AM</td>
+                <td>1:40 PM</td>
+                <td class="r">4.5h</td>
+                <td class="r">4.5h</td>
+              </tr>
+              <tr class="missed">
+                <td>Sep 9</td>
+                <td class="r">3.0h</td>
+                <td class="muted-cell">--</td>
+                <td class="muted-cell">--</td>
+                <td class="muted-cell r">--</td>
+                <td class="muted-cell r">--</td>
+              </tr>
+              <tr>
+                <td>Sep 11</td>
+                <td class="r">3.0h</td>
+                <td>3:50 PM</td>
+                <td>7:05 PM</td>
+                <td class="r">3.3h</td>
+                <td class="r">3.0h</td>
+              </tr>
+              <tr>
+                <td>Sep 13<span class="comp-tag">Comp</span></td>
+                <td class="r">8.0h</td>
+                <td>8:02 AM</td>
+                <td>4:15 PM</td>
+                <td class="r">8.2h</td>
+                <td class="r">8.0h</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="hours-card">
+          <div class="hours-head">
+            <p class="hours-title">Community Hours</p>
+            <span class="hours-link">Log hours &rarr;</span>
+          </div>
+          <div class="hours-grid">
+            <div class="hours-tile">
+              <p class="hours-tile-label">TIGERs Events</p>
+              <p class="hours-tile-value">9</p>
+              <p class="hours-tile-note">verified of 11 submitted</p>
+              <p class="pending-note">2 pending review</p>
+            </div>
+            <div class="hours-tile">
+              <p class="hours-tile-label">Mentoring Hours</p>
+              <p class="hours-tile-value">6</p>
+              <p class="hours-tile-note">verified of 6 submitted</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

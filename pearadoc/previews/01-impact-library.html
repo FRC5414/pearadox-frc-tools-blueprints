@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impact Library (mockup)</title>
+<style>
+  :root {
+    --background:#f9fafb; --surface:#ffffff; --surface-raised:#f3f4f6;
+    --edge:#e5e7eb; --edge-strong:#d1d5dc; --foreground:#111827;
+    --muted:#4a5565; --subtle:#6a7282; --faint:#99a1af;
+    --p-green:#5ABF34; --p-dark:#3D5B25; --p-gold:#E2A215;
+    --p-green-light:#eaf7e2; --p-gold-light:#fdf4dc;
+    --blue-bg:#eff6ff; --blue-text:#1e40af;
+    --amber-bg:#fffbeb; --amber-text:#92400e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; background:var(--background); color:var(--foreground);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  header { border-bottom:1px solid var(--edge); background:var(--surface); }
+  .header-top { max-width:1024px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; }
+  .logo { font-size:18px; font-weight:700; color:var(--p-dark); text-decoration:none; }
+  .logo .gold { color:var(--p-gold); }
+  .header-right { display:flex; align-items:center; gap:14px; }
+  .username { font-size:14px; color:var(--subtle); }
+  .icon-btn { width:32px; height:32px; border-radius:999px; border:1px solid var(--edge); background:var(--surface); display:flex; align-items:center; justify-content:center; color:var(--subtle); }
+  .logout { font-size:13px; color:var(--muted); background:var(--surface-raised); border-radius:999px; padding:6px 12px; }
+  nav { max-width:1024px; margin:0 auto; padding:0 8px; }
+  .navlinks { display:flex; flex-wrap:wrap; align-items:center; gap:4px; padding-bottom:8px; }
+  .navlink { border-radius:999px; padding:8px 16px; font-size:14px; font-weight:500; color:var(--muted); text-decoration:none; white-space:nowrap; }
+  .navlink.active { background:var(--p-dark); color:#fff; }
+  .searchwrap { flex:1; min-width:160px; max-width:280px; margin-left:8px; }
+  .searchinput { width:100%; border:1px solid var(--edge-strong); background:var(--surface); border-radius:999px; padding:8px 16px; font-size:14px; color:var(--faint); }
+  main { max-width:1024px; margin:0 auto; padding:24px 16px 48px; }
+  .page-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
+  h1 { font-size:20px; font-weight:700; margin:0; }
+  .head-actions { display:flex; align-items:center; gap:8px; }
+  .btn-add { background:var(--p-dark); color:#fff; border-radius:999px; padding:8px 16px; font-size:14px; font-weight:500; white-space:nowrap; }
+  .help-btn { width:28px; height:28px; border-radius:999px; border:1px solid var(--edge-strong); color:var(--subtle); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
+  .chip { border-radius:999px; padding:6px 12px; font-size:14px; font-weight:500; }
+  .chip.active { background:var(--p-dark); color:#fff; }
+  .chip.inactive { background:var(--surface); border:1px solid var(--edge); color:var(--muted); }
+  ul.cards { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+  .card { border:1px solid var(--edge); background:var(--surface); border-radius:12px; padding:16px; }
+  .row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .doc-name { font-weight:600; color:var(--p-dark); text-decoration:underline; text-decoration-color:var(--p-green); text-underline-offset:2px; }
+  .badge { display:inline-block; border-radius:999px; padding:2px 8px; font-size:12px; font-weight:500; white-space:nowrap; }
+  .b-evergreen { background:var(--p-green-light); color:var(--p-dark); }
+  .b-current { background:var(--blue-bg); color:var(--blue-text); }
+  .b-needs { background:var(--amber-bg); color:var(--amber-text); }
+  .b-planned { border:1px solid var(--edge-strong); color:var(--muted); }
+  .b-archived { background:var(--surface-raised); color:var(--subtle); }
+  .b-video { background:var(--surface-raised); color:var(--muted); }
+  .edit-btn { border-radius:999px; padding:4px 10px; font-size:12px; font-weight:500; color:var(--subtle); background:transparent; }
+  .desc { margin:6px 0 0; font-size:14px; color:var(--muted); }
+  .meta { margin-top:6px; display:flex; flex-wrap:wrap; gap:16px; font-size:12px; color:var(--subtle); }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-top">
+    <span class="logo">The <span class="gold">Pearadoc</span></span>
+    <div class="header-right">
+      <span class="username">rfranklin</span>
+      <span class="icon-btn">&#9788;</span>
+      <span class="logout">Log out</span>
+    </div>
+  </div>
+  <nav>
+    <div class="navlinks">
+      <span class="navlink">Dashboard</span>
+      <span class="navlink active">Impact Library</span>
+      <span class="navlink">Events</span>
+      <span class="navlink">Series</span>
+      <span class="navlink">Teams Assisted</span>
+      <span class="navlink">Robots</span>
+      <div class="searchwrap"><div class="searchinput">Search the Pearadoc</div></div>
+    </div>
+  </nav>
+</header>
+<main>
+  <div class="page-head">
+    <h1>Impact Library</h1>
+    <div class="head-actions">
+      <span class="btn-add">Add document</span>
+      <span class="help-btn">?</span>
+    </div>
+  </div>
+
+  <div class="chips">
+    <span class="chip active">All (12)</span>
+    <span class="chip inactive">Evergreen (4)</span>
+    <span class="chip inactive">Current (3)</span>
+    <span class="chip inactive">Needs update (2)</span>
+    <span class="chip inactive">Planned (2)</span>
+    <span class="chip inactive">Archived (1)</span>
+  </div>
+
+  <ul class="cards">
+    <li class="card">
+      <div class="row">
+        <span class="doc-name">Thank-you letter template</span>
+        <span class="badge b-evergreen">Evergreen</span>
+        <span class="edit-btn">Edit</span>
+      </div>
+      <p class="desc">Standard letter sent to sponsors and hosts after any outreach visit.</p>
+      <div class="meta"><span>By Ada Lovelace</span><span>Last updated: last spring</span></div>
+    </li>
+    <li class="card">
+      <div class="row">
+        <span class="doc-name">Season sponsor one-pager</span>
+        <span class="badge b-needs">Needs update</span>
+        <span class="edit-btn">Edit</span>
+      </div>
+      <p class="desc">One page summary of the team for new sponsor conversations.</p>
+      <div class="meta"><span>By Grace Hopper</span><span>Last updated: early fall</span></div>
+    </li>
+    <li class="card">
+      <div class="row">
+        <span class="doc-name">Impact award narrative</span>
+        <span class="badge b-current">Current</span>
+        <span class="badge b-video">Video</span>
+        <span class="edit-btn">Edit</span>
+      </div>
+      <p class="desc">The written submission and its companion video for this season's award.</p>
+      <div class="meta"><span>By Katherine Johnson</span><span>Last updated: two weeks ago</span></div>
+    </li>
+    <li class="card">
+      <div class="row">
+        <span class="doc-name">STEM night activity guide</span>
+        <span class="badge b-current">Current</span>
+        <span class="edit-btn">Edit</span>
+      </div>
+      <p class="desc">Step by step run sheet for the take-home robot demo activity.</p>
+      <div class="meta"><span>By Mae Jemison</span><span>Last updated: this fall</span></div>
+    </li>
+    <li class="card">
+      <div class="row">
+        <span class="doc-name">Elementary visit slide deck</span>
+        <span class="badge b-evergreen">Evergreen</span>
+        <span class="edit-btn">Edit</span>
+      </div>
+      <p class="desc">Reusable slides for classroom visits, swappable robot photos.</p>
+      <div class="meta"><span>By George Washington Carver</span><span>Last updated: last spring</span></div>
+    </li>
+    <li class="card">
+      <div class="row">
+        <span class="doc-name">Camp curriculum guide</span>
+        <span class="badge b-planned">Planned</span>
+        <span class="edit-btn">Edit</span>
+      </div>
+      <p class="desc">Not written yet: a week-long summer camp curriculum for younger students.</p>
+    </li>
+    <li class="card">
+      <div class="row">
+        <span class="doc-name">Old outreach flyer</span>
+        <span class="badge b-archived">Archived</span>
+        <span class="edit-btn">Edit</span>
+      </div>
+      <p class="desc">Superseded by the elementary visit slide deck.</p>
+      <div class="meta"><span>Last updated: two seasons ago</span></div>
+    </li>
+  </ul>
+</main>
+</body>
+</html>

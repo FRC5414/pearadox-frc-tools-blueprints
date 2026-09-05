@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Attendance kiosk: person action modal (mockup)</title>
+<style>
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+    --surface: #161616;
+    --surface-raised: #232323;
+    --edge: #2f2f2f;
+    --muted: #a3a3a3;
+    --faint: #6b6b6b;
+    --p-green: #5ABF34;
+    --p-gold: #E2A215;
+    --blue: #2563eb;
+    --red: #dc2626;
+    --amber: #f59e0b;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    width: 1280px; height: 800px; margin: 0; overflow: hidden;
+    background: var(--background); color: var(--foreground);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  main { display: flex; flex-direction: column; gap: 16px; height: 100%; padding: 16px; filter: brightness(0.5); }
+  .row { display: flex; flex: 1; min-height: 0; gap: 16px; }
+  .wall-wrap { flex: 3; min-height: 0; display: flex; flex-direction: column; gap: 16px; }
+  .toolbar { display: flex; align-items: center; gap: 8px; }
+  .search input { width: 100%; border-radius: 12px; border: 1px solid var(--edge); background: var(--surface); color: var(--foreground); padding: 8px 12px; font-size: 13px; }
+  .search { flex: 1; }
+  .sort-btn { flex-shrink: 0; border-radius: 12px; border: 1px solid var(--edge); background: var(--surface); color: var(--muted); padding: 8px 12px; font-size: 13px; }
+  .panel { border-radius: 16px; border: 1px solid var(--edge); background: var(--surface); display: flex; flex-direction: column; min-height: 0; }
+  .panel-students { flex: 3; }
+  .panel-staff { flex: 1; }
+  .panel-head { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--edge); padding: 8px 16px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  .count { font-size: 15px; color: var(--p-green); }
+  .tiles { flex: 1; min-height: 0; overflow: hidden; padding: 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 12px; align-content: start; }
+  .tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; border-radius: 12px; background: var(--surface-raised); padding: 12px; text-align: center; }
+  .ring-amber { box-shadow: 0 0 0 3px var(--amber); }
+  .avatar { width: 56px; height: 56px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 700; }
+  .avatar-student { background: rgba(90,191,52,0.2); color: var(--p-green); }
+  .avatar-staff { background: rgba(226,162,21,0.2); color: var(--p-gold); }
+  .tile-name { font-size: 13px; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .corner-badge { position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: white; background: var(--amber); }
+  aside { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+  .aside-head { display: flex; align-items: center; justify-content: space-between; }
+  .wordmark { font-size: 22px; font-weight: 700; }
+  .wordmark .pear { color: var(--p-green); }
+  .wordmark .adox { color: var(--p-gold); font-style: italic; }
+  .wordmark .suffix { font-size: 14px; font-weight: 600; color: var(--muted); margin-left: 4px; }
+  .head-btns { display: flex; align-items: center; gap: 2px; }
+  .head-btns button { border-radius: 8px; border: none; background: none; color: var(--faint); padding: 6px 8px; font-size: 11px; font-family: inherit; }
+  .device-label { margin-top: -6px; font-size: 11px; color: var(--faint); }
+  .scan-input { width: 100%; border-radius: 16px; border: 2px solid var(--edge); background: var(--surface); color: var(--foreground); padding: 18px 12px; text-align: center; font-size: 28px; font-weight: 600; letter-spacing: 0.05em; }
+  .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn-grid button { border: none; border-radius: 12px; padding: 16px; font-size: 17px; font-weight: 700; color: white; font-family: inherit; }
+  .btn-in { background: var(--p-green); }
+  .btn-out { background: var(--blue); }
+  .banner { min-height: 72px; border-radius: 16px; padding: 14px; text-align: center; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; color: var(--faint); }
+  .tabs { display: flex; gap: 4px; align-items: center; border-bottom: 1px solid var(--edge); font-size: 13px; font-weight: 600; }
+  .tabs button { border: none; background: none; padding: 8px 10px; font-family: inherit; font-size: 13px; font-weight: 600; }
+  .tab-active { color: var(--foreground); border-bottom: 2px solid var(--p-green); }
+  .tab-disabled { color: var(--faint); }
+  .present-count { margin-left: auto; padding: 0 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--p-green); }
+  .today-wrap { flex: 1; min-height: 0; overflow: hidden; border-radius: 12px; border: 1px solid var(--edge); }
+  table { width: 100%; border-collapse: collapse; text-align: left; font-size: 12px; }
+  thead { background: var(--surface); text-transform: uppercase; color: var(--faint); font-size: 10px; }
+  th, td { padding: 7px 10px; }
+  tbody tr { border-top: 1px solid var(--edge); }
+  .here-badge { margin-left: 6px; border-radius: 4px; background: rgba(90,191,52,0.15); color: var(--p-green); padding: 1px 5px; font-size: 10px; }
+
+  /* ---- Modal overlay ---- */
+  .overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 50; background: rgba(0,0,0,0.45); }
+  .modal { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 12px; border-radius: 16px; border: 1px solid var(--edge); background: var(--surface); padding: 24px; }
+  .modal h2 { margin: 0; text-align: center; font-size: 22px; font-weight: 700; }
+  .reqbox { border-radius: 12px; border: 1px solid var(--edge); background: var(--surface-raised); padding: 12px; }
+  .reqbox .heading { margin: 0 0 4px 0; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--amber); }
+  .reqbox ul { margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
+  .reqbox li { padding: 2px 0; }
+  .modal button { border: none; border-radius: 12px; padding: 16px; font-size: 17px; font-weight: 700; font-family: inherit; }
+  .modal-signout { background: var(--blue); color: white; }
+  .modal-clear { background: none; border: 2px solid rgba(220,38,38,0.6); color: #ef4444; padding: 14px; font-size: 16px; }
+  .modal-cancel { background: none; color: var(--faint); font-size: 13px; padding: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="row">
+    <div class="wall-wrap">
+      <div class="toolbar">
+        <div class="search"><input placeholder="Search name or ID" disabled></div>
+        <button class="sort-btn">Sort: Arrival</button>
+      </div>
+      <section class="panel panel-students">
+        <div class="panel-head"><span>Students</span><span class="count">9</span></div>
+        <div class="tiles">
+          <div class="tile"><div class="avatar avatar-student">AL</div><div class="tile-name">A. Lovelace</div></div>
+          <div class="tile ring-amber"><span class="corner-badge">2</span><div class="avatar avatar-student">GH</div><div class="tile-name">G. Hopper</div></div>
+          <div class="tile"><div class="avatar avatar-student">KJ</div><div class="tile-name">K. Johnson</div></div>
+          <div class="tile"><div class="avatar avatar-student">MJ</div><div class="tile-name">M. Jemison</div></div>
+          <div class="tile"><div class="avatar avatar-student">GC</div><div class="tile-name">G. Carver</div></div>
+          <div class="tile"><div class="avatar avatar-student">NT</div><div class="tile-name">N. Tesla</div></div>
+          <div class="tile"><div class="avatar avatar-student">AT</div><div class="tile-name">A. Turing</div></div>
+          <div class="tile"><div class="avatar avatar-student">HL</div><div class="tile-name">H. Lamarr</div></div>
+          <div class="tile"><div class="avatar avatar-student">CB</div><div class="tile-name">C. Babbage</div></div>
+        </div>
+      </section>
+      <section class="panel panel-staff">
+        <div class="panel-head"><span>Teachers / Mentors</span><span class="count">2</span></div>
+        <div class="tiles">
+          <div class="tile"><div class="avatar avatar-staff">RF</div><div class="tile-name">R. Franklin</div></div>
+          <div class="tile"><div class="avatar avatar-staff">GB</div><div class="tile-name">G. Bluford</div></div>
+        </div>
+      </section>
+    </div>
+    <aside>
+      <div class="aside-head">
+        <div class="wordmark"><span class="pear">pear</span><span class="adox">adox</span><span class="suffix">attendance</span></div>
+        <div class="head-btns">
+          <button>End meeting</button>
+          <button>Event mode</button>
+          <button>Test mode</button>
+          <button>Exit kiosk mode</button>
+        </div>
+      </div>
+      <p class="device-label">Shop kiosk</p>
+      <input class="scan-input" placeholder="Scan or type ID" disabled>
+      <div class="btn-grid">
+        <button class="btn-in">Sign In</button>
+        <button class="btn-out">Sign Out</button>
+      </div>
+      <div class="banner">.</div>
+      <nav class="tabs">
+        <button class="tab-active">Today</button>
+        <button class="tab-disabled" title="Coming soon">Leaderboard</button>
+        <span class="present-count">11 here now</span>
+      </nav>
+      <div class="today-wrap">
+        <table>
+          <thead><tr><th>Who</th><th>In</th><th>Out</th><th>Hours</th></tr></thead>
+          <tbody>
+            <tr><td>A. Lovelace<span class="here-badge">here</span></td><td>3:12 PM</td><td></td><td></td></tr>
+            <tr><td>G. Hopper<span class="here-badge">here</span></td><td>2:58 PM</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div class="overlay">
+  <div class="modal">
+    <h2>G. Hopper</h2>
+    <div class="reqbox">
+      <p class="heading">Still to do in the portal</p>
+      <ul>
+        <li>Team handbook acknowledgment</li>
+        <li>Registration form</li>
+      </ul>
+    </div>
+    <button class="modal-signout">Sign Out</button>
+    <button class="modal-clear">Clear (no credit)</button>
+    <button class="modal-cancel">Cancel</button>
+  </div>
+</div>
+</body>
+</html>

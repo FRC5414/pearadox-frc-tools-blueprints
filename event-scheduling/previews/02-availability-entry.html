@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Competition Scheduler mockup: availability entry</title>
+<style>
+  :root {
+    --p-green: #5ABF34;
+    --p-dark: #3D5B25;
+    --p-gold: #E2A215;
+    --p-green-light: #eaf7e2;
+    --p-gold-light: #fdf4dc;
+    --bg: #f9fafb;
+    --fg: #171717;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+    --amber-50: #fffbeb;
+    --amber-200: #fde68a;
+    --amber-300: #fcd34d;
+    --amber-800: #92400e;
+    --amber-900: #78350f;
+    --blue-50: #eff6ff;
+    --blue-700: #1d4ed8;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+  }
+  .nav {
+    background: var(--p-dark); color: #fff;
+    display: flex; align-items: center; gap: 16px;
+    padding: 8px 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+  .brand .dot { width: 12px; height: 12px; border-radius: 2px; background: var(--p-green); display: inline-block; }
+  .nav a { color: #fff; text-decoration: none; font-size: 13px; }
+  .nav .links { display: flex; gap: 12px; }
+  .nav .right { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 13px; }
+  .nav .user { color: rgba(255,255,255,0.7); }
+  .nav .logout { border: 1px solid rgba(255,255,255,0.3); border-radius: 6px; padding: 5px 10px; }
+  main { max-width: 1000px; margin: 0 auto; padding: 20px 16px; }
+  .head-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .head-row h1 { font-size: 21px; font-weight: 700; color: var(--p-dark); margin: 0; }
+  .head-row .evname { color: var(--gray-500); font-size: 13px; }
+  .head-row .back { margin-left: auto; border: 1px solid var(--gray-300); border-radius: 6px; padding: 6px 12px; font-size: 13px; background: #fff; }
+  p.intro { color: var(--gray-600); font-size: 13px; margin: 0 0 14px; }
+
+  .nudge { border: 1px solid var(--amber-200); background: var(--amber-50); border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; font-size: 13px; }
+  .nudge .top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .nudge .top strong { color: var(--amber-900); }
+  .nudge .copy { border: 1px solid var(--amber-300); border-radius: 6px; padding: 3px 8px; font-size: 12px; color: var(--amber-900); background: #fff; }
+  .nudge p { margin: 2px 0; color: var(--amber-800); font-size: 12px; }
+  .nudge .names { color: var(--amber-900); }
+
+  .form-card { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; align-items: end; border: 1px solid var(--gray-200); background: #fff; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+  .form-card label { font-size: 12px; color: var(--gray-700); grid-column: span 1; }
+  .form-card label.span2 { grid-column: span 2; }
+  .field { display: block; margin-top: 4px; width: 100%; border: 1px solid var(--gray-300); border-radius: 6px; padding: 7px 8px; font-size: 13px; background: #fff; color: var(--fg); }
+  .form-card button { background: var(--p-green); color: #fff; font-weight: 600; border: none; border-radius: 6px; padding: 9px 14px; font-size: 13px; }
+
+  ul.list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--gray-200); background: #fff; border-radius: 8px; overflow: hidden; }
+  ul.list li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 11px 14px; border-top: 1px solid var(--gray-100); font-size: 13px; }
+  ul.list li:first-child { border-top: none; }
+  .name { font-weight: 600; color: var(--gray-900); }
+  .when { color: var(--gray-600); }
+  .reason { color: var(--gray-400); font-size: 12px; }
+  .tag-sync { background: var(--blue-50); color: var(--blue-700); border-radius: 5px; padding: 2px 6px; font-size: 10px; font-weight: 600; }
+  .del { margin-left: auto; border: 1px solid #fecaca; color: #b91c1c; background: #fff; border-radius: 6px; padding: 4px 10px; font-size: 12px; }
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <span class="brand"><span class="dot"></span>Pearadox Schedule</span>
+    <span class="links"><a href="#">Events</a><a href="#">Roster</a></span>
+    <span class="right"><span class="user">rfranklin</span><span class="logout">Log out</span></span>
+  </nav>
+  <main>
+    <div class="head-row">
+      <h1>Availability</h1>
+      <span class="evname">Example Regional</span>
+      <span class="back">Back to grid</span>
+    </div>
+    <p class="intro">Mark times you are NOT available; the generator and the conflict checks respect these.</p>
+
+    <div class="nudge">
+      <div class="top">
+        <strong>Not heard from yet (3)</strong>
+        <span class="copy">Copy names</span>
+      </div>
+      <p>No unavailability entered and no part-time hours set. That may just mean fully available; use this list to nudge before generating.</p>
+      <p class="names">Nikola Tesla, Hedy Lamarr, Mae Jemison</p>
+    </div>
+
+    <div class="form-card">
+      <label class="span2">Person
+        <select class="field">
+          <option>Pick...</option>
+          <option selected>Ada Lovelace</option>
+        </select>
+      </label>
+      <label>Day
+        <select class="field"><option>Day 1, Fri Sep 18</option><option>Day 2, Sat Sep 19</option></select>
+      </label>
+      <label>From
+        <select class="field"><option>9:00 AM</option></select>
+      </label>
+      <label>Until (exclusive)
+        <select class="field"><option>10:00 AM</option></select>
+      </label>
+      <button>Add</button>
+      <label class="span2" style="grid-column: span 3;">Reason (optional)
+        <input class="field" value="team photo">
+      </label>
+    </div>
+
+    <ul class="list">
+      <li>
+        <span class="name">Ada Lovelace</span>
+        <span class="when">Day 1, Fri Sep 18 &middot; 9:00-10:00 AM</span>
+        <span class="reason">team photo</span>
+        <span class="del">Delete</span>
+      </li>
+      <li>
+        <span class="name">Grace Hopper</span>
+        <span class="when">Day 2, Sat Sep 19 &middot; full day</span>
+        <span class="reason">driving home early</span>
+        <span class="del">Delete</span>
+      </li>
+      <li>
+        <span class="name">Katherine Johnson</span>
+        <span class="when">Day 1, Fri Sep 18 &middot; 12:00-1:00 PM</span>
+        <span class="tag-sync">from signups</span>
+        <span class="del">Delete</span>
+      </li>
+      <li>
+        <span class="name">Charles Babbage</span>
+        <span class="when">Day 1, Fri Sep 18 &middot; 8:00-9:00 AM</span>
+        <span class="reason">pit setup conflict</span>
+        <span class="del">Delete</span>
+      </li>
+      <li>
+        <span class="name">Alan Turing</span>
+        <span class="when">Day 2, Sat Sep 19 &middot; 2:00-4:00 PM</span>
+        <span class="reason">family commitment</span>
+        <span class="del">Delete</span>
+      </li>
+    </ul>
+  </main>
+</body>
+</html>

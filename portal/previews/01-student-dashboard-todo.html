@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mockup: Student Dashboard and To Do List</title>
+<style>
+  :root {
+    --background:#f9fafb; --surface:#ffffff; --surface-raised:#f3f4f6;
+    --edge:#e5e7eb; --edge-strong:#d1d5db;
+    --foreground:#111827; --muted:#4a5565; --subtle:#6a7282; --faint:#99a1af;
+    --header:#3D5B25; --p-green:#5ABF34; --p-dark:#3D5B25;
+    --p-green-light:#eaf7e2;
+    --red-50:#fef2f2; --red-100:#fee2e2; --red-200:#fecaca; --red-700:#b91c1c; --red-900:#7f1d1d;
+    --amber-50:#fffbeb; --amber-100:#fef3c7; --amber-200:#fde68a; --amber-700:#b45309; --amber-800:#92400e;
+    --green-100:#dcfce7; --green-700:#15803d;
+    --gray-100:#f3f4f6; --gray-200:#e5e7eb; --gray-300:#d1d5db; --gray-400:#9ca3af; --gray-500:#6b7280; --gray-700:#374151; --gray-900:#111827;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--background); color:var(--foreground);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size:14px; }
+  svg { display:block; }
+  .shell { display:flex; flex-direction:column; min-height:100vh; }
+  .topbar { background:var(--header); height:48px; flex-shrink:0; display:flex; align-items:center; justify-content:space-between; padding:0 16px; }
+  .topbar-left, .topbar-right { display:flex; align-items:center; gap:12px; }
+  .brand { color:#fff; font-weight:700; font-size:14px; }
+  .role-tag { color:rgba(255,255,255,.5); font-size:13px; }
+  .user-name { color:rgba(255,255,255,.6); font-size:13px; }
+  .logout { color:rgba(255,255,255,.7); font-size:13px; }
+  .hamburger { display:none; color:rgba(255,255,255,.8); }
+  .body-row { display:flex; flex:1; }
+  .sidebar { width:208px; flex-shrink:0; background:var(--surface); border-right:1px solid var(--edge); padding:16px 12px; }
+  .nav-list { display:flex; flex-direction:column; gap:2px; }
+  .nav-item { display:flex; align-items:center; gap:8px; padding:8px 12px; border-radius:8px; font-size:14px; font-weight:500; color:var(--muted); text-decoration:none; }
+  .nav-item.active { background:rgba(90,191,52,.15); color:var(--p-dark); }
+  .nav-item svg { width:16px; height:16px; flex-shrink:0; }
+  .main { flex:1; min-width:0; background:var(--background); }
+  .container { max-width:640px; margin:0 auto; padding:24px 16px; display:flex; flex-direction:column; gap:20px; }
+
+  .hold-banner { background:var(--red-50); border:1px solid var(--red-200); border-radius:10px; padding:12px 16px; color:var(--red-900); font-size:13px; }
+  .hold-banner p { margin:4px 0; }
+  .hold-banner .title { font-weight:600; }
+  .hold-banner a { color:inherit; font-weight:500; text-decoration:underline; }
+
+  .card { background:var(--surface); border:1px solid var(--edge); border-radius:12px; padding:20px; }
+  .card-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .h1 { font-size:19px; font-weight:700; color:var(--gray-900); margin:0; }
+  .sub { font-size:13px; color:var(--gray-500); margin:2px 0 0; }
+  .help-btn { display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:500; color:var(--gray-500); background:var(--gray-100); border-radius:999px; padding:6px 10px; white-space:nowrap; }
+  .help-q { display:inline-flex; align-items:center; justify-content:center; width:14px; height:14px; border-radius:999px; border:1px solid currentColor; font-size:9px; font-weight:600; }
+
+  .phase { margin-top:14px; }
+  .phase-row { display:flex; align-items:center; justify-content:space-between; margin-bottom:4px; }
+  .phase-label { font-size:12px; font-weight:500; color:var(--gray-600); }
+  .phase-due { margin-left:6px; font-weight:400; color:var(--gray-400); }
+  .chip { margin-left:6px; font-weight:500; padding:1px 6px; border-radius:999px; font-size:11px; }
+  .chip.past { background:var(--red-100); color:var(--red-700); }
+  .chip.soon { background:var(--amber-100); color:var(--amber-800); }
+  .chip.quiet { background:var(--gray-100); color:var(--gray-500); }
+  .phase-count { font-size:12px; color:var(--gray-400); }
+  .pbar { background:var(--gray-200); border-radius:999px; height:8px; overflow:hidden; }
+  .pbar-fill { background:var(--p-green); height:8px; border-radius:999px; }
+  .foot-note { font-size:12px; color:var(--gray-400); margin:10px 0 0; }
+  .foot-note a { color:var(--p-dark); text-decoration:none; }
+
+  .section-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+  .section-title { font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:.03em; color:var(--gray-700); margin:0; }
+  .section-title .due { margin-left:8px; text-transform:none; letter-spacing:normal; font-weight:400; color:var(--gray-500); }
+  .pending-badge { font-size:11px; font-weight:500; color:var(--amber-700); background:var(--amber-100); padding:2px 8px; border-radius:999px; flex-shrink:0; }
+
+  .list-card { background:var(--surface); border:1px solid var(--gray-200); border-radius:12px; overflow:hidden; }
+  .row { display:flex; align-items:flex-start; gap:12px; padding:12px 16px; border-top:1px solid var(--gray-100); }
+  .row:first-child { border-top:none; }
+  .dot { width:20px; height:20px; border-radius:999px; flex-shrink:0; margin-top:2px; }
+  .dot.open { border:2px solid var(--gray-300); }
+  .dot.dashed { border:2px dashed var(--gray-300); }
+  .dot.done { background:var(--p-green); display:flex; align-items:center; justify-content:center; }
+  .dot.done svg { width:11px; height:11px; }
+  .row-title { font-size:13px; font-weight:500; color:var(--gray-900); margin:0; }
+  .row-title.done { color:var(--gray-400); text-decoration:line-through; }
+  .row-title.upcoming { color:var(--gray-400); }
+  .row-titlewrap { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .row-meta { font-size:12px; color:var(--gray-400); margin:2px 0 0; }
+  .start-link { font-size:12px; font-weight:500; color:var(--p-dark); }
+  .late-chip { font-size:11px; font-weight:500; padding:1px 6px; border-radius:999px; background:var(--amber-50); color:var(--amber-700); }
+  .open-chip { font-size:11px; font-weight:500; padding:1px 6px; border-radius:999px; background:var(--amber-50); color:var(--amber-700); }
+  .open-chip.past { background:var(--red-100); color:var(--red-700); }
+  .opens-chip { font-size:11px; font-weight:500; padding:1px 6px; border-radius:999px; background:var(--gray-100); color:var(--gray-500); }
+
+  .collapsed-summary { background:var(--surface); border:1px solid var(--gray-200); border-radius:12px; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; }
+  .collapsed-summary .left { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--gray-400); text-transform:uppercase; letter-spacing:.03em; }
+  .collapsed-summary .count { font-size:12px; font-weight:400; text-transform:none; letter-spacing:normal; color:var(--gray-400); }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <div class="topbar-left">
+      <span class="brand">Pearadox 5414</span>
+      <span class="role-tag">Member Portal</span>
+    </div>
+    <div class="topbar-right">
+      <span class="user-name">Ada Lovelace</span>
+      <span class="logout">Log out</span>
+    </div>
+  </div>
+  <div class="body-row">
+    <div class="sidebar">
+      <div class="nav-list">
+        <a class="nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>Home</a>
+        <a class="nav-item active" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>To Do</a>
+        <a class="nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>Event Sign-Ups</a>
+        <a class="nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>Training</a>
+        <a class="nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Attendance</a>
+        <a class="nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>Schedule</a>
+        <a class="nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996 .608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Settings</a>
+      </div>
+    </div>
+    <div class="main">
+      <div class="container">
+
+        <div class="hold-banner">
+          <p class="title">You missed the Fall Kickoff deadline.</p>
+          <p>These items were not completed by the Sep 20 deadline: Team fee, Safety quiz.</p>
+          <p>You can still log in, finish trainings, and attend meetings, but event sign-ups, food polls, and event registrations are closed for you right now.</p>
+          <p>If you think this is a mistake, <a href="#">contact a team mentor</a> and they will take a look.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h1 class="h1">Welcome, Ada!</h1>
+            <span class="help-btn"><span class="help-q">?</span>Help</span>
+          </div>
+          <p class="sub">Sample Robotics High School &middot; Class of 2027 &middot; Rookie</p>
+
+          <div class="phase">
+            <div class="phase-row">
+              <span class="phase-label">Fall Kickoff<span class="phase-due">due Sep 20</span><span class="chip past">Past due</span></span>
+              <span class="phase-count">4 / 6</span>
+            </div>
+            <div class="pbar"><div class="pbar-fill" style="width:67%"></div></div>
+          </div>
+          <div class="phase">
+            <div class="phase-row">
+              <span class="phase-label">Preseason<span class="phase-due">due Nov 3</span><span class="chip quiet">49 days left</span></span>
+              <span class="phase-count">1 / 3</span>
+            </div>
+            <div class="pbar"><div class="pbar-fill" style="width:33%"></div></div>
+          </div>
+
+          <p class="foot-note">5 of 9 requirements done. See <a href="#">To Do</a> for details.</p>
+          <p class="foot-note">Review the <a href="#">Code of Conduct</a> or the <a href="#">Team Handbook</a> anytime.</p>
+        </div>
+
+        <div class="card-head" style="margin-top:4px;">
+          <div>
+            <h1 class="h1">To Do</h1>
+            <p class="sub">5 of 9 requirements complete</p>
+          </div>
+          <span class="help-btn"><span class="help-q">?</span>Help</span>
+        </div>
+
+        <div>
+          <div class="section-head" style="margin-bottom:8px;">
+            <p class="section-title">Fall Kickoff<span class="due">due Sep 20</span> <span class="chip past">Past due</span></p>
+            <span class="pending-badge">2 pending</span>
+          </div>
+          <div class="list-card">
+            <div class="row">
+              <div class="dot open"></div>
+              <div style="flex:1;min-width:0;">
+                <div class="row-titlewrap">
+                  <p class="row-title">Team fee</p>
+                  <span class="open-chip past">Due Sep 20</span>
+                </div>
+                <p class="row-meta">Verified by a mentor</p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="dot open"></div>
+              <div style="flex:1;min-width:0;">
+                <div class="row-titlewrap">
+                  <p class="row-title">Safety quiz</p>
+                  <span class="open-chip past">Due Sep 20</span>
+                  <span class="start-link">Start &rarr;</span>
+                </div>
+                <p class="row-meta">Self-assessment, 5 questions</p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="dot done"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+              <div style="flex:1;min-width:0;">
+                <div class="row-titlewrap">
+                  <p class="row-title done">Media waiver</p>
+                  <span class="late-chip">Done late</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-head" style="margin-bottom:8px;">
+            <p class="section-title">Preseason<span class="due">due Nov 3</span> <span class="chip quiet">49 days left</span></p>
+            <span class="pending-badge">1 pending</span>
+          </div>
+          <div class="list-card">
+            <div class="row">
+              <div class="dot open"></div>
+              <div style="flex:1;min-width:0;">
+                <div class="row-titlewrap">
+                  <p class="row-title">Emergency contact form</p>
+                  <span class="open-chip">Due Nov 3</span>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="dot done"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+              <div style="flex:1;min-width:0;">
+                <p class="row-title done">Code of conduct acknowledgment</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="collapsed-summary">
+          <span class="left">Coming soon <span class="count">(1 opening later)</span></span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impact Library phone (mockup)</title>
+<style>
+  :root {
+    --background:#f9fafb; --surface:#ffffff; --surface-raised:#f3f4f6;
+    --edge:#e5e7eb; --edge-strong:#d1d5dc; --foreground:#111827;
+    --muted:#4a5565; --subtle:#6a7282; --faint:#99a1af;
+    --p-green:#5ABF34; --p-dark:#3D5B25; --p-gold:#E2A215;
+    --p-green-light:#eaf7e2;
+    --blue-bg:#eff6ff; --blue-text:#1e40af;
+    --amber-bg:#fffbeb; --amber-text:#92400e;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--background); color:var(--foreground);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  header { border-bottom:1px solid var(--edge); background:var(--surface); }
+  .header-top { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; }
+  .logo { font-size:16px; font-weight:700; color:var(--p-dark); }
+  .logo .gold { color:var(--p-gold); }
+  .header-right { display:flex; align-items:center; gap:8px; }
+  .icon-btn { width:28px; height:28px; border-radius:999px; border:1px solid var(--edge); display:flex; align-items:center; justify-content:center; color:var(--subtle); font-size:13px; }
+  nav { padding:0 8px; }
+  .navlinks { display:flex; flex-wrap:wrap; gap:4px; padding-bottom:8px; }
+  .navlink { border-radius:999px; padding:6px 12px; font-size:12px; font-weight:500; color:var(--muted); white-space:nowrap; }
+  .navlink.active { background:var(--p-dark); color:#fff; }
+  .searchwrap { width:100%; margin-top:2px; }
+  .searchinput { width:100%; border:1px solid var(--edge-strong); background:var(--surface); border-radius:999px; padding:8px 14px; font-size:13px; color:var(--faint); }
+  main { padding:16px 12px 32px; }
+  .page-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; }
+  h1 { font-size:18px; font-weight:700; margin:0; }
+  .btn-add { background:var(--p-dark); color:#fff; border-radius:999px; padding:7px 14px; font-size:13px; font-weight:500; white-space:nowrap; }
+  .chips { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:14px; }
+  .chip { border-radius:999px; padding:5px 10px; font-size:12px; font-weight:500; }
+  .chip.active { background:var(--p-dark); color:#fff; }
+  .chip.inactive { background:var(--surface); border:1px solid var(--edge); color:var(--muted); }
+  ul.cards { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+  .card { border:1px solid var(--edge); background:var(--surface); border-radius:12px; padding:12px; }
+  .row { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+  .doc-name { font-weight:600; font-size:14px; color:var(--p-dark); text-decoration:underline; text-decoration-color:var(--p-green); text-underline-offset:2px; }
+  .badge { display:inline-block; border-radius:999px; padding:2px 8px; font-size:11px; font-weight:500; white-space:nowrap; }
+  .b-evergreen { background:var(--p-green-light); color:var(--p-dark); }
+  .b-current { background:var(--blue-bg); color:var(--blue-text); }
+  .b-needs { background:var(--amber-bg); color:var(--amber-text); }
+  .b-planned { border:1px solid var(--edge-strong); color:var(--muted); }
+  .edit-btn { border-radius:999px; padding:3px 9px; font-size:11px; font-weight:500; color:var(--subtle); margin-left:auto; }
+  .desc { margin:5px 0 0; font-size:13px; color:var(--muted); }
+  .meta { margin-top:5px; display:flex; flex-wrap:wrap; gap:10px; font-size:11px; color:var(--subtle); }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-top">
+    <span class="logo">The <span class="gold">Pearadoc</span></span>
+    <div class="header-right">
+      <span class="icon-btn">&#9788;</span>
+    </div>
+  </div>
+  <nav>
+    <div class="navlinks">
+      <span class="navlink">Dashboard</span>
+      <span class="navlink active">Impact Library</span>
+      <span class="navlink">Events</span>
+      <span class="navlink">Teams</span>
+      <div class="searchwrap"><div class="searchinput">Search the Pearadoc</div></div>
+    </div>
+  </nav>
+</header>
+<main>
+  <div class="page-head">
+    <h1>Impact Library</h1>
+    <span class="btn-add">Add</span>
+  </div>
+
+  <div class="chips">
+    <span class="chip active">All (12)</span>
+    <span class="chip inactive">Evergreen (4)</span>
+    <span class="chip inactive">Current (3)</span>
+    <span class="chip inactive">Needs update (2)</span>
+    <span class="chip inactive">Planned (2)</span>
+  </div>
+
+  <ul class="cards">
+    <li class="card">
+      <div class="row">
+        <span class="doc-name">Thank-you letter template</span>
+        <span class="badge b-evergreen">Evergreen</span>
+        <span class="edit-btn">Edit</span>
+      </div>
+      <p class="desc">Standard letter sent to sponsors and hosts after any outreach visit.</p>
+      <div class="meta"><span>By Ada Lovelace</span><span>Last spring</span></div>
+    </li>
+    <li class="card">
+      <div class="row">
+        <span class="doc-name">Season sponsor one-pager</span>
+        <span class="badge b-needs">Needs update</span>
+        <span class="edit-btn">Edit</span>
+      </div>
+      <p class="desc">One page summary of the team for new sponsor conversations.</p>
+      <div class="meta"><span>By Grace Hopper</span><span>Early fall</span></div>
+    </li>
+    <li class="card">
+      <div class="row">
+        <span class="doc-name">Impact award narrative</span>
+        <span class="badge b-current">Current</span>
+        <span class="edit-btn">Edit</span>
+      </div>
+      <p class="desc">The written submission for this season's award.</p>
+      <div class="meta"><span>By Katherine Johnson</span><span>Two weeks ago</span></div>
+    </li>
+    <li class="card">
+      <div class="row">
+        <span class="doc-name">Camp curriculum guide</span>
+        <span class="badge b-planned">Planned</span>
+        <span class="edit-btn">Edit</span>
+      </div>
+      <p class="desc">Not written yet: a week-long summer camp curriculum.</p>
+    </li>
+  </ul>
+</main>
+</body>
+</html>

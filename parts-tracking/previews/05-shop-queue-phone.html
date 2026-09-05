@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Parts Tracker: Shop Queue, phone (mockup)</title>
+<style>
+  :root {
+    --background: #f9fafb;
+    --surface: #ffffff;
+    --edge: #e5e7eb;
+    --edge-strong: #d1d5db;
+    --foreground: #111827;
+    --muted: #4b5563;
+    --subtle: #6b7280;
+    --p-green: #5ABF34;
+    --p-dark: #3D5B25;
+    --p-gold-light: #fdf4dc;
+    --p-green-light: #eaf7e2;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 390px; overflow-x: hidden; }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  header.nav { background: var(--surface); border-bottom: 1px solid var(--edge); }
+  .nav-inner { padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .brand { font-size: 16px; font-weight: 700; color: var(--p-dark); text-decoration: none; }
+  .brand span { color: var(--p-green); }
+  .nav-right { display: flex; align-items: center; gap: 8px; }
+  .icon-btn { width: 26px; height: 26px; border-radius: 9999px; border: 1px solid var(--edge); background: var(--surface); display: inline-flex; align-items: center; justify-content: center; }
+  .logout-btn { border-radius: 9999px; border: 1px solid var(--edge-strong); background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 500; padding: 5px 10px; }
+  nav.links { padding: 0 6px; overflow-x: auto; }
+  .links-row { display: flex; gap: 3px; padding-bottom: 7px; width: max-content; }
+  .pill-link { border-radius: 9999px; padding: 6px 12px; font-size: 12px; font-weight: 500; white-space: nowrap; color: var(--muted); text-decoration: none; }
+  .pill-link.active { background: var(--p-dark); color: #fff; }
+
+  main { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .page-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  h1 { font-size: 19px; font-weight: 700; color: var(--p-dark); margin: 0; }
+  .btn-submit { border-radius: 9999px; background: var(--p-green); color: #fff; font-size: 12px; font-weight: 600; padding: 8px 14px; text-decoration: none; white-space: nowrap; }
+
+  .filter-row { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 2px; }
+  .tab { border-radius: 9999px; padding: 6px 12px; font-size: 12px; font-weight: 500; white-space: nowrap; background: var(--surface); color: #374151; border: 1px solid var(--edge); }
+  .tab.active { background: var(--p-dark); color: #fff; border-color: var(--p-dark); }
+
+  .chip-row { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 2px; }
+  .chip { border-radius: 9999px; padding: 5px 10px; font-size: 11px; font-weight: 500; white-space: nowrap; background: var(--surface); color: #4b5563; border: 1px solid var(--edge); }
+  .chip.active { background: var(--p-green); color: #fff; border-color: var(--p-green); }
+
+  .search-input { width: 100%; border-radius: 8px; border: 1px solid var(--edge-strong); padding: 8px 10px; font-size: 13px; background: var(--surface); color: var(--foreground); }
+
+  .group-title { font-size: 11px; font-weight: 600; color: var(--p-dark); background: rgba(234,247,226,0.6); border-radius: 8px; padding: 6px 10px; }
+  .group-title .sub { display: block; font-weight: 400; color: #4b5563; margin-top: 1px; }
+
+  .card { display: block; border-radius: 8px; border: 1px solid var(--edge); background: var(--surface); padding: 10px 12px; }
+  .card + .card { margin-top: 8px; }
+  .card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .part-link { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 600; color: var(--p-dark); word-break: break-all; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; border-radius: 9999px; padding: 2px 9px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .badge-inwork { background: var(--p-gold-light); color: #854d0e; }
+  .badge-submitted { background: #f3f4f6; color: #374151; }
+  .badge-guest { background: var(--p-gold-light); color: #713f12; font-size: 10px; padding: 2px 7px; }
+  .card-meta { margin: 4px 0 0; font-size: 12px; color: #6b7280; }
+
+  ol.route { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  ol.route li { display: flex; align-items: center; gap: 4px; }
+  .sep { color: #d1d5db; font-size: 11px; }
+  .step { display: inline-flex; align-items: center; gap: 3px; border-radius: 9999px; padding: 2px 7px; font-size: 10px; white-space: nowrap; }
+  .step-done { background: var(--p-green-light); color: var(--p-dark); }
+  .step-inwork { background: var(--p-gold-light); color: #713f12; font-weight: 600; box-shadow: 0 0 0 2px var(--p-green); }
+  .step-pending { background: #f3f4f6; color: #4b5563; }
+  .swatch { display: inline-block; width: 7px; height: 7px; border-radius: 9999px; background: #16a34a; }
+
+  .card-actions { margin-top: 8px; display: flex; gap: 6px; }
+  .act-btn { flex: 1; border-radius: 8px; padding: 8px 10px; font-size: 12px; font-weight: 600; color: #fff; border: none; }
+  .act-btn.working-c { background: var(--p-dark); }
+  .act-btn.pending-c { background: var(--p-green); }
+  .expand-btn { border-radius: 8px; border: 1px solid var(--edge); background: var(--surface); color: #6b7280; padding: 8px 12px; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#">Pearadox <span>Parts</span></a>
+    <div class="nav-right">
+      <span class="icon-btn">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+      </span>
+      <button class="logout-btn">Log out</button>
+    </div>
+  </div>
+  <nav class="links">
+    <div class="links-row">
+      <a class="pill-link" href="#">Dashboard</a>
+      <a class="pill-link active" href="#">Parts</a>
+      <a class="pill-link" href="#">Submit</a>
+      <a class="pill-link" href="#">Subsystems</a>
+      <a class="pill-link" href="#">Roster</a>
+      <a class="pill-link" href="#">Guests</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="page-head">
+    <h1>Parts Queue</h1>
+    <a class="btn-submit" href="#">+ Submit</a>
+  </div>
+
+  <div class="filter-row">
+    <span class="tab active">Active</span>
+    <span class="tab">Completed</span>
+    <span class="tab">Canceled</span>
+    <span class="tab">All</span>
+  </div>
+
+  <div class="chip-row">
+    <span class="chip">All machines</span>
+    <span class="chip active">CNC Router (4)</span>
+    <span class="chip">Mill (2)</span>
+    <span class="chip">Deburr (3)</span>
+    <span class="chip">Powder Coat (2)</span>
+  </div>
+
+  <input class="search-input" placeholder="Search part names">
+
+  <div class="group-title">
+    0.250 in 6061AL &middot; 1/4 in 2-flute
+    <span class="sub">2 parts, 4 pieces &middot; tightest R 0.130 in</span>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <span class="part-link">D-GBX03_0250_6061AL_2_2026</span>
+      <span class="badge badge-inwork">In Work</span>
+    </div>
+    <p class="card-meta">GBX &middot; left gearbox plate &middot; qty 2 &middot; 1/4 in 2-flute</p>
+    <ol class="route">
+      <li><span class="step step-done">&check; CAM</span></li>
+      <li><span class="sep">&rsaquo;</span><span class="step step-inwork">&#9654; CNC Router</span></li>
+      <li><span class="sep">&rsaquo;</span><span class="step step-pending">Deburr</span></li>
+      <li><span class="sep">&rsaquo;</span><span class="step step-pending"><span class="swatch"></span>Powder Coat</span></li>
+    </ol>
+    <div class="card-actions">
+      <button class="act-btn working-c">Finish</button>
+      <button class="expand-btn">Steps</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <span class="part-link">D-GBX04_0250_6061AL_2_2026</span>
+      <span class="badge badge-submitted">Submitted</span>
+    </div>
+    <p class="card-meta">GBX &middot; right gearbox plate &middot; qty 2 &middot; 1/4 in 2-flute</p>
+    <ol class="route">
+      <li><span class="step step-inwork">&#9654; CAM</span></li>
+      <li><span class="sep">&rsaquo;</span><span class="step step-pending">CNC Router</span></li>
+      <li><span class="sep">&rsaquo;</span><span class="step step-pending">Deburr</span></li>
+      <li><span class="sep">&rsaquo;</span><span class="step step-pending"><span class="swatch"></span>Powder Coat</span></li>
+    </ol>
+    <div class="card-actions">
+      <button class="act-btn working-c">Finish</button>
+      <button class="expand-btn">Steps</button>
+    </div>
+  </div>
+
+  <div class="group-title">
+    0.190 in 7075AL &middot; 1/8 in 2-flute
+    <span class="sub">2 parts, 4 pieces &middot; 1 guest part</span>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <span class="part-link">C-CLW01_0190_7075AL_2_2026</span>
+      <span class="badge badge-inwork">In Work</span>
+      <span class="badge badge-guest">Guest &middot; Team 99284</span>
+    </div>
+    <p class="card-meta">CLW &middot; claw finger &middot; qty 2 &middot; 1/8 in 2-flute</p>
+    <ol class="route">
+      <li><span class="step step-done">&check; CAM</span></li>
+      <li><span class="sep">&rsaquo;</span><span class="step step-inwork">&#9654; CNC Router</span></li>
+      <li><span class="sep">&rsaquo;</span><span class="step step-pending">Deburr</span></li>
+    </ol>
+    <div class="card-actions">
+      <button class="act-btn working-c">Finish</button>
+      <button class="expand-btn">Steps</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <span class="part-link">C-CLW02_0190_7075AL_2_2026</span>
+      <span class="badge badge-submitted">Submitted</span>
+    </div>
+    <p class="card-meta">CLW &middot; claw finger, mirrored &middot; qty 2 &middot; 1/8 in 2-flute</p>
+    <ol class="route">
+      <li><span class="step step-pending">CAM</span></li>
+      <li><span class="sep">&rsaquo;</span><span class="step step-pending">CNC Router</span></li>
+      <li><span class="sep">&rsaquo;</span><span class="step step-pending">Deburr</span></li>
+    </ol>
+    <div class="card-actions">
+      <button class="act-btn pending-c">Start</button>
+      <button class="expand-btn">Steps</button>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

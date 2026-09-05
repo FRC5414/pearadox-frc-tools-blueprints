@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mockup: Parent View with Travel Checklist (phone)</title>
+<style>
+  :root {
+    --background:#f9fafb; --surface:#ffffff;
+    --edge:#e5e7eb;
+    --foreground:#111827; --header:#3D5B25; --p-green:#5ABF34; --p-dark:#3D5B25; --p-green-light:#eaf7e2;
+    --amber-50:#fffbeb; --amber-100:#fef3c7; --amber-700:#b45309; --amber-800:#92400e;
+    --green-100:#dcfce7; --green-800:#166534;
+    --gray-50:#f9fafb; --gray-100:#f3f4f6; --gray-200:#e5e7eb; --gray-300:#d1d5db; --gray-400:#9ca3af; --gray-500:#6b7280; --gray-600:#4b5563; --gray-700:#374151; --gray-900:#111827;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--background); color:var(--foreground);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size:14px; }
+  svg { display:block; }
+  .shell { display:flex; flex-direction:column; width:390px; min-height:844px; }
+  .topbar { background:var(--header); height:48px; flex-shrink:0; display:flex; align-items:center; justify-content:space-between; padding:0 14px; }
+  .topbar-left, .topbar-right { display:flex; align-items:center; gap:10px; }
+  .brand { color:#fff; font-weight:700; font-size:14px; }
+  .logout { color:rgba(255,255,255,.7); font-size:13px; }
+  .hamburger { display:flex; color:rgba(255,255,255,.85); }
+  .hamburger svg { width:19px; height:19px; }
+  .main { flex:1; min-width:0; background:var(--background); }
+  .container { padding:18px 14px; }
+
+  .h1 { font-size:18px; font-weight:700; color:var(--gray-900); margin:0; }
+
+  .student-card { background:var(--surface); border:1px solid var(--gray-200); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:14px; }
+  .student-name { font-weight:600; color:var(--gray-900); margin:0; }
+  .student-meta { font-size:12.5px; color:var(--gray-500); margin:2px 0 0; }
+
+  .req-row { display:flex; align-items:center; justify-content:space-between; margin-bottom:4px; }
+  .req-label { font-size:12px; font-weight:500; color:var(--gray-500); }
+  .req-count { font-size:12px; color:var(--gray-400); }
+  .pbar { background:var(--gray-200); border-radius:999px; height:6px; overflow:hidden; flex:1; }
+  .pbar-fill { background:var(--p-green); height:6px; border-radius:999px; }
+  .pbar-row { display:flex; align-items:center; gap:8px; }
+  .pbar-pct { font-size:12px; font-weight:600; color:var(--p-dark); width:34px; text-align:right; }
+
+  .att-row { display:flex; align-items:center; gap:8px; font-size:11.5px; color:var(--gray-600); flex-wrap:wrap; }
+  .att-row b { color:var(--gray-900); font-weight:600; }
+  .att-sep { color:var(--gray-300); }
+  .tier-badge { font-size:11px; font-weight:600; padding:2px 8px; border-radius:999px; background:var(--green-100); color:var(--green-800); }
+
+  .signups-label { font-size:12px; font-weight:500; color:var(--gray-500); margin:0 0 6px; }
+  .signup-item { font-size:12.5px; color:var(--gray-700); display:flex; flex-direction:column; gap:4px; margin-bottom:6px; }
+  .signup-status { font-size:11px; font-weight:500; border-radius:999px; padding:2px 8px; background:var(--green-100); color:var(--green-800); white-space:nowrap; width:fit-content; }
+
+  .event-box { border:1px solid var(--p-green-light); border-radius:10px; padding:13px; display:flex; flex-direction:column; gap:9px; }
+  .event-head { display:flex; align-items:flex-start; justify-content:space-between; gap:6px; }
+  .event-title { font-size:12.5px; font-weight:600; color:var(--p-dark); margin:0; }
+  .event-sub { font-size:11.5px; color:var(--gray-400); margin:1px 0 0; }
+  .event-count { font-size:11.5px; color:var(--gray-500); flex-shrink:0; }
+
+  .check-item { display:flex; flex-direction:column; gap:2px; font-size:12px; padding:7px 9px; border-radius:6px; }
+  .check-item.done { background:var(--p-green-light); color:var(--p-dark); }
+  .check-item.pending { background:var(--gray-50); color:var(--gray-500); }
+  .check-item .row { display:flex; align-items:center; gap:6px; }
+
+  .pay-btn { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:500; background:var(--p-dark); color:#fff; border-radius:8px; padding:6px 12px; margin-top:2px; width:fit-content; }
+
+  .help-btn { display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:500; color:var(--gray-500); background:var(--gray-100); border-radius:999px; padding:6px 10px; white-space:nowrap; }
+  .help-q { display:inline-flex; align-items:center; justify-content:center; width:14px; height:14px; border-radius:999px; border:1px solid currentColor; font-size:9px; font-weight:600; }
+  .head-row { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <div class="topbar-left">
+      <span class="hamburger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></span>
+      <span class="brand">Pearadox 5414</span>
+    </div>
+    <div class="topbar-right">
+      <span class="logout">Log out</span>
+    </div>
+  </div>
+  <div class="main">
+    <div class="container">
+      <div class="head-row">
+        <h1 class="h1">Your Student(s)</h1>
+        <span class="help-btn"><span class="help-q">?</span>Help</span>
+      </div>
+
+      <div class="student-card">
+        <div>
+          <p class="student-name">Grace Hopper</p>
+          <p class="student-meta">Sample Robotics High School &middot; Class of 2026 &middot; Veteran</p>
+        </div>
+
+        <div>
+          <div class="req-row">
+            <span class="req-label">Requirements</span>
+            <span class="req-count">7/9</span>
+          </div>
+          <div class="pbar-row">
+            <div class="pbar"><div class="pbar-fill" style="width:78%"></div></div>
+            <span class="pbar-pct">78%</span>
+          </div>
+        </div>
+
+        <div class="att-row">
+          <span><b>52.5h</b> total</span>
+          <span class="att-sep">&middot;</span>
+          <span><b>9.0h</b> offseason</span>
+          <span class="att-sep">&middot;</span>
+          <span><b>38.0h</b> comp eligible</span>
+          <span class="att-sep">&middot;</span>
+          <span class="tier-badge">Tier 2 &middot; 92%</span>
+        </div>
+
+        <div>
+          <p class="signups-label">Event sign-ups</p>
+          <div class="signup-item">
+            <span>Sample District Event &middot; Electrical Team (Sep 27)</span>
+            <span class="signup-status">Signed up</span>
+          </div>
+        </div>
+
+        <div class="event-box">
+          <div class="event-head">
+            <div>
+              <p class="event-title">Travel: Example Regional</p>
+              <p class="event-sub">Oct 18 &middot; Example Convention Center</p>
+            </div>
+            <span class="event-count">1/3</span>
+          </div>
+          <div class="check-item done"><div class="row"><span>&#10003;</span><span>School Travel Form</span></div></div>
+          <div class="check-item pending">
+            <div class="row"><span>&#9675;</span><span>Travel Fee</span></div>
+            <button class="pay-btn">Pay $45 &rarr;</button>
+          </div>
+          <div class="check-item pending"><div class="row"><span>&#9675;</span><span>Food/Diet Poll</span></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

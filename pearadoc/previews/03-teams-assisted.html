@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teams Assisted (mockup)</title>
+<style>
+  :root {
+    --background:#f9fafb; --surface:#ffffff; --surface-raised:#f3f4f6;
+    --edge:#e5e7eb; --edge-strong:#d1d5dc; --foreground:#111827;
+    --muted:#4a5565; --subtle:#6a7282; --faint:#99a1af;
+    --p-green:#5ABF34; --p-dark:#3D5B25; --p-gold:#E2A215;
+    --p-green-light:#eaf7e2;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--background); color:var(--foreground);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  header { border-bottom:1px solid var(--edge); background:var(--surface); }
+  .header-top { max-width:1024px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; }
+  .logo { font-size:18px; font-weight:700; color:var(--p-dark); }
+  .logo .gold { color:var(--p-gold); }
+  .header-right { display:flex; align-items:center; gap:14px; }
+  .username { font-size:14px; color:var(--subtle); }
+  .icon-btn { width:32px; height:32px; border-radius:999px; border:1px solid var(--edge); background:var(--surface); display:flex; align-items:center; justify-content:center; color:var(--subtle); }
+  .logout { font-size:13px; color:var(--muted); background:var(--surface-raised); border-radius:999px; padding:6px 12px; }
+  nav { max-width:1024px; margin:0 auto; padding:0 8px; }
+  .navlinks { display:flex; flex-wrap:wrap; align-items:center; gap:4px; padding-bottom:8px; }
+  .navlink { border-radius:999px; padding:8px 16px; font-size:14px; font-weight:500; color:var(--muted); white-space:nowrap; }
+  .navlink.active { background:var(--p-dark); color:#fff; }
+  .searchwrap { flex:1; min-width:160px; max-width:280px; margin-left:8px; }
+  .searchinput { width:100%; border:1px solid var(--edge-strong); background:var(--surface); border-radius:999px; padding:8px 16px; font-size:14px; color:var(--faint); }
+  main { max-width:1024px; margin:0 auto; padding:24px 16px 48px; }
+  .page-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
+  h1 { font-size:20px; font-weight:700; margin:0; }
+  .head-actions { display:flex; align-items:center; gap:8px; }
+  .btn-log { background:var(--p-green); color:#fff; border-radius:999px; padding:8px 16px; font-size:14px; font-weight:500; white-space:nowrap; }
+  .btn-add { background:var(--p-dark); color:#fff; border-radius:999px; padding:8px 16px; font-size:14px; font-weight:500; white-space:nowrap; }
+  .help-btn { width:28px; height:28px; border-radius:999px; border:1px solid var(--edge-strong); color:var(--subtle); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; }
+
+  .filterrow { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:8px; }
+  .filterrow-label { width:56px; flex-shrink:0; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.04em; color:var(--faint); }
+  .fchip { border-radius:999px; padding:6px 12px; font-size:13px; font-weight:500; white-space:nowrap; }
+  .fchip.active { background:var(--p-dark); color:#fff; }
+  .fchip.inactive { border:1px solid var(--edge); background:var(--surface); color:var(--muted); }
+
+  .summary { margin:8px 0 12px; font-size:14px; color:var(--muted); }
+
+  table { width:100%; border-collapse:collapse; font-size:14px; background:var(--surface); }
+  .tablewrap { border:1px solid var(--edge); border-radius:12px; overflow:hidden; }
+  thead tr { border-bottom:1px solid var(--edge); }
+  th { padding:8px 16px; text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--subtle); font-weight:600; }
+  th.num, td.num { text-align:right; }
+  th a, .sorted { text-decoration:underline; text-underline-offset:2px; color:var(--p-dark); }
+  tbody tr { border-bottom:1px solid var(--surface-raised); }
+  tbody tr:last-child { border-bottom:none; }
+  td { padding:8px 16px; color:var(--muted); }
+  .team-link { font-weight:500; color:var(--p-dark); text-decoration:underline; text-decoration-color:var(--p-green); text-underline-offset:2px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-top">
+    <span class="logo">The <span class="gold">Pearadoc</span></span>
+    <div class="header-right">
+      <span class="username">nturing</span>
+      <span class="icon-btn">&#9788;</span>
+      <span class="logout">Log out</span>
+    </div>
+  </div>
+  <nav>
+    <div class="navlinks">
+      <span class="navlink">Dashboard</span>
+      <span class="navlink">Impact Library</span>
+      <span class="navlink">Events</span>
+      <span class="navlink">Series</span>
+      <span class="navlink active">Teams Assisted</span>
+      <span class="navlink">Robots</span>
+      <div class="searchwrap"><div class="searchinput">Search the Pearadoc</div></div>
+    </div>
+  </nav>
+</header>
+<main>
+  <div class="page-head">
+    <h1>Teams Assisted</h1>
+    <div class="head-actions">
+      <span class="btn-log">Log assists</span>
+      <span class="btn-add">Add team</span>
+      <span class="help-btn">?</span>
+    </div>
+  </div>
+
+  <div class="filterrow">
+    <span class="filterrow-label">Year</span>
+    <span class="fchip active">All</span>
+    <span class="fchip inactive">2026</span>
+    <span class="fchip inactive">2025</span>
+    <span class="fchip inactive">2024</span>
+  </div>
+  <div class="filterrow">
+    <span class="filterrow-label">Program</span>
+    <span class="fchip active">All</span>
+    <span class="fchip inactive">FRC</span>
+    <span class="fchip inactive">FTC</span>
+    <span class="fchip inactive">FLL</span>
+  </div>
+  <div class="filterrow">
+    <span class="filterrow-label">How</span>
+    <span class="fchip active">All</span>
+    <span class="fchip inactive">Item loan</span>
+    <span class="fchip inactive">Made them a part</span>
+    <span class="fchip inactive">FTC mentorship</span>
+    <span class="fchip inactive">FLL mentorship</span>
+    <span class="fchip inactive">Facility use</span>
+    <span class="fchip inactive">Pearatrooping</span>
+  </div>
+
+  <p class="summary">14 teams, 27 assists recorded, about $2,150 given or loaned.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th><a class="sorted">Team</a></th>
+          <th>Program</th>
+          <th>Where</th>
+          <th class="num"><a class="sorted">Assists</a></th>
+          <th class="num"><a>Cost</a></th>
+          <th class="num"><a>Most recent</a></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><a class="team-link">99034 Example Robotics</a></td><td>FRC</td><td>TX, USA</td><td class="num">6</td><td class="num">$450</td><td class="num">2026</td></tr>
+        <tr><td><a class="team-link">99087 Sample STEM Squad</a></td><td>FTC</td><td>TX, USA</td><td class="num">5</td><td class="num">$0</td><td class="num">2026</td></tr>
+        <tr><td><a class="team-link">99112 Placeholder Panthers</a></td><td>FRC</td><td>OK, USA</td><td class="num">4</td><td class="num">$600</td><td class="num">2025</td></tr>
+        <tr><td><a class="team-link">99056 Demo Dynamics</a></td><td>FRC</td><td>TX, USA</td><td class="num">3</td><td class="num">$0</td><td class="num">2026</td></tr>
+        <tr><td><a class="team-link">99201 Sample Circuit Crew</a></td><td>FTC</td><td>TX, USA</td><td class="num">3</td><td class="num">$300</td><td class="num">2025</td></tr>
+        <tr><td><a class="team-link">99045 Example Innovators</a></td><td>FLL</td><td>TX, USA</td><td class="num">2</td><td class="num">$0</td><td class="num">2025</td></tr>
+        <tr><td><a class="team-link">99178 Placeholder Prototypes</a></td><td>FRC</td><td>LA, USA</td><td class="num">2</td><td class="num">$800</td><td class="num">2024</td></tr>
+        <tr><td><a class="team-link">99263 Sample Gear Grinders</a></td><td>FRC</td><td>TX, USA</td><td class="num">1</td><td class="num">$0</td><td class="num">2024</td></tr>
+        <tr><td><a class="team-link">99099 Example Robotics Two</a></td><td>FRC</td><td>TX, USA</td><td class="num">0</td><td class="num"></td><td class="num"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+</body>
+</html>

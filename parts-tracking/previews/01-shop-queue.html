@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Parts Tracker: Shop Queue (mockup)</title>
+<style>
+  :root {
+    --background: #f9fafb;
+    --surface: #ffffff;
+    --surface-raised: #f3f4f6;
+    --edge: #e5e7eb;
+    --edge-strong: #d1d5db;
+    --foreground: #111827;
+    --muted: #4b5563;
+    --subtle: #6b7280;
+    --faint: #9ca3af;
+    --p-green: #5ABF34;
+    --p-dark: #3D5B25;
+    --p-gold: #E2A215;
+    --p-green-light: #eaf7e2;
+    --p-gold-light: #fdf4dc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+  header.nav { background: var(--surface); border-bottom: 1px solid var(--edge); }
+  .nav-inner {
+    max-width: 1024px; margin: 0 auto; padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { font-size: 18px; font-weight: 700; color: var(--p-dark); text-decoration: none; white-space: nowrap; }
+  .brand span { color: var(--p-green); }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .username { font-size: 13px; color: var(--subtle); }
+  .icon-btn {
+    width: 30px; height: 30px; border-radius: 9999px; border: 1px solid var(--edge);
+    background: var(--surface); display: inline-flex; align-items: center; justify-content: center;
+  }
+  .logout-btn {
+    border-radius: 9999px; border: 1px solid var(--edge-strong); background: var(--surface);
+    color: var(--muted); font-size: 13px; font-weight: 500; padding: 6px 14px;
+  }
+  nav.links { max-width: 1024px; margin: 0 auto; padding: 0 8px; }
+  .links-row { display: flex; gap: 4px; padding-bottom: 8px; }
+  .pill-link {
+    border-radius: 9999px; padding: 8px 16px; font-size: 14px; font-weight: 500;
+    white-space: nowrap; color: var(--muted); text-decoration: none;
+  }
+  .pill-link.active { background: var(--p-dark); color: #fff; }
+
+  main { max-width: 1024px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+
+  .page-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  h1 { font-size: 24px; font-weight: 700; color: var(--p-dark); margin: 0; }
+  .btn-submit {
+    border-radius: 9999px; background: var(--p-green); color: #fff; font-size: 14px; font-weight: 600;
+    padding: 10px 20px; text-decoration: none; white-space: nowrap;
+  }
+
+  .banner-gold {
+    display: block; border-radius: 8px; background: var(--p-gold-light); padding: 10px 12px;
+    font-size: 13px; font-weight: 500; color: #713f12; text-decoration: none;
+  }
+
+  .filter-bar { display: flex; flex-direction: column; gap: 10px; }
+  .filter-row { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .tab {
+    border-radius: 9999px; padding: 8px 16px; font-size: 14px; font-weight: 500;
+    white-space: nowrap; background: var(--surface); color: #374151; border: 1px solid var(--edge);
+  }
+  .tab.active { background: var(--p-dark); color: #fff; border-color: var(--p-dark); }
+  .view-toggle {
+    margin-left: auto; display: inline-flex; overflow: hidden; border-radius: 9999px;
+    border: 1px solid var(--edge); background: var(--surface); font-size: 12px; font-weight: 500;
+  }
+  .view-toggle button {
+    padding: 8px 12px; color: #4b5563; border: none; background: transparent; font: inherit; cursor: default;
+  }
+  .view-toggle button.active { background: var(--p-dark); color: #fff; }
+
+  .chip-row { display: flex; gap: 4px; flex-wrap: wrap; }
+  .chip {
+    border-radius: 9999px; padding: 6px 12px; font-size: 12px; font-weight: 500;
+    white-space: nowrap; background: var(--surface); color: #4b5563; border: 1px solid var(--edge);
+  }
+  .chip.active { background: var(--p-green); color: #fff; border-color: var(--p-green); }
+
+  .search-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .search-input {
+    flex: 1 1 220px; min-width: 160px; border-radius: 8px; border: 1px solid var(--edge);
+    padding: 8px 12px; font-size: 14px; background: var(--surface); color: var(--foreground);
+  }
+  .search-btn { border-radius: 8px; background: var(--p-dark); color: #fff; font-size: 14px; font-weight: 500; padding: 8px 16px; border: none; }
+  .select {
+    border-radius: 8px; border: 1px solid var(--edge); background: var(--surface); color: var(--foreground);
+    padding: 8px; font-size: 14px;
+  }
+  .group-check { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #374151; width: fit-content; }
+  .group-check input { width: 15px; height: 15px; accent-color: var(--p-green); }
+
+  table.parts { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+  .table-wrap { border-radius: 8px; border: 1px solid var(--edge); background: var(--surface); overflow: hidden; }
+  thead th {
+    padding: 8px 12px; font-weight: 500; font-size: 12px; color: var(--subtle);
+    border-bottom: 1px solid var(--edge); background: var(--surface);
+  }
+  th.right, td.right { text-align: right; }
+  tbody tr.datarow { border-bottom: 1px solid #f3f4f6; }
+  tbody tr.datarow:last-child { border-bottom: none; }
+  td { padding: 8px 12px; vertical-align: top; }
+  .group-hdr td, .group-hdr th { background: rgba(234,247,226,0.6); padding: 8px 12px; font-weight: 600; }
+  .group-title { font-size: 12px; font-weight: 600; color: var(--p-dark); }
+  .group-title .sub { font-weight: 400; color: #4b5563; margin-left: 8px; }
+
+  .part-link { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 600; color: var(--p-dark); text-decoration: none; }
+  .part-sub { display: block; font-size: 12px; color: #6b7280; margin-top: 2px; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; border-radius: 9999px; padding: 2px 10px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .badge-submitted { background: #f3f4f6; color: #374151; }
+  .badge-inwork { background: var(--p-gold-light); color: #854d0e; }
+  .badge-completed { background: var(--p-green-light); color: var(--p-dark); }
+  .badge-guest { background: var(--p-gold-light); color: #713f12; font-size: 11px; padding: 2px 8px; }
+  .chipflag { border: 1px solid #fde68a; background: #fffbeb; color: #92400e; border-radius: 9999px; padding: 1px 6px; font-size: 11px; font-weight: 600; }
+
+  .tooling-main { font-weight: 600; color: var(--p-dark); }
+  .tooling-sub { display: block; font-size: 12px; color: #6b7280; margin-top: 2px; }
+  .stock-main { white-space: nowrap; }
+
+  ol.route { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  ol.route li { display: flex; align-items: center; gap: 4px; }
+  .sep { color: #d1d5db; font-size: 12px; }
+  .step {
+    display: inline-flex; align-items: center; gap: 4px; border-radius: 9999px; padding: 2px 8px;
+    font-size: 11px; white-space: nowrap;
+  }
+  .step-done { background: var(--p-green-light); color: var(--p-dark); }
+  .step-inwork { background: var(--p-gold-light); color: #713f12; font-weight: 600; box-shadow: 0 0 0 2px var(--p-green); }
+  .step-pending { background: #f3f4f6; color: #4b5563; }
+  .step-skip { background: #f9fafb; color: #9ca3af; text-decoration: line-through; }
+  .swatch { display: inline-block; width: 8px; height: 8px; border-radius: 9999px; }
+  .swatch-green { background: #16a34a; }
+  .swatch-yellow { background: #eab308; }
+
+  .act-btn {
+    border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 600; color: #fff; border: none; white-space: nowrap;
+  }
+  .act-btn.pending-c { background: var(--p-green); }
+  .act-btn.working-c { background: var(--p-dark); }
+  .expand-btn {
+    margin-left: 4px; border-radius: 8px; border: 1px solid var(--edge); background: var(--surface);
+    color: #6b7280; padding: 6px 8px; font-size: 12px;
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#">Pearadox <span>Parts</span></a>
+    <div class="nav-right">
+      <span class="username">Grace Hopper</span>
+      <span class="icon-btn" title="Toggle theme">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+      </span>
+      <button class="logout-btn">Log out</button>
+    </div>
+  </div>
+  <nav class="links">
+    <div class="links-row">
+      <a class="pill-link" href="#">Dashboard</a>
+      <a class="pill-link active" href="#">Parts</a>
+      <a class="pill-link" href="#">Submit</a>
+      <a class="pill-link" href="#">Subsystems</a>
+      <a class="pill-link" href="#">Roster</a>
+      <a class="pill-link" href="#">Guests</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="page-head">
+    <h1>Parts Queue</h1>
+    <a class="btn-submit" href="#">+ Submit a part</a>
+  </div>
+
+  <a class="banner-gold" href="#">3 guest team requests are waiting for review.</a>
+
+  <div class="filter-bar">
+    <div class="filter-row">
+      <span class="tab active">Active</span>
+      <span class="tab">Completed</span>
+      <span class="tab">Canceled</span>
+      <span class="tab">All</span>
+      <span class="view-toggle">
+        <button class="active">Table</button>
+        <button>Cards</button>
+      </span>
+    </div>
+
+    <div class="chip-row">
+      <span class="chip">All machines</span>
+      <span class="chip">CAM / G-code (2)</span>
+      <span class="chip active">CNC Router (4)</span>
+      <span class="chip">Mill (2)</span>
+      <span class="chip">Lathe (1)</span>
+      <span class="chip">Laser (1)</span>
+      <span class="chip">Deburr (3)</span>
+      <span class="chip">Powder Coat (2)</span>
+    </div>
+
+    <div class="search-row">
+      <input class="search-input" placeholder="Search part names" value="">
+      <button class="search-btn">Search</button>
+      <select class="select"><option>All subsystems</option></select>
+      <select class="select"><option>All builds</option></select>
+      <select class="select"><option>All materials</option></select>
+    </div>
+
+    <label class="group-check">
+      <input type="checkbox" checked>
+      Group into runs (material, thickness, endmill)
+    </label>
+  </div>
+
+  <div class="table-wrap">
+    <table class="parts">
+      <thead>
+        <tr>
+          <th>Part</th>
+          <th>Stock</th>
+          <th class="right">Qty</th>
+          <th>Tooling</th>
+          <th>Status</th>
+          <th>Route</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="group-hdr">
+          <th colspan="7">
+            <span class="group-title">0.250 in 6061AL &middot; 1/4 in 2-flute
+              <span class="sub">2 parts, 4 pieces &middot; tightest R 0.130 in</span>
+            </span>
+          </th>
+        </tr>
+        <tr class="datarow">
+          <td>
+            <a class="part-link" href="#">D-GBX03_0250_6061AL_2_2026</a>
+            <span class="chipflag">tap</span>
+            <span class="part-sub">GBX &middot; left gearbox plate</span>
+          </td>
+          <td><span class="stock-main">0.250 in</span><span class="part-sub">6061AL</span></td>
+          <td class="right">2</td>
+          <td>
+            <span class="tooling-main">1/4 in 2-flute</span>
+            <span class="tooling-sub">R 0.130 in &middot; &empty; 0.201 in</span>
+          </td>
+          <td><span class="badge badge-inwork">In Work</span></td>
+          <td>
+            <ol class="route">
+              <li><span class="step step-done">&check; CAM / G-code</span></li>
+              <li><span class="sep">&rsaquo;</span><span class="step step-inwork">&#9654; CNC Router</span></li>
+              <li><span class="sep">&rsaquo;</span><span class="step step-pending">Deburr</span></li>
+              <li><span class="sep">&rsaquo;</span><span class="step step-pending"><span class="swatch swatch-green"></span>Powder Coat</span></li>
+            </ol>
+          </td>
+          <td class="right">
+            <button class="act-btn working-c">Finish</button>
+            <button class="expand-btn">&#9662;</button>
+          </td>
+        </tr>
+        <tr class="datarow">
+          <td>
+            <a class="part-link" href="#">D-GBX04_0250_6061AL_2_2026</a>
+            <span class="part-sub">GBX &middot; right gearbox plate</span>
+          </td>
+          <td><span class="stock-main">0.250 in</span><span class="part-sub">6061AL</span></td>
+          <td class="right">2</td>
+          <td>
+            <span class="tooling-main">1/4 in 2-flute</span>
+            <span class="tooling-sub">R 0.130 in &middot; &empty; 0.201 in</span>
+          </td>
+          <td><span class="badge badge-submitted">Submitted</span></td>
+          <td>
+            <ol class="route">
+              <li><span class="step step-inwork">&#9654; CAM / G-code</span></li>
+              <li><span class="sep">&rsaquo;</span><span class="step step-pending">CNC Router</span></li>
+              <li><span class="sep">&rsaquo;</span><span class="step step-pending">Deburr</span></li>
+              <li><span class="sep">&rsaquo;</span><span class="step step-pending"><span class="swatch swatch-green"></span>Powder Coat</span></li>
+            </ol>
+          </td>
+          <td class="right">
+            <button class="act-btn working-c">Finish</button>
+            <button class="expand-btn">&#9662;</button>
+          </td>
+        </tr>
+
+        <tr class="group-hdr">
+          <th colspan="7">
+            <span class="group-title">0.190 in 7075AL &middot; 1/8 in 2-flute
+              <span class="sub">2 parts, 4 pieces &middot; 1 guest part &middot; tightest R 0.065 in</span>
+            </span>
+          </th>
+        </tr>
+        <tr class="datarow">
+          <td>
+            <a class="part-link" href="#">C-CLW01_0190_7075AL_2_2026</a>
+            <span class="badge badge-guest">Guest &middot; Team 99284</span>
+            <span class="part-sub">CLW &middot; claw finger</span>
+          </td>
+          <td><span class="stock-main">0.190 in</span><span class="part-sub">7075AL</span></td>
+          <td class="right">2</td>
+          <td>
+            <span class="tooling-main">1/8 in 2-flute</span>
+            <span class="tooling-sub">R 0.065 in &middot; &empty; 0.144 in</span>
+          </td>
+          <td><span class="badge badge-inwork">In Work</span></td>
+          <td>
+            <ol class="route">
+              <li><span class="step step-done">&check; CAM / G-code</span></li>
+              <li><span class="sep">&rsaquo;</span><span class="step step-inwork">&#9654; CNC Router</span></li>
+              <li><span class="sep">&rsaquo;</span><span class="step step-pending">Deburr</span></li>
+            </ol>
+          </td>
+          <td class="right">
+            <button class="act-btn working-c">Finish</button>
+            <button class="expand-btn">&#9662;</button>
+          </td>
+        </tr>
+        <tr class="datarow">
+          <td>
+            <a class="part-link" href="#">C-CLW02_0190_7075AL_2_2026</a>
+            <span class="part-sub">CLW &middot; claw finger, mirrored</span>
+          </td>
+          <td><span class="stock-main">0.190 in</span><span class="part-sub">7075AL</span></td>
+          <td class="right">2</td>
+          <td>
+            <span class="tooling-main">1/8 in 2-flute</span>
+            <span class="tooling-sub">R 0.065 in &middot; &empty; 0.144 in</span>
+          </td>
+          <td><span class="badge badge-submitted">Submitted</span></td>
+          <td>
+            <ol class="route">
+              <li><span class="step step-pending">CAM / G-code</span></li>
+              <li><span class="sep">&rsaquo;</span><span class="step step-pending">CNC Router</span></li>
+              <li><span class="sep">&rsaquo;</span><span class="step step-pending">Deburr</span></li>
+            </ol>
+          </td>
+          <td class="right">
+            <button class="act-btn pending-c">Start</button>
+            <button class="expand-btn">&#9662;</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Competition Scheduler mockup: grid editor</title>
+<style>
+  :root {
+    --p-green: #5ABF34;
+    --p-dark: #3D5B25;
+    --p-gold: #E2A215;
+    --p-green-light: #eaf7e2;
+    --p-gold-light: #fdf4dc;
+    --bg: #f9fafb;
+    --fg: #171717;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+    --red-50: #fef2f2;
+    --red-100: #fee2e2;
+    --red-700: #b91c1c;
+    --red-900: #7f1d1d;
+    --amber-50: #fffbeb;
+    --amber-800: #92400e;
+    --amber-900: #78350f;
+    --blue-50: #eff6ff;
+    --blue-900: #1e3a8a;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+  }
+  .nav {
+    background: var(--p-dark); color: #fff;
+    display: flex; align-items: center; gap: 16px;
+    padding: 8px 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+  .brand .dot { width: 12px; height: 12px; border-radius: 2px; background: var(--p-green); display: inline-block; }
+  .nav a { color: #fff; text-decoration: none; font-size: 13px; }
+  .nav a:hover { text-decoration: underline; }
+  .nav .links { display: flex; gap: 12px; }
+  .nav .right { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 13px; }
+  .nav .user { color: rgba(255,255,255,0.7); }
+  .nav .logout { border: 1px solid rgba(255,255,255,0.3); border-radius: 6px; padding: 5px 10px; }
+  main { max-width: 1280px; margin: 0 auto; padding: 12px 16px; }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .toolbar h1 { font-size: 19px; font-weight: 700; color: var(--p-dark); margin: 0; }
+  .pill { background: var(--gray-200); border-radius: 999px; padding: 1px 8px; font-size: 11px; color: var(--gray-700); }
+  .btns { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn { border-radius: 6px; padding: 6px 12px; font-size: 13px; border: 1px solid var(--gray-300); background: #fff; color: var(--fg); text-decoration: none; cursor: default; }
+  .btn-green { background: var(--p-green); border-color: var(--p-green); color: #fff; font-weight: 600; }
+  .btn-dark { background: var(--p-dark); border-color: var(--p-dark); color: #fff; font-weight: 600; }
+  .pitbox { border: 1px solid var(--gray-200); background: #fff; border-radius: 8px; padding: 8px 12px; margin-bottom: 10px; font-size: 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pitbox strong { color: var(--gray-900); font-size: 13px; }
+  .pitbox .desc { color: var(--gray-600); }
+  .pitbox .right { margin-left: auto; display: flex; gap: 8px; }
+  .grid-layout { display: grid; grid-template-columns: 1fr 300px; gap: 14px; align-items: start; }
+  .day-card { border: 1px solid var(--gray-200); background: #fff; border-radius: 8px; overflow: hidden; }
+  .day-head { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--gray-200); padding: 6px 10px; }
+  .day-head h2 { font-size: 14px; font-weight: 600; margin: 0; color: var(--gray-900); }
+  .impact-tag { background: var(--p-gold-light); color: var(--p-gold); border-radius: 999px; padding: 1px 8px; font-size: 10px; }
+  table.grid { width: 100%; border-collapse: collapse; font-size: 11px; }
+  table.grid th, table.grid td { border-bottom: 1px solid var(--gray-100); padding: 3px 4px; text-align: center; white-space: nowrap; }
+  table.grid thead th { background: var(--gray-50); border-bottom: 1px solid var(--gray-200); color: var(--gray-600); font-weight: 500; padding: 4px; }
+  table.grid thead th.role-head { text-align: left; background: var(--gray-50); font-weight: 600; color: var(--fg); border-right: 1px solid var(--gray-200); min-width: 120px; }
+  tr.agenda th { background: #fff; font-weight: 400; font-style: italic; color: var(--gray-500); border-bottom: 1px solid var(--gray-200); font-size: 10px; }
+  tr.agenda th.role-head { text-align: left; border-right: 1px solid var(--gray-200); font-style: normal; color: var(--gray-500); }
+  td.role-name { text-align: left; font-weight: 500; border-right: 1px solid var(--gray-100); color: var(--gray-800); background: #fff; }
+  td.role-name .mentor { color: var(--gray-400); margin-left: 3px; font-weight: 400; }
+  .cell-btn { display: block; width: 100%; height: 22px; line-height: 22px; border-radius: 4px; padding: 0 4px; font-size: 11px; }
+  .cell-empty { border: 1px dashed var(--gray-200); color: var(--gray-300); }
+  .cell-manual { background: var(--p-green-light); color: var(--p-dark); font-weight: 600; }
+  .cell-generated { background: var(--blue-50); color: var(--blue-900); }
+  .cell-conflict { background: var(--red-100); color: var(--red-900); font-weight: 600; }
+  aside { display: flex; flex-direction: column; gap: 10px; }
+  .panel { border: 1px solid var(--gray-200); background: #fff; border-radius: 8px; padding: 10px; }
+  .panel-green { border-color: var(--p-green); box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--gray-900); margin-bottom: 6px; }
+  .panel-head .x { color: var(--gray-400); font-weight: 400; cursor: default; }
+  .cand-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  .cand { display: flex; align-items: center; gap: 6px; padding: 5px 6px; border-radius: 5px; font-size: 12px; }
+  .cand:hover, .cand.top { background: var(--p-green-light); }
+  .cand .member { font-weight: 600; }
+  .cand .tag { font-size: 10px; color: var(--p-dark); }
+  .cand .shifts { margin-left: auto; font-size: 10px; color: var(--gray-500); }
+  .until-row { font-size: 11px; color: var(--gray-600); display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .until-row select { border: 1px solid var(--gray-300); border-radius: 5px; padding: 2px 5px; font-size: 11px; }
+  h3.p-title { font-size: 12px; font-weight: 700; color: var(--gray-900); margin: 0 0 6px; }
+  h3.p-title .count { font-weight: 400; color: var(--gray-500); }
+  ul.findings { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; font-size: 11px; max-height: 190px; overflow: hidden; }
+  ul.findings li { border-radius: 5px; padding: 4px 6px; }
+  li.f-error { background: var(--red-50); color: var(--red-900); }
+  li.f-warn { background: var(--amber-50); color: var(--amber-800); }
+  table.shifts { width: 100%; font-size: 11px; border-collapse: collapse; }
+  table.shifts th { text-align: left; color: var(--gray-500); font-weight: 500; padding: 2px 4px 4px; }
+  table.shifts td { padding: 2px 4px; border-top: 1px solid var(--gray-100); }
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <span class="brand"><span class="dot"></span>Pearadox Schedule</span>
+    <span class="links"><a href="#">Events</a><a href="#">Roster</a></span>
+    <span class="right"><span class="user">rfranklin</span><span class="logout">Log out</span></span>
+  </nav>
+  <main>
+    <div class="toolbar">
+      <h1>Example Regional</h1>
+      <span class="pill">draft</span>
+      <div class="btns">
+        <a class="btn" href="#">Days &amp; setup</a>
+        <a class="btn" href="#">Roster &amp; roles</a>
+        <a class="btn" href="#">Availability</a>
+        <a class="btn" href="#">Export CSV</a>
+        <a class="btn btn-green" href="#">Generate</a>
+        <a class="btn" href="#">Clear generated</a>
+        <a class="btn btn-dark" href="#">Publish</a>
+      </div>
+    </div>
+
+    <div class="pitbox">
+      <strong>Pit display link</strong>
+      <span class="desc">Shows the published schedule on a laptop at the venue with nobody signed in. Treat it like a key: anyone with the link can read it.</span>
+      <div class="right">
+        <span class="btn">Copy link</span>
+        <span class="btn">Regenerate</span>
+      </div>
+    </div>
+
+    <div class="grid-layout">
+      <div>
+        <div class="day-card">
+          <div class="day-head">
+            <h2>Day 1, Fri Sep 18</h2>
+            <span class="impact-tag">impact day</span>
+          </div>
+          <div>
+            <table class="grid">
+              <thead>
+                <tr>
+                  <th class="role-head">Role</th>
+                  <th>8:00</th><th>9:00</th><th>10:00</th><th>11:00</th><th>12:00</th><th>1:00</th><th>2:00</th><th>3:00</th>
+                </tr>
+                <tr class="agenda">
+                  <th class="role-head">Agenda</th>
+                  <th>Doors</th><th>Quals</th><th>Quals</th><th>Quals</th><th>Lunch</th><th>Quals</th><th>Quals</th><th>Playoffs</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="role-name">Pit Boss</td>
+                  <td><span class="cell-btn cell-manual">Ada L</span></td>
+                  <td><span class="cell-btn cell-manual">Ada L</span></td>
+                  <td><span class="cell-btn cell-manual">Ada L</span></td>
+                  <td><span class="cell-btn cell-empty">+</span></td>
+                  <td><span class="cell-btn cell-generated">Marie C</span></td>
+                  <td><span class="cell-btn cell-generated">Marie C</span></td>
+                  <td><span class="cell-btn cell-generated">Marie C</span></td>
+                  <td><span class="cell-btn cell-generated">Marie C</span></td>
+                </tr>
+                <tr>
+                  <td class="role-name">Pit Crew 1</td>
+                  <td><span class="cell-btn cell-manual">Rosalind F</span></td>
+                  <td><span class="cell-btn cell-manual">Rosalind F</span></td>
+                  <td><span class="cell-btn cell-empty">+</span></td>
+                  <td><span class="cell-btn cell-generated">Rosalind F</span></td>
+                  <td><span class="cell-btn cell-generated">Rosalind F</span></td>
+                  <td><span class="cell-btn cell-generated">Rosalind F</span></td>
+                  <td><span class="cell-btn cell-generated">Rosalind F</span></td>
+                  <td><span class="cell-btn cell-empty">+</span></td>
+                </tr>
+                <tr>
+                  <td class="role-name">Pit Crew 2</td>
+                  <td><span class="cell-btn cell-generated">George C</span></td>
+                  <td><span class="cell-btn cell-generated">George C</span></td>
+                  <td><span class="cell-btn cell-conflict">George C</span></td>
+                  <td><span class="cell-btn cell-generated">George C</span></td>
+                  <td><span class="cell-btn cell-empty">+</span></td>
+                  <td><span class="cell-btn cell-empty">+</span></td>
+                  <td><span class="cell-btn cell-empty">+</span></td>
+                  <td><span class="cell-btn cell-empty">+</span></td>
+                </tr>
+                <tr>
+                  <td class="role-name">Scout 1</td>
+                  <td><span class="cell-btn cell-empty">+</span></td>
+                  <td><span class="cell-btn cell-generated">Katherine J</span></td>
+                  <td><span class="cell-btn cell-generated">Katherine J</span></td>
+                  <td><span class="cell-btn cell-manual">Katherine J 📌</span></td>
+                  <td><span class="cell-btn cell-empty">+</span></td>
+                  <td><span class="cell-btn cell-generated">Mae J</span></td>
+                  <td><span class="cell-btn cell-generated">Mae J</span></td>
+                  <td><span class="cell-btn cell-generated">Mae J</span></td>
+                </tr>
+                <tr>
+                  <td class="role-name">Scout 2</td>
+                  <td><span class="cell-btn cell-empty">+</span></td>
+                  <td><span class="cell-btn cell-generated">Guion B</span></td>
+                  <td><span class="cell-btn cell-conflict">George C</span></td>
+                  <td><span class="cell-btn cell-empty" style="border-color: var(--p-green); color: var(--p-green);">+</span></td>
+                  <td><span class="cell-btn cell-empty">+</span></td>
+                  <td><span class="cell-btn cell-generated">Alan T</span></td>
+                  <td><span class="cell-btn cell-generated">Alan T</span></td>
+                  <td><span class="cell-btn cell-empty">+</span></td>
+                </tr>
+                <tr>
+                  <td class="role-name">Drive Team<span class="mentor">(mentor)</span></td>
+                  <td colspan="8"><span class="cell-btn cell-manual">Nikola T, Charles B, Hedy L</span></td>
+                </tr>
+                <tr>
+                  <td class="role-name">Media</td>
+                  <td><span class="cell-btn cell-generated">Grace H</span></td>
+                  <td><span class="cell-btn cell-generated">Grace H</span></td>
+                  <td><span class="cell-btn cell-generated">Grace H</span></td>
+                  <td><span class="cell-btn cell-generated">Grace H</span></td>
+                  <td><span class="cell-btn cell-empty">+</span></td>
+                  <td><span class="cell-btn cell-generated">Grace H</span></td>
+                  <td><span class="cell-btn cell-generated">Grace H</span></td>
+                  <td><span class="cell-btn cell-generated">Grace H</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="day-card" style="margin-top: 14px;">
+          <div class="day-head">
+            <h2>Day 2, Sat Sep 19</h2>
+          </div>
+          <div>
+            <table class="grid">
+              <thead>
+                <tr>
+                  <th class="role-head">Role</th>
+                  <th>8:00</th><th>9:00</th><th>10:00</th><th>11:00</th><th>12:00</th><th>1:00</th><th>2:00</th><th>3:00</th>
+                </tr>
+                <tr class="agenda">
+                  <th class="role-head">Agenda</th>
+                  <th>Doors</th><th>Quals</th><th>Quals</th><th>Alliances</th><th>Lunch</th><th>Playoffs</th><th>Playoffs</th><th>Awards</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="role-name">Pit Boss</td>
+                  <td><span class="cell-btn cell-manual">Marie C</span></td>
+                  <td><span class="cell-btn cell-manual">Marie C</span></td>
+                  <td><span class="cell-btn cell-generated">Marie C</span></td>
+                  <td><span class="cell-btn cell-generated">Ada L</span></td>
+                  <td><span class="cell-btn cell-empty">+</span></td>
+                  <td><span class="cell-btn cell-generated">Ada L</span></td>
+                  <td><span class="cell-btn cell-generated">Ada L</span></td>
+                  <td><span class="cell-btn cell-generated">Ada L</span></td>
+                </tr>
+                <tr>
+                  <td class="role-name">Scout 1</td>
+                  <td><span class="cell-btn cell-generated">Rosalind F</span></td>
+                  <td><span class="cell-btn cell-generated">Rosalind F</span></td>
+                  <td><span class="cell-btn cell-generated">Rosalind F</span></td>
+                  <td><span class="cell-btn cell-empty">+</span></td>
+                  <td><span class="cell-btn cell-empty">+</span></td>
+                  <td><span class="cell-btn cell-generated">Katherine J</span></td>
+                  <td><span class="cell-btn cell-generated">Katherine J</span></td>
+                  <td><span class="cell-btn cell-empty">+</span></td>
+                </tr>
+                <tr>
+                  <td class="role-name">Drive Team<span class="mentor">(mentor)</span></td>
+                  <td colspan="8"><span class="cell-btn cell-manual">Nikola T, Charles B, Hedy L</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="panel panel-green">
+          <div class="panel-head"><span>Assign: Scout 2 · 11:00</span><span class="x">&times;</span></div>
+          <div class="until-row">Until <select><option>12:00</option></select></div>
+          <ul class="cand-list">
+            <li class="cand top"><span class="member">Katherine Johnson</span><span class="tag">member</span><span class="shifts">3 shifts</span></li>
+            <li class="cand"><span class="member">Mae Jemison</span><span class="tag">member</span><span class="shifts">3 shifts</span></li>
+            <li class="cand"><span>Marie Curie</span><span class="shifts">4 shifts</span></li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3 class="p-title">Findings <span class="count">(1 error, 4 warnings)</span></h3>
+          <ul class="findings">
+            <li class="f-error">George Washington Carver is in Pit Crew + Scout at once (Day 1 10:00)</li>
+            <li class="f-warn">Scout below capacity on Day 1 (2 slots) [best effort]</li>
+            <li class="f-warn">Media below capacity on Day 1 (1 slot)</li>
+            <li class="f-warn">Grace Hopper has no scouting shift yet</li>
+            <li class="f-warn">Guion Bluford has only 15% free time (overscheduled)</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3 class="p-title">Shift counter</h3>
+          <table class="shifts">
+            <thead><tr><th>Person</th><th>Shifts</th><th>%</th><th>Scout</th></tr></thead>
+            <tbody>
+              <tr><td>Nikola Tesla</td><td>8/8</td><td>100%</td><td></td></tr>
+              <tr><td>George Washington Carver</td><td>8/8</td><td>100%</td><td>&#10003;</td></tr>
+              <tr><td>Grace Hopper</td><td>7/8</td><td>88%</td><td>&mdash;</td></tr>
+              <tr><td>Katherine Johnson</td><td>6/8</td><td>75%</td><td>&#10003;</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel">
+          <h3 class="p-title">Role shares (actual vs target)</h3>
+          <div style="font-size:11px; display:flex; flex-direction:column; gap:2px;">
+            <div style="font-weight:600; color: var(--gray-700); margin-bottom:1px;">Scout</div>
+            <div style="display:flex; justify-content:space-between; color: var(--gray-600);"><span>Katherine Johnson</span><span>38% / 40%</span></div>
+            <div style="display:flex; justify-content:space-between; color: var(--gray-600);"><span>Mae Jemison</span><span>19% / 30%</span></div>
+            <div style="display:flex; justify-content:space-between; color: var(--gray-600);"><span>Guion Bluford</span><span>25% / 20%</span></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

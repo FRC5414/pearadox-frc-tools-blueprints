@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Grants Dashboard mockup</title>
+<style>
+  :root{
+    --background:#f9fafb; --surface:#ffffff; --surface-raised:#f3f4f6;
+    --edge:#e5e7eb; --edge-strong:#d1d5db; --foreground:#111827;
+    --muted:#4a5565; --subtle:#6a7282; --faint:#99a1af;
+    --p-green:#5ABF34; --p-dark:#3D5B25; --p-gold:#E2A215;
+    --p-green-light:#eaf7e2; --p-gold-light:#fdf4dc;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--background);color:var(--foreground);
+    font-family:Arial,Helvetica,"Segoe UI",sans-serif;}
+  a{color:inherit;text-decoration:none;}
+  header{border-bottom:1px solid var(--edge);background:var(--surface);}
+  .wrap{max-width:1024px;margin:0 auto;padding:0 16px;}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;}
+  .brand{font-size:18px;font-weight:700;color:var(--p-dark);white-space:nowrap;}
+  .brand span{color:var(--p-gold);}
+  .topright{display:flex;align-items:center;gap:12px;}
+  .user{font-size:14px;color:var(--subtle);}
+  .icon-btn{width:30px;height:30px;border-radius:9999px;border:1px solid var(--edge-strong);
+    background:var(--surface);display:flex;align-items:center;justify-content:center;}
+  .logout{font-size:13px;font-weight:500;color:var(--muted);border:1px solid var(--edge-strong);
+    border-radius:9999px;padding:5px 12px;background:var(--surface);}
+  nav{max-width:1024px;margin:0 auto;padding:0 8px;overflow-x:auto;}
+  .navrow{display:flex;gap:4px;padding-bottom:8px;}
+  .pill{border-radius:9999px;padding:8px 16px;font-size:14px;font-weight:500;white-space:nowrap;}
+  .pill.active{background:var(--p-dark);color:#fff;}
+  .pill:not(.active){color:var(--muted);}
+  main{max-width:1024px;margin:0 auto;padding:16px;}
+  .headrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;}
+  h1{font-size:24px;font-weight:700;color:var(--p-dark);margin:0;}
+  .season{margin-left:8px;font-size:16px;font-weight:500;color:#9ca3af;}
+  .btn-primary{border-radius:9999px;background:var(--p-green);color:#fff;font-size:14px;font-weight:600;
+    padding:10px 20px;border:none;}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px;}
+  .tile{border-radius:8px;border:1px solid var(--edge);background:var(--surface);padding:12px;display:block;}
+  .tile .num{font-size:24px;font-weight:700;color:var(--p-dark);margin:0 0 2px;}
+  .tile .label{font-size:12px;color:var(--subtle);margin:0;}
+  section{margin-bottom:24px;}
+  h2{font-size:18px;font-weight:600;color:var(--p-dark);margin:0 0 8px;}
+  .empty{font-size:14px;color:var(--subtle);margin:0;}
+  .cardgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .app-card{display:block;border:1px solid var(--edge);background:var(--surface);border-radius:8px;padding:12px;}
+  .row-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;}
+  .funder-name{font-size:14px;font-weight:600;color:var(--p-dark);}
+  .row-meta{margin-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;font-size:12px;color:var(--subtle);}
+  .due-soon{font-weight:600;color:#dc2626;}
+  .amt{font-weight:600;color:var(--p-dark);}
+  .badge{display:inline-flex;align-items:center;border-radius:9999px;padding:2px 10px;font-size:12px;font-weight:600;white-space:nowrap;}
+  .badge-notopen{background:var(--surface-raised);color:#4b5563;}
+  .badge-open{background:#eff6ff;color:#1d4ed8;}
+  .badge-inprogress{background:var(--p-gold-light);color:#854d0e;}
+  .badge-submitted{background:var(--p-green-light);color:var(--p-dark);}
+  .badge-awarded{background:var(--p-green);color:#fff;}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a class="brand">Pearadox <span>Grants</span></a>
+    <div class="topright">
+      <span class="user">Ada L.</span>
+      <span class="icon-btn" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4a5565" stroke-width="2">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+        </svg>
+      </span>
+      <span class="logout">Log out</span>
+    </div>
+  </div>
+  <nav>
+    <div class="navrow">
+      <a class="pill active">Dashboard</a>
+      <a class="pill">Applications</a>
+      <a class="pill">Funders</a>
+      <a class="pill">Q&amp;A Bank</a>
+      <a class="pill">Demographics</a>
+      <a class="pill">Reference</a>
+      <a class="pill">Import History</a>
+      <a class="pill">Roster</a>
+      <a class="pill">Rollover</a>
+    </div>
+  </nav>
+</header>
+<main>
+  <div class="headrow">
+    <h1>Grants Dashboard<span class="season">season 2027</span></h1>
+    <button class="btn-primary">+ New application</button>
+  </div>
+
+  <section class="tiles">
+    <a class="tile">
+      <p class="num">9</p>
+      <p class="label">Active</p>
+    </a>
+    <a class="tile">
+      <p class="num">3</p>
+      <p class="label">Submitted</p>
+    </a>
+    <a class="tile">
+      <p class="num">4</p>
+      <p class="label">Awarded</p>
+    </a>
+    <div class="tile">
+      <p class="num">$18,500</p>
+      <p class="label">Awarded this season</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Upcoming deadlines</h2>
+    <div class="cardgrid">
+      <a class="app-card">
+        <div class="row-top"><span class="funder-name">Example Aerospace Foundation</span><span class="badge badge-inprogress">In progress</span></div>
+        <div class="row-meta"><span class="due-soon">Due Sep 20, 2027</span><span>Ada L., Grace H.</span></div>
+      </a>
+      <a class="app-card">
+        <div class="row-top"><span class="funder-name">Demo Energy Partners</span><span class="badge badge-open">Open</span></div>
+        <div class="row-meta"><span class="due-soon">Due Sep 28, 2027</span><span>Katherine J.</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Opens soon</h2>
+    <div class="cardgrid">
+      <a class="app-card">
+        <div class="row-top"><span class="funder-name">Sample Manufacturing Co.</span><span class="badge badge-notopen">Not open</span></div>
+        <div class="row-meta"><span>Opens Oct 5, 2027</span></div>
+      </a>
+      <a class="app-card">
+        <div class="row-top"><span class="funder-name">Sample STEM Alliance</span><span class="badge badge-notopen">Not open</span></div>
+        <div class="row-meta"><span>Opens Oct 15, 2027</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>In progress</h2>
+    <div class="cardgrid">
+      <a class="app-card">
+        <div class="row-top"><span class="funder-name">Placeholder Foundation</span><span class="badge badge-inprogress">In progress</span></div>
+        <div class="row-meta"><span>Due Nov 1, 2027</span><span>Mae J.</span></div>
+      </a>
+      <a class="app-card">
+        <div class="row-top"><span class="funder-name">Example Robotics Fund</span><span class="badge badge-inprogress">In progress</span></div>
+        <div class="row-meta"><span>Due Nov 10, 2027</span><span>Nikola T., Rosalind F.</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>My assignments</h2>
+    <div class="cardgrid">
+      <a class="app-card">
+        <div class="row-top"><span class="funder-name">Example Aerospace Foundation</span><span class="badge badge-inprogress">In progress</span></div>
+        <div class="row-meta"><span class="due-soon">Due Sep 20, 2027</span><span>Ada L., Grace H.</span></div>
+      </a>
+      <a class="app-card">
+        <div class="row-top"><span class="funder-name">Placeholder Foundation</span><span class="badge badge-inprogress">In progress</span></div>
+        <div class="row-meta"><span>Due Nov 1, 2027</span><span>Ada L.</span></div>
+      </a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

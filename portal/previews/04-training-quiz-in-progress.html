@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mockup: Training Quiz In Progress</title>
+<style>
+  :root {
+    --background:#f9fafb; --surface:#ffffff;
+    --edge:#e5e7eb;
+    --foreground:#111827; --header:#3D5B25; --p-green:#5ABF34; --p-dark:#3D5B25;
+    --amber-50:#fffbeb; --amber-200:#fde68a; --amber-700:#b45309;
+    --gray-50:#f9fafb; --gray-100:#f3f4f6; --gray-200:#e5e7eb; --gray-300:#d1d5db; --gray-400:#9ca3af; --gray-500:#6b7280; --gray-700:#374151; --gray-900:#111827;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--background); color:var(--foreground);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size:14px; }
+  svg { display:block; }
+  .shell { display:flex; flex-direction:column; min-height:100vh; }
+  .topbar { background:var(--header); height:48px; flex-shrink:0; display:flex; align-items:center; justify-content:space-between; padding:0 16px; }
+  .topbar-left, .topbar-right { display:flex; align-items:center; gap:12px; }
+  .brand { color:#fff; font-weight:700; font-size:14px; }
+  .role-tag { color:rgba(255,255,255,.5); font-size:13px; }
+  .user-name { color:rgba(255,255,255,.6); font-size:13px; }
+  .logout { color:rgba(255,255,255,.7); font-size:13px; }
+  .body-row { display:flex; flex:1; }
+  .sidebar { width:208px; flex-shrink:0; background:var(--surface); border-right:1px solid var(--edge); padding:16px 12px; }
+  .nav-list { display:flex; flex-direction:column; gap:2px; }
+  .nav-item { display:flex; align-items:center; gap:8px; padding:8px 12px; border-radius:8px; font-size:14px; font-weight:500; color:#4a5565; text-decoration:none; }
+  .nav-item.active { background:rgba(90,191,52,.15); color:var(--p-dark); }
+  .nav-item svg { width:16px; height:16px; flex-shrink:0; }
+  .main { flex:1; min-width:0; background:var(--background); }
+  .container { max-width:640px; margin:0 auto; padding:24px 16px; display:flex; flex-direction:column; gap:16px; }
+
+  .crumb { display:flex; align-items:center; gap:10px; font-size:13px; }
+  .crumb-back { color:var(--gray-500); }
+  .crumb-sep { color:var(--gray-300); }
+  .crumb-title { font-size:15px; font-weight:600; color:var(--gray-900); }
+
+  .viewas-note { background:var(--amber-50); border:1px solid var(--amber-200); border-radius:8px; padding:8px 12px; font-size:12px; color:#a16207; }
+
+  .q-card { background:var(--surface); border:1px solid var(--gray-200); border-radius:12px; overflow:hidden; }
+  .q-head { padding:11px 18px; border-bottom:1px solid var(--gray-100); display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .q-num { font-size:12px; font-weight:600; color:var(--gray-500); }
+  .q-badge { font-size:11px; color:var(--gray-400); }
+  .q-badge.multi { font-weight:500; color:var(--amber-700); background:var(--amber-50); border:1px solid var(--amber-200); padding:2px 8px; border-radius:999px; }
+  .q-body { padding:14px 18px; display:flex; flex-direction:column; gap:10px; }
+  .q-text { font-size:13.5px; font-weight:500; color:var(--gray-900); margin:0; line-height:1.4; }
+
+  .opt { display:flex; align-items:flex-start; gap:10px; padding:11px 14px; border-radius:8px; border:2px solid var(--gray-200); background:#fff; }
+  .opt.selected { border-color:var(--p-dark); background:rgba(61,91,37,.05); }
+  .opt-mark { margin-top:2px; width:16px; height:16px; border-radius:999px; border:2px solid var(--gray-300); flex-shrink:0; }
+  .opt-mark.selected { border-color:var(--p-dark); position:relative; }
+  .opt-mark.selected::after { content:""; position:absolute; inset:3px; border-radius:999px; background:var(--p-dark); }
+  .opt-mark.sq { border-radius:4px; }
+  .opt-mark.sq.selected::after { content:"\2713"; position:static; background:none; color:#fff; font-size:10px; display:flex; align-items:center; justify-content:center; }
+  .opt-mark.sq.selected { background:var(--p-dark); }
+  .opt-text { font-size:13px; color:var(--gray-900); }
+
+  .footer-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:4px; }
+  .answered-note { font-size:12px; color:var(--gray-400); }
+  .submit-btn { padding:10px 22px; background:var(--p-dark); color:#fff; font-size:13px; font-weight:500; border-radius:8px; opacity:.4; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <div class="topbar-left">
+      <span class="brand">Pearadox 5414</span>
+      <span class="role-tag">Member Portal</span>
+    </div>
+    <div class="topbar-right">
+      <span class="user-name">Katherine Johnson</span>
+      <span class="logout">Log out</span>
+    </div>
+  </div>
+  <div class="body-row">
+    <div class="sidebar">
+      <div class="nav-list">
+        <a class="nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>Home</a>
+        <a class="nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>To Do</a>
+        <a class="nav-item active" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>Training</a>
+        <a class="nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Attendance</a>
+        <a class="nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>Schedule</a>
+        <a class="nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996 .608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Settings</a>
+      </div>
+    </div>
+    <div class="main">
+      <div class="container">
+
+        <div class="crumb">
+          <span class="crumb-back">&larr; Training</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-title">Robot Safety Quiz</span>
+        </div>
+
+        <div class="q-card">
+          <div class="q-head">
+            <span class="q-num">Question 1</span>
+            <span class="q-badge">Choose one</span>
+          </div>
+          <div class="q-body">
+            <p class="q-text">Before operating a drill press, what should you always check first?</p>
+            <div class="opt selected">
+              <div class="opt-mark selected"></div>
+              <span class="opt-text">That the workpiece is clamped down and safety glasses are on</span>
+            </div>
+            <div class="opt">
+              <div class="opt-mark"></div>
+              <span class="opt-text">That the drill bit matches the color of the bench</span>
+            </div>
+            <div class="opt">
+              <div class="opt-mark"></div>
+              <span class="opt-text">That a mentor is standing nearby, whether or not they are watching</span>
+            </div>
+            <div class="opt">
+              <div class="opt-mark"></div>
+              <span class="opt-text">Nothing, drill presses are always ready to use</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-head">
+            <span class="q-num">Question 2</span>
+            <span class="q-badge multi">Select all that apply</span>
+          </div>
+          <div class="q-body">
+            <p class="q-text">Which of these require closed-toe shoes in the shop? (Select all that apply)</p>
+            <div class="opt selected">
+              <div class="opt-mark sq selected"></div>
+              <span class="opt-text">Using the drill press</span>
+            </div>
+            <div class="opt selected">
+              <div class="opt-mark sq selected"></div>
+              <span class="opt-text">Using the bandsaw</span>
+            </div>
+            <div class="opt">
+              <div class="opt-mark sq"></div>
+              <span class="opt-text">Sitting at the programming laptops</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-head">
+            <span class="q-num">Question 3</span>
+            <span class="q-badge">Choose one</span>
+          </div>
+          <div class="q-body">
+            <p class="q-text">If you notice a machine guard is missing or damaged, what should you do?</p>
+            <div class="opt">
+              <div class="opt-mark"></div>
+              <span class="opt-text">Use the machine carefully anyway</span>
+            </div>
+            <div class="opt">
+              <div class="opt-mark"></div>
+              <span class="opt-text">Tell a mentor and do not use the machine until it is fixed</span>
+            </div>
+            <div class="opt">
+              <div class="opt-mark"></div>
+              <span class="opt-text">Fix the guard yourself before anyone notices</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-row">
+          <span class="answered-note">2/5 answered</span>
+          <span class="submit-btn">Submit</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

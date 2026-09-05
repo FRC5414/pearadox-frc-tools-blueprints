@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Parts Tracker: Part Detail (mockup)</title>
+<style>
+  :root {
+    --background: #f9fafb;
+    --surface: #ffffff;
+    --edge: #e5e7eb;
+    --edge-strong: #d1d5db;
+    --foreground: #111827;
+    --muted: #4b5563;
+    --subtle: #6b7280;
+    --p-green: #5ABF34;
+    --p-dark: #3D5B25;
+    --p-gold-light: #fdf4dc;
+    --p-green-light: #eaf7e2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  header.nav { background: var(--surface); border-bottom: 1px solid var(--edge); }
+  .nav-inner { max-width: 1024px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { font-size: 18px; font-weight: 700; color: var(--p-dark); text-decoration: none; }
+  .brand span { color: var(--p-green); }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .username { font-size: 13px; color: var(--subtle); }
+  .icon-btn { width: 30px; height: 30px; border-radius: 9999px; border: 1px solid var(--edge); background: var(--surface); display: inline-flex; align-items: center; justify-content: center; }
+  .logout-btn { border-radius: 9999px; border: 1px solid var(--edge-strong); background: var(--surface); color: var(--muted); font-size: 13px; font-weight: 500; padding: 6px 14px; }
+  nav.links { max-width: 1024px; margin: 0 auto; padding: 0 8px; }
+  .links-row { display: flex; gap: 4px; padding-bottom: 8px; }
+  .pill-link { border-radius: 9999px; padding: 8px 16px; font-size: 14px; font-weight: 500; white-space: nowrap; color: var(--muted); text-decoration: none; }
+  .pill-link.active { background: var(--p-dark); color: #fff; }
+
+  main { max-width: 780px; margin: 0 auto; padding: 10px 16px; display: flex; flex-direction: column; gap: 7px; }
+
+  .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  h1 { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 20px; font-weight: 700; color: var(--p-dark); margin: 0; word-break: break-all; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; border-radius: 9999px; padding: 2px 10px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .badge-inwork { background: var(--p-gold-light); color: #854d0e; }
+  .badge-guest { background: var(--p-gold-light); color: #713f12; font-size: 11px; padding: 2px 8px; }
+  .nickname { margin: 2px 0 0; color: #374151; }
+
+  .meta-card { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 16px; border-radius: 8px; border: 1px solid var(--edge); background: var(--surface); padding: 8px 14px; font-size: 13px; }
+  .meta-card .full { grid-column: span 3; }
+  .meta-k { font-size: 12px; color: #9ca3af; margin: 0; }
+  .meta-v { color: #1f2937; margin: 2px 0 0; }
+
+  .action-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .btn-outline { border-radius: 8px; border: 1px solid var(--edge-strong); background: var(--surface); color: #374151; font-size: 13px; font-weight: 600; padding: 7px 14px; }
+  .btn-outline.on { background: var(--p-green); color: #fff; border-color: var(--p-green); }
+  .btn-solid-dark { border-radius: 8px; background: var(--p-dark); color: #fff; font-size: 13px; font-weight: 600; padding: 7px 14px; border: none; }
+
+  .tooling-card { display: flex; flex-direction: column; gap: 3px; border-radius: 8px; border: 1px solid var(--edge); background: var(--surface); padding: 6px 12px; }
+  .tooling-label { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #9ca3af; }
+  .tooling-line { font-size: 13px; }
+  .tooling-line .val { font-weight: 600; color: var(--p-dark); }
+  .tap-warn { border-radius: 6px; background: #fffbeb; color: #78350f; font-weight: 600; font-size: 13px; padding: 6px 8px; }
+
+  h2.section-title { font-size: 16px; font-weight: 600; color: var(--p-dark); margin: 0 0 5px; }
+
+  .ops-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+  .op-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-radius: 8px; border: 1px solid var(--edge); background: var(--surface); padding: 7px 12px; }
+  .op-seq { font-size: 12px; color: #9ca3af; }
+  .op-name { flex: 1; font-size: 14px; font-weight: 500; min-width: 100px; }
+  .op-badge { display: inline-flex; align-items: center; gap: 4px; border-radius: 9999px; padding: 2px 10px; font-size: 12px; font-weight: 500; white-space: nowrap; }
+  .op-done { background: var(--p-green-light); color: var(--p-dark); }
+  .op-inwork { background: var(--p-gold-light); color: #854d0e; font-weight: 600; }
+  .op-pending { background: #f3f4f6; color: #4b5563; }
+  .op-who { font-size: 12px; color: #6b7280; white-space: nowrap; }
+  .op-actions { display: flex; gap: 6px; }
+  .btn-op-primary { border-radius: 8px; background: var(--p-green); color: #fff; font-size: 13px; font-weight: 600; padding: 6px 14px; border: none; white-space: nowrap; }
+  .btn-op-secondary { border-radius: 8px; border: 1px solid var(--edge-strong); color: #4b5563; font-size: 13px; padding: 6px 10px; background: var(--surface); white-space: nowrap; }
+  .reorder { display: flex; gap: 4px; margin-left: auto; }
+  .reorder button { border-radius: 8px; border: 1px solid var(--edge-strong); background: var(--surface); color: #4b5563; padding: 6px 10px; font-size: 13px; }
+
+  .bottom-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn-danger-outline { border-radius: 8px; border: 1px solid #fca5a5; background: var(--surface); color: #dc2626; font-size: 14px; font-weight: 600; padding: 10px 16px; }
+  .btn-danger-solid { border-radius: 8px; background: #dc2626; color: #fff; font-size: 14px; font-weight: 600; padding: 10px 16px; border: none; margin-left: auto; }
+  .override-select { border-radius: 8px; border: 1px solid var(--edge-strong); padding: 8px; font-size: 14px; background: var(--surface); }
+
+  .timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; font-size: 13px; }
+  .timeline li { display: flex; flex-wrap: wrap; gap: 8px; border-radius: 6px; background: var(--surface); padding: 6px 12px; }
+  .tl-time { font-size: 12px; color: #9ca3af; white-space: nowrap; }
+  .tl-text { color: #1f2937; }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#">Pearadox <span>Parts</span></a>
+    <div class="nav-right">
+      <span class="username">Katherine Johnson</span>
+      <span class="icon-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+      </span>
+      <button class="logout-btn">Log out</button>
+    </div>
+  </div>
+  <nav class="links">
+    <div class="links-row">
+      <a class="pill-link" href="#">Dashboard</a>
+      <a class="pill-link active" href="#">Parts</a>
+      <a class="pill-link" href="#">Submit</a>
+      <a class="pill-link" href="#">Subsystems</a>
+      <a class="pill-link" href="#">Roster</a>
+      <a class="pill-link" href="#">Guests</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <header>
+    <div class="title-row">
+      <h1>P-INT02_0125_6061AL_4_2026</h1>
+      <span class="badge badge-inwork">In Work</span>
+    </div>
+    <p class="nickname">intake side rail</p>
+  </header>
+
+  <section class="meta-card">
+    <div><p class="meta-k">Subsystem</p><p class="meta-v">INT: Intake (2026)</p></div>
+    <div><p class="meta-k">Robot build</p><p class="meta-v">P: Proto bot</p></div>
+    <div><p class="meta-k">Version</p><p class="meta-v">A</p></div>
+    <div><p class="meta-k">Thickness</p><p class="meta-v">0.125 in</p></div>
+    <div><p class="meta-k">Material</p><p class="meta-v">6061AL</p></div>
+    <div><p class="meta-k">Quantity</p><p class="meta-v">4</p></div>
+    <div><p class="meta-k">Year</p><p class="meta-v">2026</p></div>
+    <div><p class="meta-k">Designers</p><p class="meta-v">Rosalind Franklin</p></div>
+    <div><p class="meta-k">Receivers</p><p class="meta-v">Guion Bluford</p></div>
+    <div class="full"><p class="meta-k">Submitted by</p><p class="meta-v">Rosalind Franklin &middot; Aug 30, 2026, 4:12 PM</p></div>
+  </section>
+
+  <section class="action-row">
+    <button class="btn-outline on">Hide DXF</button>
+    <button class="btn-outline">View drawing</button>
+    <button class="btn-outline">Check DXF</button>
+    <button class="btn-solid-dark">Download DXF</button>
+    <button class="btn-outline">Onshape &#8599;</button>
+  </section>
+
+  <div class="tooling-card">
+    <span class="tooling-label">Tooling</span>
+    <p class="tooling-line"><span style="color:#6b7280;">Endmill: </span><span class="val">1/4 in 2-flute</span>
+      <span style="color:#9ca3af; font-size:12px;"> (min inside radius 0.145 in)</span>
+      <span style="color:#6b7280;"> &middot; Drills: </span>qty 6 @ 0.201 in clearance</p>
+  </div>
+
+  <section>
+    <h2 class="section-title">Operations</h2>
+    <ol class="ops-list">
+      <li class="op-row">
+        <span class="op-seq">1.</span>
+        <span class="op-name">CAM / G-code</span>
+        <span class="op-badge op-done">done</span>
+        <span class="op-who">Alan Turing &middot; done Aug 31, 2026, 9:02 AM</span>
+      </li>
+      <li class="op-row">
+        <span class="op-seq">2.</span>
+        <span class="op-name">CNC Router</span>
+        <span class="op-badge op-inwork">in work</span>
+        <span class="op-who">Rosalind Franklin &middot; since Sep 1, 2026, 8:40 AM</span>
+        <span class="op-actions">
+          <button class="btn-op-primary">Finish</button>
+          <button class="btn-op-secondary">Undo start</button>
+        </span>
+        <span class="reorder">
+          <button>&uarr;</button>
+          <button>&darr;</button>
+        </span>
+      </li>
+      <li class="op-row">
+        <span class="op-seq">3.</span>
+        <span class="op-name">Deburr</span>
+        <span class="op-badge op-pending">pending</span>
+        <span class="reorder">
+          <button>&uarr;</button>
+          <button>&darr;</button>
+        </span>
+      </li>
+      <li class="op-row">
+        <span class="op-seq">4.</span>
+        <span class="op-name">Powder Coat</span>
+        <span class="op-badge op-pending">pending</span>
+        <select style="border-radius:8px; border:1px solid var(--edge-strong); padding:4px 8px; font-size:13px;"><option>Green</option><option>Yellow</option></select>
+        <span class="reorder">
+          <button>&uarr;</button>
+          <button>&darr;</button>
+        </span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="bottom-actions">
+    <button class="btn-danger-outline">Cancel part</button>
+    <select class="override-select"><option>Override status...</option></select>
+    <button class="btn-danger-solid">Delete part</button>
+  </section>
+
+  <section>
+    <h2 class="section-title">Timeline</h2>
+    <ol class="timeline">
+      <li><span class="tl-time">Sep 1, 2026, 8:40 AM</span><span class="tl-text">Rosalind Franklin started (Submitted -&gt; In Work)</span></li>
+      <li><span class="tl-time">Aug 31, 2026, 9:02 AM</span><span class="tl-text">Alan Turing finished: CAM / G-code</span></li>
+    </ol>
+  </section>
+</main>
+
+</body>
+</html>

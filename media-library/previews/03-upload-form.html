@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Media Library preview: upload form</title>
+<style>
+  :root { --p-green: #5abf34; --p-dark: #3d5b25; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: #f9fafb; color: #111827;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 700px; margin: 0 auto; padding: 16px 24px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+  .back { font-size: 12px; font-weight: 500; color: #6b7280; }
+  h1 { font-size: 20px; font-weight: 700; margin: 0; }
+  h1 .brand { color: var(--p-dark); }
+  .help-pill {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500;
+    color: #6b7280; background: #f3f4f6; border-radius: 999px; padding: 6px 10px;
+  }
+  .help-pill .q {
+    display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px;
+    border-radius: 999px; border: 1px solid currentColor; font-size: 9px; font-weight: 700;
+  }
+
+  .banner {
+    border-radius: 10px; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 12px 16px;
+    font-size: 13px; margin-bottom: 16px;
+  }
+  .banner .t { font-weight: 600; color: #14532d; margin: 0 0 2px; }
+  .banner .d { color: #166534; margin: 0; }
+
+  .dropzone {
+    width: 100%; border-radius: 12px; border: 2px dashed #d1d5db; background: #fff;
+    padding: 34px; text-align: center; font-size: 13px; color: #6b7280; margin-bottom: 16px;
+  }
+
+  .filelist {
+    border-radius: 12px; background: #fff; border: 1px solid #e5e7eb; margin-bottom: 16px;
+    font-size: 13px; overflow: hidden;
+  }
+  .filerow {
+    display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-top: 1px solid #f3f4f6;
+  }
+  .filerow:first-child { border-top: none; }
+  .filerow .fname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .filerow .fsize { font-size: 11px; color: #9ca3af; flex-shrink: 0; }
+  .filerow .fstatus { font-size: 11px; flex-shrink: 0; width: 70px; text-align: right; }
+  .fstatus.done { color: #16a34a; }
+  .fstatus.failed { color: #dc2626; }
+  .fstatus.pct { color: #6b7280; }
+  .progressbar { width: 60px; height: 5px; border-radius: 999px; background: #e5e7eb; overflow: hidden; flex-shrink: 0; }
+  .progressbar .fill { height: 100%; background: var(--p-green); }
+
+  .card { border-radius: 12px; background: #fff; border: 1px solid #e5e7eb; padding: 16px; margin-bottom: 16px; }
+  .card .label { font-size: 13px; font-weight: 600; margin: 0 0 8px; }
+  select, input[type=text] {
+    border-radius: 8px; border: 1px solid #d1d5db; padding: 8px 10px; font-size: 13px; color: #111827;
+  }
+  .yearselect { width: 100%; margin-bottom: 6px; background: #fff; }
+  .hint { font-size: 11px; color: #6b7280; margin: 0; }
+
+  .tag-editor { display: flex; gap: 6px; margin-bottom: 6px; }
+  .tag-editor select { flex-shrink: 0; }
+  .tag-editor input { flex: 1; min-width: 0; }
+  .picked { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .picked .chip {
+    border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 500; background: var(--p-dark); color: #fff;
+  }
+  .picked .chip.new { background: #fef3c7; border: 1px solid #fcd34d; color: #78350f; }
+  .picked .chip .tag-new { font-size: 9px; margin-left: 4px; }
+  .picked .chip .rm { margin-left: 6px; opacity: 0.6; }
+
+  .kindrow { display: flex; align-items: flex-start; gap: 8px; margin-top: 8px; }
+  .kindrow .klabel {
+    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: #9ca3af;
+    width: 64px; flex-shrink: 0; padding-top: 6px;
+  }
+  .kindrow .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .kindrow .chip {
+    border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 500; background: #f9fafb;
+    border: 1px solid #e5e7eb; color: #4b5563;
+  }
+  .kindrow .chip.active { background: var(--p-dark); border-color: var(--p-dark); color: #fff; }
+
+  .submit {
+    width: 100%; border-radius: 999px; background: var(--p-dark); color: #fff; font-size: 14px;
+    font-weight: 600; padding: 13px; text-align: center; border: none;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="back">&larr; Back</span>
+    <h1><span class="brand">Pearadox</span> Media upload</h1>
+    <span class="help-pill"><span class="q">?</span> Help</span>
+  </header>
+
+  <div class="banner">
+    <p class="t">Uploading through: Sample Library Demo</p>
+    <p class="d">These get tagged automatically: Sample Library Demo, off-season</p>
+  </div>
+
+  <div class="dropzone">Tap to pick photos and videos (up to 50)</div>
+
+  <div class="filelist">
+    <div class="filerow">
+      <span class="fname">C0301_pit_setup.jpg</span>
+      <span class="fsize">3.2 MB</span>
+      <span class="fstatus done">Done</span>
+    </div>
+    <div class="filerow">
+      <span class="fname">C0302_driver_practice.mov</span>
+      <span class="fsize">41.6 MB</span>
+      <div class="progressbar"><div class="fill" style="width:64%"></div></div>
+      <span class="fstatus pct">64%</span>
+    </div>
+    <div class="filerow">
+      <span class="fname">C0303_scouting_table.jpg</span>
+      <span class="fsize">2.8 MB</span>
+      <span class="fstatus" style="color:#9ca3af">Waiting</span>
+    </div>
+    <div class="filerow">
+      <span class="fname">C0299_wiring_closeup.jpg</span>
+      <span class="fsize">1.9 MB</span>
+      <span class="fstatus failed">Failed</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="label">When were these taken?</p>
+    <select class="yearselect"><option>Work it out from the photo (default)</option></select>
+    <p class="hint">Uploading old photos? Pick the year they are from. Photos with a date inside them get sorted for you.</p>
+  </div>
+
+  <div class="card">
+    <p class="label">Tags (pick at least one)</p>
+    <div class="tag-editor">
+      <select><option>Category</option></select>
+      <input type="text" placeholder="Type to find a tag" value="" readonly>
+    </div>
+    <div class="picked">
+      <span class="chip">off-season</span>
+      <span class="chip new">pit-crew<span class="tag-new">new</span><span class="rm">&times;</span></span>
+    </div>
+    <div class="kindrow">
+      <span class="klabel">Category</span>
+      <div class="chips">
+        <span class="chip active">off-season</span>
+        <span class="chip">frc</span>
+        <span class="chip">build</span>
+        <span class="chip">outreach</span>
+      </div>
+    </div>
+    <div class="kindrow">
+      <span class="klabel">Event</span>
+      <div class="chips">
+        <span class="chip">Example Regional</span>
+        <span class="chip">Sample Library Demo</span>
+      </div>
+    </div>
+    <div class="kindrow">
+      <span class="klabel">Subject</span>
+      <div class="chips">
+        <span class="chip">drivetrain</span>
+        <span class="chip">electrical</span>
+        <span class="chip">autonomous</span>
+      </div>
+    </div>
+  </div>
+
+  <button class="submit">Upload 4 files</button>
+</div>
+</body>
+</html>
