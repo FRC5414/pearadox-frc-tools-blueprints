@@ -55,14 +55,14 @@ README.md              what this is, one paragraph per tool, our stack, honest l
 START-HERE.md          for the non-technical reader: how to build one of these with an AI
 shared/                cross-cutting: accounts and SSO, the shared database, hosting, AI habits
 templates/             the file shapes used here, for teams documenting their own tools
-<tool>/README.md       the concept: the problem, who uses it, what it does, what it replaced
+<tool>/README.md       the concept: the problem, who uses it, what it does, what it replaced; opens with a hero mockup, carries a gallery
 <tool>/START-PROMPT.md a paste-in prompt for the reader's AI
 <tool>/features/       one file per feature
 <tool>/data-model.md   plain-language entities
 <tool>/roles-and-access.md
 <tool>/how-we-built-it.md
 <tool>/limitations-and-backlog.md
-<tool>/previews/       HTML mockups and their PNG renders, invented data only
+<tool>/previews/       HTML mockups and their PNG renders, invented data only; indexed in previews/README.md
 ```
 
 ## Keeping it current
@@ -75,3 +75,36 @@ templates/             the file shapes used here, for teams documenting their ow
   diff as a stranger would.
 - Feature files follow `templates/feature.md`. Keep the section order so a
   reader can compare features across tools.
+
+## Preview images in READMEs
+
+Every tool README embeds its mockups so a visitor sees the tool before reading
+about it; `previews/README.md` stays the full index with the long descriptions.
+The shape is identical in all seven tools (`parts-tracking/README.md` is the
+reference):
+
+- **Hero.** Right under the opening paragraph: the `01-` desktop render as a
+  markdown image linking to its own PNG, then an italic caption ending
+  "Mockup with invented data; [more screens](#what-it-looks-like) below."
+- **Gallery.** A `## What it looks like` section directly after
+  `## What it does`: a fixed disclaimer paragraph, a two-column markdown table
+  of the remaining desktop renders in file order (image row, caption row, an odd
+  leftover alone in the left cell), then every `-phone` render in one centered
+  `<p>` at `width="200"` with a left-to-right caption. A tool with no phone
+  renders omits that paragraph.
+- **Landing page.** The root README shows each tool's hero at `width="720"`
+  under the tool's heading, linking to the tool folder.
+- Captions are one bold two- or three-word title and one sentence, plain
+  language, no names of people, teams, or organizations (not even the invented
+  ones). Adding a mockup means adding it to `previews/README.md` AND the
+  gallery. An animated GIF of a flow drops into the same slot as a PNG.
+- Phone renders are 390x844, desktop renders 1280x800. GitHub renders
+  `width`, `align`, and `alt` attributes and drops everything else, so no
+  `style` attributes.
+
+## Follow-ups
+
+- Animated mockups: none of the previews move. Short GIFs of one or two core
+  flows per tool (scan in and out, submit a part, generate a schedule), rendered
+  from the HTML mockups with invented data, would show the feel better than any
+  still. They go in the hero or gallery slots described above.

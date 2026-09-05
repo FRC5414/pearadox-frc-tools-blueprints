@@ -3,6 +3,13 @@
 The team's outreach and impact history in one searchable place: every outreach
 event, every team helped, every robot built, going back years.
 
+[![The Impact Library home with status chips and document cards](previews/01-impact-library.png)](previews/01-impact-library.png)
+
+*The Impact Library home: a status chip row (All, Evergreen, Current, Needs
+update, Planned, Archived) with a count on each chip, above a card list of
+documents, each with a status pill and an Edit button. Mockup with invented
+data; [more screens](#what-it-looks-like) below.*
+
 ## The problem it solved
 
 FIRST's Impact Award is judged on years of documented outreach, and a team's
@@ -49,6 +56,20 @@ can search, and that shows its own gaps.
 The `features/README.md` file lists every feature file, marked core or nice to
 have.
 
+## What it looks like
+
+These are illustrative mockups built with invented data, not screenshots of the
+live tool. [previews/](previews/) holds every image and the HTML page each one
+was rendered from, which you can open in a browser.
+
+| [![Outreach events](previews/02-outreach-events.png)](previews/02-outreach-events.png) | [![Teams assisted](previews/03-teams-assisted.png)](previews/03-teams-assisted.png) |
+|---|---|
+| **Outreach events.** Three scrollable category chip rows with counts, a summary line of how many events are shown and hidden, events grouped by year, and an open retrospective on one event. | **Teams assisted.** Three filter chip rows for year, program, and how each team was helped, a summary line, and a sortable table of every team, including one with zero assists. |
+| [![Event detail](previews/04-event-detail.png)](previews/04-event-detail.png) | |
+| **Event detail.** A single event's header and category chips, an open retrospective, a photo strip of placeholder thumbnails, and an edit log of recent changes. | |
+
+<p align="center"><a href="previews/01-impact-library-phone.png"><img src="previews/01-impact-library-phone.png" alt="The Impact Library home on a phone" width="200"></a> <a href="previews/03-teams-assisted-phone.png"><img src="previews/03-teams-assisted-phone.png" alt="The teams-assisted table on a phone" width="200"></a><br><em>On a phone, left to right: the Impact Library with its chips wrapped onto their own rows and cards stacked full width, and the teams-assisted table scrolling sideways inside its own frame with a swipe hint.</em></p>
+
 ## A submission season in the life
 
 In November the awards team opens the Pearadoc and searches "library." Four
@@ -94,7 +115,8 @@ notes:
    events, teams assisted, search, editing.
 4. [how-we-built-it.md](how-we-built-it.md) and
    [limitations-and-backlog.md](limitations-and-backlog.md).
-5. [previews/](previews/): mockups with invented data.
+5. [previews/](previews/): every mockup as an HTML page you can open in a
+   browser, plus its PNG render, all invented data.
 
 ## If you only want the idea
 

@@ -4,6 +4,12 @@ A fabrication queue for the machine shop: designers submit parts with their
 drawings, fabricators run them through each machine and operation, and anyone
 can see where a part is without asking.
 
+[![The fabrication queue with one machine tab selected and parts grouped into runs](previews/01-shop-queue.png)](previews/01-shop-queue.png)
+
+*The fabrication queue: one machine tab selected, parts grouped into runs that
+share material, thickness, and tool, and each part's routing shown as a strip
+of steps. Mockup with invented data; [more screens](#what-it-looks-like) below.*
+
 ## The problem it solved
 
 Parts requests lived in a Slack channel. A designer posted a drawing and a
@@ -61,6 +67,20 @@ tap. The tracker replaced the channel with a queue.
 The `features/README.md` file lists every feature file, marked core or nice to
 have.
 
+## What it looks like
+
+These are illustrative mockups built with invented data, not screenshots of the
+live tool. [previews/](previews/) holds every image and the HTML page each one
+was rendered from, which you can open in a browser.
+
+| [![Submit a part](previews/02-submit-a-part.png)](previews/02-submit-a-part.png) | [![A part's page](previews/03-part-detail.png)](previews/03-part-detail.png) |
+|---|---|
+| **Submit a part.** The sheet-metal versus 3D-print toggle, a DXF picker with the drawing rendered inline (tap-size holes ringed in amber), the tooling readout, and the paste-to-parse box. | **A part's page.** Identifying details, file actions, the tooling card, the full routing with per-step controls, the cancel, override, and delete row, and the start of its timeline. |
+| [![The roster page](previews/04-roster.png)](previews/04-roster.png) | |
+| **Roster.** Staff grant the Designer and Fabricator sub-roles to students, with a standing filter and search. | |
+
+<p align="center"><a href="previews/05-shop-queue-phone.png"><img src="previews/05-shop-queue-phone.png" alt="The fabrication queue on a phone" width="200"></a><br><em>On a phone, the queue becomes cards instead of a table.</em></p>
+
 ## A part in the life
 
 A designer finishes a plate in CAD, exports the DXF, and opens the tracker.
@@ -110,7 +130,8 @@ Standalone notes:
    submit, queue, operations first.
 4. [how-we-built-it.md](how-we-built-it.md) and
    [limitations-and-backlog.md](limitations-and-backlog.md).
-5. [previews/](previews/): mockups with invented data.
+5. [previews/](previews/): every mockup as an HTML page you can open in a
+   browser, plus its PNG render, all invented data.
 
 ## If you only want the idea
 

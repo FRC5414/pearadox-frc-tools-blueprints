@@ -5,6 +5,13 @@ badge or type their ID number when they arrive and again when they leave, a
 wall of tiles shows who is in, and that is how attendance and shop hours are
 counted.
 
+[![The sign-in wall with tiles for who is in and the scan column](previews/01-sign-in-wall.png)](previews/01-sign-in-wall.png)
+
+*The kiosk wall: signed-in people as tiles on the left, several flagged for a
+missed item, a safety item, or a participation hold, and the scan column with
+the result banner and today's sign-in list on the right. Mockup with invented
+data; [more screens](#what-it-looks-like) below.*
+
 ## The problem it solved
 
 Attendance used to run on a local database on one shop computer, with a
@@ -53,6 +60,18 @@ reads. There is no sync because there is nothing to sync.
 
 The `features/README.md` file lists every feature file, marked core or nice to
 have.
+
+## What it looks like
+
+These are illustrative mockups built with invented data, not screenshots of the
+live tool. [previews/](previews/) holds every image and the HTML page each one
+was rendered from, which you can open in a browser.
+
+| [![Event mode](previews/02-event-mode.png)](previews/02-event-mode.png) | [![Staff tools panel](previews/03-staff-tools-panel.png)](previews/03-staff-tools-panel.png) |
+|---|---|
+| **Event mode.** The same wall during an event session, with a persistent event banner and the header showing the active session. | **Staff tools panel.** The end-of-meeting panel over the wall, with bulk sign-out and clear-with-no-credit actions. |
+| [![Person actions](previews/04-person-actions.png)](previews/04-person-actions.png) | |
+| **Person actions.** Tapping one tile opens what they still owe and the sign-out or clear choices. | |
 
 ## A meeting in the life
 
@@ -105,7 +124,8 @@ roster and admin page; see
    wall first.
 4. [how-we-built-it.md](how-we-built-it.md) and
    [limitations-and-backlog.md](limitations-and-backlog.md).
-5. [previews/](previews/): mockups with invented data.
+5. [previews/](previews/): every mockup as an HTML page you can open in a
+   browser, plus its PNG render, all invented data.
 
 ## If you only want the idea
 

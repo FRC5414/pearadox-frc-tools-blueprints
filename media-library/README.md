@@ -3,6 +3,12 @@
 The team's photos and videos, searchable by season, event, and tag, over files
 that stay in Google Drive, with a public gallery that needs no sign-in.
 
+[![The internal library with a facet rail and a grid of tiles](previews/01-library-facets-grid.png)](previews/01-library-facets-grid.png)
+
+*The internal library: a facet rail for type, category, season, event,
+subject, and robot, next to a grid of photo and video tiles, some marked
+Public. Mockup with invented data; [more screens](#what-it-looks-like) below.*
+
 ## The problem it solved
 
 Photos lived in three places: a paid photo-hosting subscription that a
@@ -56,6 +62,20 @@ already the team's.
 The `features/README.md` file lists every feature file, marked core or nice to
 have.
 
+## What it looks like
+
+These are illustrative mockups built with invented data, not screenshots of the
+live tool. [previews/](previews/) holds every image and the HTML page each one
+was rendered from, which you can open in a browser.
+
+| [![Lightbox view](previews/02-lightbox.png)](previews/02-lightbox.png) | [![Upload form](previews/03-upload-form.png)](previews/03-upload-form.png) |
+|---|---|
+| **Lightbox view.** The full-screen lightbox open on one item, with its tag chips, the tag editor, and the previous, next, and close controls. | **Upload form.** The file picker, per-file progress and status, the year override, and the tag pickers, including one proposed new tag. |
+| [![Review queue](previews/04-review-queue.png)](previews/04-review-queue.png) | [![Public gallery](previews/05-public-gallery.png)](previews/05-public-gallery.png) |
+| **Review queue.** Tag suggestions waiting for a decision, above a grid of pending uploads with approve and reject actions. | **Public gallery.** Facet chips, search, a grid of published items, and a link to team sign-in. |
+
+<p align="center"><a href="previews/05-public-gallery-phone.png"><img src="previews/05-public-gallery-phone.png" alt="The public gallery on a phone" width="200"></a><br><em>On a phone, the facet chips wrap onto their own rows above a two-column grid of tiles.</em></p>
+
 ## An event in the life
 
 Saturday night after a competition, a mentor posts the upload link for the
@@ -103,7 +123,8 @@ read-only links. Standalone notes:
    indexing, the library, uploads, review, publishing.
 4. [how-we-built-it.md](how-we-built-it.md) and
    [limitations-and-backlog.md](limitations-and-backlog.md).
-5. [previews/](previews/): mockups with invented data.
+5. [previews/](previews/): every mockup as an HTML page you can open in a
+   browser, plus its PNG render, all invented data.
 
 ## If you only want the idea
 

@@ -57,9 +57,11 @@ so you know what to tell it.
 ### 1. Read the tool's README and decide what you actually want
 
 Each tool folder starts with a `README.md` that explains the problem, who uses
-the tool, and what it does. Read it as a shopping list. Cross off features you
-do not need. Add the things your team does differently. Write those changes
-down; you will paste them into your prompt.
+the tool, and what it does, with pictures of the main screens (mockups with
+invented data, so the look is real but the people are not). Read it as a
+shopping list. Cross off features you do not need. Add the things your team
+does differently. Write those changes down; you will paste them into your
+prompt.
 
 ### 2. Open your AI tool in an empty folder
 

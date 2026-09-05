@@ -22,9 +22,12 @@ an AI, one feature at a time.
 Seven tools, one shared sign-in, one shared database. Each one replaced a
 spreadsheet, a Slack channel, or a paper process that the team had outgrown.
 Every tool has its own folder here with a concept README, a paste-in starter
-prompt, and one file per feature.
+prompt, and one file per feature. The image under each heading is a mockup
+with invented data, not a screenshot; each tool's README has more of them.
 
 ### [The Portal](portal/) (the hub)
+
+<p align="center"><a href="portal/"><img src="portal/previews/01-student-dashboard-todo.png" alt="The portal's student home page with the requirements to-do list" width="720"></a></p>
 
 The portal is the account system and the front door for students, parents, and
 mentors. A student registers, verifies an email, and sees a to-do list of the
@@ -47,6 +50,8 @@ if you want one tool without it.
 
 ### [Attendance Kiosk](attendance-kiosk/)
 
+<p align="center"><a href="attendance-kiosk/"><img src="attendance-kiosk/previews/01-sign-in-wall.png" alt="The kiosk wall showing who is signed in, next to the scan column" width="720"></a></p>
+
 A sign-in screen on a tablet or laptop at the shop door. Students scan their
 badge or type their ID number when they arrive and again when they leave, a
 wall of tiles shows who is in, and that is how attendance and shop hours are
@@ -59,6 +64,8 @@ replaced a local database on one shop computer that synced to the cloud on a
 schedule and broke whenever that computer did.
 
 ### [Parts Tracker](parts-tracking/)
+
+<p align="center"><a href="parts-tracking/"><img src="parts-tracking/previews/01-shop-queue.png" alt="The parts queue with parts grouped into machine runs" width="720"></a></p>
 
 A fabrication queue for the machine shop. Designers submit a part with its
 drawing files; fabricators pick parts up by machine (router, mill, lathe, 3D
@@ -73,6 +80,8 @@ can request parts through a guest link with no account at all.
 
 ### [Grants Tracker](grants-tracking/)
 
+<p align="center"><a href="grants-tracking/"><img src="grants-tracking/previews/01-dashboard.png" alt="The grants dashboard with status tiles and deadline cards" width="720"></a></p>
+
 Every grant and sponsorship the team applies to, what stage each one is in,
 and, most usefully, what the team wrote last time. The answer bank keeps past
 application answers, finds similar questions from previous years, and can pull
@@ -83,6 +92,8 @@ applications that ask, and a season rollover that carries funders forward. It
 replaced a pinned Slack post and a shared document nobody could find.
 
 ### [Competition Scheduler](event-scheduling/)
+
+<p align="center"><a href="event-scheduling/"><img src="event-scheduling/previews/01-schedule-grid-editor.png" alt="The schedule grid editor with a cell picker open" width="720"></a></p>
 
 Who is in the pit, who is scouting, who is on media, and who is on drive team,
 for every time slot of a competition weekend. Members enter when they are and
@@ -96,6 +107,8 @@ different spreadsheet grid for every event.
 
 ### [Media Library](media-library/)
 
+<p align="center"><a href="media-library/"><img src="media-library/previews/01-library-facets-grid.png" alt="The media library with facet filters and a grid of tiles" width="720"></a></p>
+
 The team's photos and videos, searchable by season, event, and tag, over files
 that stay in Google Drive. Contributors upload after an event, a reviewer
 approves, and everyone browses by facets instead of folders. Publishing an
@@ -106,6 +119,8 @@ shared lab computer. It replaced a paid photo-hosting subscription and a pile
 of phones.
 
 ### [The Pearadoc](pearadoc/)
+
+<p align="center"><a href="pearadoc/"><img src="pearadoc/previews/01-impact-library.png" alt="The Impact Library home with status chips and document cards" width="720"></a></p>
 
 The team's outreach and impact history in one searchable place: every outreach
 event, every team helped, every robot built, going back years, with an edit log
@@ -199,7 +214,8 @@ anything that would run on it.
   `START-PROMPT.md` (paste this into your AI), `features/` (one file per
   feature), `data-model.md`, `roles-and-access.md`, `how-we-built-it.md`,
   `limitations-and-backlog.md`, and `previews/` (mockups with invented data,
-  not screenshots).
+  not screenshots; each README opens with one and carries a gallery of the
+  rest).
 - You do not have to build any of it the way we did. The concept READMEs are
   written so that a team can take just the idea and let their AI design the
   rest.

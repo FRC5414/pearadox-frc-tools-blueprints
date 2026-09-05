@@ -11,5 +11,7 @@ it builds).
 
 Every tool folder also follows one shape: `README.md` (the concept),
 `START-PROMPT.md`, `features/`, `data-model.md`, `roles-and-access.md`,
-`how-we-built-it.md`, `limitations-and-backlog.md`, `previews/`. Copy any tool
-folder as a starting point.
+`how-we-built-it.md`, `limitations-and-backlog.md`, `previews/`. Each tool
+README opens with one mockup image and carries a short gallery of the rest, so
+a reader sees the tool before reading about it. Copy any tool folder as a
+starting point.

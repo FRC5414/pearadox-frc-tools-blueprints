@@ -3,6 +3,13 @@
 Every grant and sponsorship the team applies to, what stage each is in, and,
 most usefully, what the team wrote last time.
 
+[![The season dashboard with status tiles and deadline cards](previews/01-dashboard.png)](previews/01-dashboard.png)
+
+*The season dashboard: status tiles for active, submitted, awarded, and
+dollars awarded, plus card lists for upcoming deadlines, opens soon, in
+progress, and the viewer's own assignments. Mockup with invented data;
+[more screens](#what-it-looks-like) below.*
+
 ## The problem it solved
 
 Grant status lived in a pinned Slack post that one student updated, and past
@@ -52,6 +59,20 @@ tracker replaced the post and the folder with a pipeline and an answer bank.
 The `features/README.md` file lists every feature file, marked core or nice to
 have.
 
+## What it looks like
+
+These are illustrative mockups built with invented data, not screenshots of the
+live tool. [previews/](previews/) holds every image and the HTML page each one
+was rendered from, which you can open in a browser.
+
+| [![Applications list](previews/02-application-list.png)](previews/02-application-list.png) | [![Application detail](previews/03-application-detail.png)](previews/03-application-detail.png) |
+|---|---|
+| **Applications list.** A season picker, free-text search, a mine toggle, and status filter chips above a card grid. | **Application detail.** One application's summary, the questions and answers panel with matched past answers, and prior-season and timeline sections. |
+| [![Bank search](previews/04-bank-search.png)](previews/04-bank-search.png) | |
+| **Bank search.** A single search box over every answered question across all funders and seasons. | |
+
+<p align="center"><a href="previews/01-dashboard-phone.png"><img src="previews/01-dashboard-phone.png" alt="Season dashboard on a phone" width="200"></a> <a href="previews/02-application-list-phone.png"><img src="previews/02-application-list-phone.png" alt="Applications list on a phone" width="200"></a> <a href="previews/04-bank-search-phone.png"><img src="previews/04-bank-search-phone.png" alt="Bank search on a phone" width="200"></a><br><em>On a phone, left to right: the season dashboard, the applications list, and bank search.</em></p>
+
 ## An application in the life
 
 In September a student opens the dashboard and sees twelve funders carried
@@ -99,7 +120,8 @@ outside service: an LLM API for extraction. Standalone notes:
    funders, applications, the bank.
 4. [how-we-built-it.md](how-we-built-it.md) and
    [limitations-and-backlog.md](limitations-and-backlog.md).
-5. [previews/](previews/): mockups with invented data.
+5. [previews/](previews/): every mockup as an HTML page you can open in a
+   browser, plus its PNG render, all invented data.
 
 ## If you only want the idea
 

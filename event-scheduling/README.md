@@ -4,6 +4,12 @@ Who is in the pit, who is scouting, who is on media, and who is on drive team,
 for every time slot of a competition weekend, generated fairly from when people
 say they are available, and readable on a phone with no signal.
 
+[![The schedule grid editor with a cell picker open and live findings](previews/01-schedule-grid-editor.png)](previews/01-schedule-grid-editor.png)
+
+*The grid editor: role rows by time-slot columns, a cell picker open with
+ranked candidates, a live findings list, the shift counter, and role shares.
+Mockup with invented data; [more screens](#what-it-looks-like) below.*
+
 ## The problem it solved
 
 Every competition got its own spreadsheet grid: people down the side, half-hour
@@ -50,6 +56,20 @@ signal.
 
 The `features/README.md` file lists every feature file, marked core or nice to
 have.
+
+## What it looks like
+
+These are illustrative mockups built with invented data, not screenshots of the
+live tool. [previews/](previews/) holds every image and the HTML page each one
+was rendered from, which you can open in a browser.
+
+| [![Availability entry](previews/02-availability-entry.png)](previews/02-availability-entry.png) | [![Generated schedule](previews/03-generated-schedule-warnings.png)](previews/03-generated-schedule-warnings.png) |
+|---|---|
+| **Availability entry.** The nudge box for people who have not answered yet, the add-a-block form, and the list of entered blocks, including one synced from a sign-up drive. | **Generated schedule.** The results after pressing Generate: errors and warnings grouped for review, next to the shift counter, role shares, and per-role coverage. |
+| [![Companion page](previews/04-my-schedule-companion.png)](previews/04-my-schedule-companion.png) | |
+| **Companion page.** The member's view of today's shifts, with the current shift and the next one highlighted, and who else is on with them, shown here on a desktop browser. | |
+
+<p align="center"><a href="previews/02-availability-entry-phone.png"><img src="previews/02-availability-entry-phone.png" alt="Availability entry on a phone" width="200"></a> <a href="previews/04-my-schedule-companion-phone.png"><img src="previews/04-my-schedule-companion-phone.png" alt="The companion page on a phone" width="200"></a><br><em>On a phone, left to right: the availability form stacked for a narrow screen, and the companion page showing today's shifts with the current and next ones highlighted.</em></p>
 
 ## A weekend in the life
 
@@ -103,7 +123,8 @@ leads enter rosters and preferences directly. See
    setup, availability, generator, grid, publish, companion.
 4. [how-we-built-it.md](how-we-built-it.md) and
    [limitations-and-backlog.md](limitations-and-backlog.md).
-5. [previews/](previews/): mockups with invented data.
+5. [previews/](previews/): every mockup as an HTML page you can open in a
+   browser, plus its PNG render, all invented data.
 
 ## If you only want the idea
 

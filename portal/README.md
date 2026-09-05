@@ -4,6 +4,13 @@ The account system and front door for students, parents, and mentors: who is
 on the team this season, what each student still owes to be a member, and the
 admin side that runs the team year.
 
+[![Student home dashboard with requirements to-do list](previews/01-student-dashboard-todo.png)](previews/01-student-dashboard-todo.png)
+
+*The student dashboard: a welcome card with deadline-cohort progress bars,
+countdown chips, a missed-deadline hold banner, and the requirements to-do
+list grouped by cohort. Mockup with invented data;
+[more screens](#what-it-looks-like) below.*
+
 ## The problem it solved
 
 Before the portal, membership ran on a web of Google Sheets and Forms: a
@@ -46,6 +53,24 @@ others once the account core exists.
 
 The `features/README.md` file lists every feature file, marked core or nice to
 have.
+
+## What it looks like
+
+These are illustrative mockups built with invented data, not screenshots of the
+live tool. [previews/](previews/) holds every image and the HTML page each one
+was rendered from, which you can open in a browser.
+
+| [![Attendance and hours](previews/02-attendance-and-hours.png)](previews/02-attendance-and-hours.png) | [![Parent view](previews/03-parent-travel-checklist.png)](previews/03-parent-travel-checklist.png) |
+|---|---|
+| **Attendance and hours.** Season summary tiles, the per-meeting attendance table, and the TIGERs and mentoring hours summary. | **Parent view.** A linked student's progress and attendance, event sign-ups, and a travel event's checklist for the form, fee, and food poll. |
+| [![Training quiz](previews/04-training-quiz-in-progress.png)](previews/04-training-quiz-in-progress.png) | [![Training progress grid](previews/05-training-progress-grid.png)](previews/05-training-progress-grid.png) |
+| **Training quiz.** A student mid-attempt on a self-assessment, with the answered count and a Submit button that unlocks once every question is answered. | **Training progress grid.** A mentor's view of every student's progress across training topics. |
+| [![Application review](previews/06-application-review-rubric.png)](previews/06-application-review-rubric.png) | [![Accounts and permissions](previews/07-accounts-permissions.png)](previews/07-accounts-permissions.png) |
+| **Application review.** A mentor scoring a student application against a rubric. | **Accounts and permissions.** The admin screen for granting roles and permission labels. |
+| [![Reports hub](previews/08-reports-hub.png)](previews/08-reports-hub.png) | |
+| **Reports hub.** The admin screen for opening each report, gated one at a time. | |
+
+<p align="center"><a href="previews/01-student-dashboard-todo-phone.png"><img src="previews/01-student-dashboard-todo-phone.png" alt="Student dashboard on a phone" width="200"></a> <a href="previews/02-attendance-and-hours-phone.png"><img src="previews/02-attendance-and-hours-phone.png" alt="Attendance and hours on a phone" width="200"></a> <a href="previews/03-parent-travel-checklist-phone.png"><img src="previews/03-parent-travel-checklist-phone.png" alt="Parent view on a phone" width="200"></a> <a href="previews/04-training-quiz-in-progress-phone.png"><img src="previews/04-training-quiz-in-progress-phone.png" alt="Training quiz on a phone" width="200"></a><br><em>On a phone, left to right: the student dashboard, attendance and hours, the parent view, and a training quiz in progress.</em></p>
 
 ## A season in the life
 
@@ -112,8 +137,8 @@ Read in this order:
 5. [how-we-built-it.md](how-we-built-it.md) and
    [limitations-and-backlog.md](limitations-and-backlog.md) when deciding what
    to copy and what to do differently.
-6. [previews/](previews/): mockups with invented data, for a feel of the
-   screens.
+6. [previews/](previews/): every mockup as an HTML page you can open in a
+   browser, plus its PNG render, all invented data.
 
 ## If you only want the idea
 
