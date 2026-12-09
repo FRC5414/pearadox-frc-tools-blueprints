@@ -37,6 +37,13 @@ submit-review-approve pattern the team already built for the main application.
 - Sending a proposal or the final documentation back for changes reverts it to an editable
   draft with the mentor's note attached, exactly like the main application's reopen flow, and
   keeps the underlying submission credit intact.
+- A mentor can **accept** a submitted write-up as a review mark, so the queue shows what has been looked at, with an undo.
+- A third choice, **needs more work**, is for a write-up whose project is unfinished. It needs a note and a per-student date, and it makes the final requirement count as not done until a mentor accepts more work. The student's page lists the team meetings left before the date. It never changes whether the first submission was on time.
+- A write-up that first came in after the requirement's due date shows a red **late** chip on the queue (mentors only). A student sent back after being on time is never late.
+- Two rows of count chips (documentation states, proposal states) filter the queue, narrowing each other, and a sort menu orders by status, name or submission day.
+- When a student pastes a documentation link that looks locked (a private repository, a design document not shared, a link to a home page instead of a document), the form says so under the box and asks for one confirm. It is a soft guard, never a block, and some sites are never judged because their sharing cannot be read from outside.
+- Veterans get a read-only page showing the whole flow: proposal, approval and documentation steps with dates, any mentor notes and a status card, using the same status words as the mentor queue.
+- Reviewers can see a mentor-only first read of the work behind each link (see [applications-first-pass.md](applications-first-pass.md)), including on a sent-back row beside a read-only copy of what the student last turned in.
 
 ## How it flows
 
@@ -67,6 +74,8 @@ submit-review-approve pattern the team already built for the main application.
 - **Carrying answers over from an old submission is a one-time convenience, not an ongoing
   sync.** Once the standalone proposal exists for a student, it is its own independent
   record; it does not keep watching or re-copying from the original application answers.
+- **Needs more work is the one mentor action that removes credit.** Sending back keeps the requirement complete, because feedback must never revoke credit. Needs more work holds it not done until a mentor accepts. A student who never submitted cannot be marked, and a resubmission alone does not complete it.
+- **Lateness is judged on the first submission,** from the requirement's own due date, never from a resubmission.
 - **The approval queue is intentionally separate from the general application review
   table.** Mentors approving projects need a small, fast, project-specific list; mixing it
   into the same big table as every essay answer would bury it.

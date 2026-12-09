@@ -33,6 +33,8 @@ portal administers these three things; the on-site kiosk reads the result.
 - Lets an admin revoke (turn off) a device immediately, for example if it is lost or being retired
 - Getting a revoked device working again requires unlocking it again at the kiosk itself, not un-revoking it from this list
 
+Events can also be of an overlay kind, where mentoring time is layered over normal attendance (see [staff-kiosk-mentoring-overlay.md](staff-kiosk-mentoring-overlay.md)).
+
 ## How it flows
 
 Using a special event as the representative example:

@@ -19,8 +19,9 @@ an AI, one feature at a time.
 
 ## The tools
 
-Seven tools, one shared sign-in, one shared database. Each one replaced a
-spreadsheet, a Slack channel, or a paper process that the team had outgrown.
+Eight tools, one shared sign-in, one shared database. Each one replaced a
+spreadsheet, a Slack channel, a paper process, or a stopwatch that the team had
+outgrown.
 Every tool has its own folder here with a concept README, a paste-in starter
 prompt, and one file per feature. The image under each heading is a mockup
 with invented data, not a screenshot; each tool's README has more of them.
@@ -29,19 +30,23 @@ with invented data, not a screenshot; each tool's README has more of them.
 
 <p align="center"><a href="portal/"><img src="portal/previews/01-student-dashboard-todo.png" alt="The portal's student home page with the requirements to-do list" width="720"></a></p>
 
-The portal is the account system and the front door for students, parents, and
-mentors. A student registers, verifies an email, and sees a to-do list of the
-requirements for being a team member this season: fees, waivers, training
-quizzes, a mini project, an application. Each requirement has a deadline, and
-missing one puts the student on hold everywhere until a mentor clears it.
-Parents get their own accounts, linked to their student after a mentor approves
-the link, and handle the travel forms and payments that are a parent's job.
-Mentors get an admin side: reviewing applications with a rubric, verifying fees
-and waivers, running training with quizzes and self-assessments, a season
-calendar, events with travel rosters and hotel rooms, event sign-ups, interest
-polls, food polls, outreach-hours approval, a reports hub where every report is
-gated by its own permission, and a weekly Slack digest. It reads attendance from
-the kiosk and shows every student their own hours. It also keeps the team's
+The portal is the account system and the front door for students, parents,
+teachers, and mentors. A student registers, verifies an email, and sees a
+to-do list of the requirements for being a team member this season: fees,
+waivers, training quizzes, a mini project, an application. Each requirement
+has a deadline, and missing one puts the student on hold everywhere until a
+mentor clears it. Parents get their own accounts, linked to their student after
+a mentor approves the link, and handle travel forms, payments, and volunteer
+spots. School teachers who chaperone get a fenced-in, read-only section where
+they sign up to cover meetings and competition days. Mentors get the admin
+side: application review with a mentor-only first read and a one-day release
+of decisions, fee and waiver checks, training and a spring readiness view, a
+season calendar with spreadsheet exports, travel rosters built from competition
+interest answers, hotel rooms, small build groups (pods) with planned and
+as-built timelines, event sign-ups, polls, outreach-hours approval, a reports
+hub where every report is gated by its own permission, and a Tag in Slack
+button that chases exactly who is missing something. It reads attendance from
+the kiosk and shows every student their own hours, and it keeps the team's
 single list of recurring events (the "event registry") that the other tools
 share. Everything else in this repo assumes the portal exists, because it is
 where accounts, roles, and permissions live. See
@@ -54,14 +59,17 @@ if you want one tool without it.
 
 A sign-in screen on a tablet or laptop at the shop door. Students scan their
 badge or type their ID number when they arrive and again when they leave, a
-wall of tiles shows who is in, and that is how attendance and shop hours are
-counted. It runs in the cloud on paired devices,
-writes straight to the shared database, and refreshes cheaply enough to live on
-a free hosting plan. It has an event mode for taking attendance at off-site
-events, a test mode, roster photos, and a "participation hold" banner so a
-student on hold finds out at the door rather than from a mentor later. It
-replaced a local database on one shop computer that synced to the cloud on a
-schedule and broke whenever that computer did.
+live wall of tiles shows who is in (searchable, sortable, with photos and
+warning rings), and that is how attendance and shop hours are counted. It runs
+in the cloud on paired devices, writes straight to the shared database, and
+refreshes cheaply enough to live on a free hosting plan. Staff can point a
+device at an off-site event, mark who is mentoring during a normal meeting
+(every device shows who is mentoring, and the mentoring device shows who
+signed up, who is a helper, and who is only interested), and fix stranded
+visits. A "participation hold" banner means a student on hold finds out at the
+door rather than from a mentor later. It replaced a local database on one shop
+computer that synced to the cloud on a schedule and broke whenever that
+computer did.
 
 ### [Parts Tracker](parts-tracking/)
 
@@ -74,9 +82,11 @@ see where a part is without asking in Slack. It parses part names from the
 team's CAD naming convention, shows drawings inline, runs automated spot checks
 on DXF drawings for common mistakes (tap-size holes, thin walls, doubled
 lines), audits the CAD documents for drawings that were never released, and
-groups the queue into machine runs by material and thickness. Shared shop
-computers can run the queue with nobody signed in, and a team we are helping
-can request parts through a guest link with no account at all.
+groups the queue into machine runs by material and thickness. Student design
+leads keep the subsystem and robot-build lists without gaining any power over
+other people's parts. Shared shop computers can run the queue with nobody
+signed in, and a team we are helping can request parts through a guest link
+with no account at all.
 
 ### [Grants Tracker](grants-tracking/)
 
@@ -97,26 +107,30 @@ replaced a pinned Slack post and a shared document nobody could find.
 
 Who is in the pit, who is scouting, who is on media, and who is on drive team,
 for every time slot of a competition weekend. Members enter when they are and
-are not available; schedule leads set up the event's days, slots, and roles;
-and the app generates a fair draft schedule from rules (a scouting minimum for
-every student, one-hour shift blocks, warnings when someone is overscheduled
-or barely scheduled). Leads adjust it on a grid, then publish. Every member
-opens a companion page for the event, adds it to their phone's home screen, and
-sees their own shifts even when the venue has no signal. It replaced a
-different spreadsheet grid for every event.
+are not available; schedule leads set up the event's days, its agenda (match
+play, lunch, side programs, playoffs), and its jobs; and the app generates a
+fair draft from rules: a scouting minimum for every student, one-hour shift
+blocks, and every person working about the same share of the time they are
+actually available, with a final pass that rebalances the finished grid. Leads
+touch it up in a grid, then publish. Every member opens a companion page for
+the event, adds it to their phone's home screen, and sees their own shifts even
+when the venue has no signal, and a pit screen shows the whole grid with nobody
+signed in and keeps it up through wifi dropouts. It replaced a different
+spreadsheet grid for every event.
 
 ### [Media Library](media-library/)
 
 <p align="center"><a href="media-library/"><img src="media-library/previews/01-library-grid.png" alt="The media library with album tiles above a grid of photos and videos" width="720"></a></p>
 
 The team's photos and videos, searchable by season, event, and tag, over files
-that stay in Google Drive. Contributors upload after an event, a reviewer
-approves, and everyone browses by facets instead of folders. Publishing an
-item copies it to a public gallery that needs no sign-in; the archive itself is
-never shared broadly. It has tag suggestions, upload links that collect photos
-for a specific event, bulk publishing and tagging, and an upload station for a
-shared lab computer. It replaced a paid photo-hosting subscription and a pile
-of phones.
+that stay in Google Drive, with a public gallery that needs no sign-in.
+Albums are just tag values shown as cover tiles, a full-screen viewer shows
+stored large previews, and reviewers sort the library in a drag-to-tag
+Organize workspace. Contributors upload hundreds of files at a time with drag
+and drop, guests can send photos through a secret address, and everything
+waits for a reviewer. Removing a file only moves it to Drive's own trash, and a
+clean-up page finds exact duplicate copies. It replaced a paid photo-hosting
+subscription and a pile of phones.
 
 ### [The Pearadoc](pearadoc/)
 
@@ -126,8 +140,28 @@ The team's outreach and impact history in one searchable place: every outreach
 event, every team helped, every robot built, going back years, with an edit log
 and a "needs attention" queue for incomplete records. Students writing an awards
 submission or planning outreach search it instead of digging through old
-spreadsheets, and it shows photos from the media library for each event. It
-replaced a formula-heavy spreadsheet only one student understood.
+spreadsheets, and it shows photos from the media library for each event. A
+TIGER events list builds one row per outreach event from approved outreach-hour
+entries, with a middle estimate of people reached; editors fix and merge rows
+and a mentor approves the fixes. It replaced a formula-heavy spreadsheet only
+one student understood.
+
+### [Driver Trainer](driver-trainer/)
+
+<p align="center"><a href="driver-trainer/"><img src="driver-trainer/previews/01-field-and-panel.png" alt="The driver trainer showing a robot, its ghost and cones on the field with the drill panel" width="720"></a></p>
+
+A browser driving simulator for student drivers. A swerve robot sits on the
+field and is driven with a game controller through a copy of the competition
+robot's own stick handling, so the feel carries over to the real robot. The
+curriculum's drills (shuttle runs, circles, figure 8s, S-curve routes) are laid
+out with cones or tape and counted automatically, with timed runs, a
+spreadsheet export, and a ghost driver to race. Defense, cycle, and full-match
+drills put computer robots on the field, and the robot model is fitted to the
+real robot's recorded logs. Students can sign in through the portal to save
+timed runs, which the portal scores itself, and to unlock drills one step at a
+time; mentors see a ranked score board. Everything else works with no account,
+and the whole tool builds into a single file that runs offline. It replaced
+"wait for the practice field" and a stopwatch.
 
 ## How the tools fit together
 

@@ -179,6 +179,48 @@ sign-in, and each sibling tool remembered separately. Saving it on the account
 and setting the cookie at sign-in fixed both. Some browsers also delete
 script-written storage after a week; a cookie set by the server is not capped.
 
+**Put the rule where every writer must pass it.** Seat limits and "one primary
+seat" for pods are enforced by the database, not the screen, so a race, a
+staff placement, or a hand-run script cannot break them. The screen only
+explains the refusal. Where two people can grab the last spot, insert your row
+first, read the rows back, and give yours up if someone got there earlier, with
+ties broken by a time the database stamped.
+
+**Let every action ask one function who may do it.** Volunteer lists and pods
+route every action through a single access function rebuilt on each request.
+Scattered checks are how the coordinator of one list ends up editing another.
+
+**Show "not done" and "not asked" as different things.** The poll response and
+Slack activity reports each sort people into four buckets instead of one
+"missing" list, because the fix for each is different.
+
+**Never trust a list of people from the browser.** A Tag in Slack request names
+a poll or a requirement, and the server works out again who is on it.
+
+**A reported payment counts at once; a waiver counts with no payment.**
+Otherwise a mentor's confirmation lag or a waived student holds up progress
+bars and deadline holds for nothing.
+
+**Keep planned and actual apart.** Only staff change a pod's plan and the
+student lead records what really happened, so the baseline never quietly
+drifts to match reality.
+
+**A feedback round trip must not change on-time judgment.** When a mentor asks
+for more work, lateness is still judged against the first submission.
+
+**A readiness view must never go green on a failed read.** Unknown is its own
+state, and every requirement lands in exactly one group, so a new one cannot be
+left out silently.
+
+**Fail soft before a database change lands.** New reads retry without the new
+field and new writes answer "needs an update", so code can ship before the
+migration has run.
+
+**Keep mentor-only data out of reach, and test it.** The first-pass read lives
+in its own storage that no student or parent page may name, and a test fails
+the build if one does. It is imported by a person; the portal never calls an AI
+model on students' work.
+
 ## What the other tools depend on from the portal
 
 Every sibling tool this team built (a parts tracker, a grant tracker, an

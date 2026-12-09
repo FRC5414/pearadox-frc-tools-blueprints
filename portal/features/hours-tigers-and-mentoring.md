@@ -45,6 +45,8 @@ queue instead of a spreadsheet.
   or outreach activity also land in this same review queue, without a photo
   or a named verifier, since a mentor already ran that activity in person.
 
+Review has a compact table view (name, event date, event, hours, logged start and end, counts, approve, reject, details) with sorting, remembered per person, for batches such as a whole meeting's mentoring hours. The table owns no review behavior: every action opens the same card, so nothing is re-implemented. A paper log with a way to reach the hours page is also available to print for mentors.
+
 ## How it flows
 
 1. A student opens the hours page and picks TIGERs or mentoring.
@@ -78,6 +80,7 @@ queue instead of a spreadsheet.
 - **A multi-day submission requires hours entered for every day it covers,**
   and the total shown to a reviewer is the sum, with the day-by-day breakdown
   available for them to check.
+- **A student can ask to correct kiosk-logged mentoring hours.** On a pending mentoring row they propose a start and end plus a reason; the portal computes the hours from the times, and the reviewer sees logged versus requested and can use the request, approve as it stands or reject. Once a reviewer used the request, the student can no longer edit or withdraw it. Sending kiosk hours again never overwrites a request.
 - **A review only affects a submission that is still pending.** Two mentors
   reviewing the same submission at the same moment cannot both succeed; the
   second one is told the submission was already handled.

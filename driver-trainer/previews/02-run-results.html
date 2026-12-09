@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Driver Trainer: Run results (mockup)</title><style>
+:root{--background:#f9fafb;--surface:#fff;--surface-raised:#f3f4f6;--edge:#e5e7eb;--edge-strong:#d1d5db;--foreground:#111827;--muted:#4b5563;--subtle:#6b7280;--faint:#9ca3af;--p-green:#5ABF34;--p-dark:#3D5B25;--p-gold:#E2A215;--p-green-light:#eaf7e2;--p-gold-light:#fdf4dc;--red:#dc2626;--red-light:#fee2e2;--cyan:#06b6d4}
+*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--foreground);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.4}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+header.nav{background:var(--surface);border-bottom:1px solid var(--edge)}
+.nav-inner{padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:17px;font-weight:700;color:var(--p-dark)}.brand span{color:var(--p-green)}
+.user{color:var(--subtle);font-size:12px}
+.card{background:var(--surface);border:1px solid var(--edge);border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.card h3{margin:0 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--subtle)}
+.btn{display:inline-block;border:1px solid var(--edge-strong);background:var(--surface);border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600}
+.btn.p{background:var(--p-green);border-color:var(--p-green);color:#fff}.btn.d{background:var(--p-dark);color:#fff;border-color:var(--p-dark)}
+.chip{display:inline-block;border-radius:9999px;padding:1px 8px;font-size:11px;font-weight:600;background:var(--p-green-light);color:var(--p-dark)}
+.chip.g{background:var(--p-gold-light);color:#8a5d00}.chip.r{background:var(--red-light);color:#991b1b}.chip.n{background:var(--surface-raised);color:var(--muted)}
+.row{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid var(--surface-raised)}.row:last-child{border:0}
+.sel{border:1px solid var(--edge-strong);border-radius:6px;padding:4px 8px;background:#fff;display:block;margin:3px 0}
+.muted{color:var(--muted)}.sub{color:var(--subtle);font-size:12px}.big{font-size:26px;font-weight:700}
+table{border-collapse:collapse;width:100%}th{text-align:left;font-size:11px;color:var(--subtle);text-transform:uppercase;padding:6px 8px;border-bottom:1px solid var(--edge-strong)}td{padding:7px 8px;border-bottom:1px solid var(--edge)}
+.layout{display:flex;height:calc(100vh - 45px)}.main{flex:1;padding:12px;min-width:0}.side{width:340px;border-left:1px solid var(--edge);background:var(--surface-raised);padding:12px;overflow:hidden}
+</style></head><body><header class="nav"><div class="nav-inner"><span class="brand">Pearadox <span>Driver Trainer</span></span><span class="user">Signed in as Grace Hopper</span></div></header><div style="max-width:1000px;margin:0 auto;padding:16px">
+ <h2 style="margin:0 0 4px">Circles, 2:00 timed run</h2><div class="sub" style="margin-bottom:12px">Around the cone, counterclockwise first. The run ran out.</div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="card"><h3>Results</h3>
+ <div class="row"><span>Laps clockwise</span><b>14</b></div><div class="row"><span>Laps counterclockwise</span><b>15</b></div><div class="row"><span>Best lap</span><b>3.8 s</b></div><div class="row"><span>Closest gap to cone</span><b>4 in</b></div><div class="row"><span>Cone hits</span><b>1</b></div><div class="row"><span>Wall hits</span><b>0</b></div>
+ <div class="row"><span>Goal</span><b style="color:var(--p-dark)">you did 29, goal met</b></div><div class="sub" style="margin-top:4px">80% of the ghost's 34</div></div>
+ <div class="card"><h3>Against the ghost</h3><div class="big">29 <span class="muted" style="font-size:16px">vs 34</span></div>
+ <div style="height:14px;background:var(--surface-raised);border-radius:7px;margin:8px 0"><div style="width:85%;height:14px;background:var(--p-green);border-radius:7px"></div></div>
+ <div class="sub">Saved: score 28.5 (5 s of penalties)</div><div style="margin-top:8px"><span class="chip">Top 3 average 27.9</span> <span class="chip g">New best</span></div></div></div>
+ <div class="card"><h3>Run log (4) <span style="float:right" class="btn">Download CSV</span></h3>
+ <table><tr><th>Drill</th><th>Option</th><th>Length</th><th>Result</th><th>Cone hits</th><th>Wall hits</th></tr>
+ <tr><td>Circles</td><td>cone, middle</td><td>2:00</td><td>29 laps</td><td>1</td><td>0</td></tr>
+ <tr><td>Circles</td><td>cone, middle</td><td>2:00</td><td>27 laps</td><td>2</td><td>1</td></tr>
+ <tr><td>Shuttle</td><td>vertical</td><td>2:00</td><td>51 legs</td><td>0</td><td>2</td></tr>
+ <tr><td>Shuttle</td><td>vertical</td><td>1:00</td><td>24 legs</td><td>0</td><td>0</td></tr></table></div></div></body></html>

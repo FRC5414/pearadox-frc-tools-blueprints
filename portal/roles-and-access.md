@@ -118,3 +118,21 @@ portal; each area's own feature files go into more detail for that area.
   (one per role, as above), but their staff home page offers a convenience
   link straight into their own separate parent account's view, so they
   don't have to sign out and back in just to check on their own student.
+
+- **Pods.** Students act on their own picks only. A pod's own mentor, admins,
+  and holders of the pods ability give out the lead and double-duty jobs.
+  Committee members and parents see no pods, even with the ability. A pod's
+  student lead records as-built dates for their own pod only and loses that
+  right with the lead job.
+- **Travel selection** needs the travel management ability; students and
+  parents never see picks or core marks.
+- **Volunteer lists** have a per-list coordinator that is data, not a
+  permission (any parent account can coordinate one list), plus an overall
+  coordinator ability. One central function decides every volunteer action.
+- **Mentor-only reads** (the first pass on applications and mini projects) are
+  tied to the review ability. The decision letters page is admin only because
+  it emails families.
+- **Fee adjustments** need the fee ability or the broad verify ability;
+  creating a fee is admin only.
+- **Roster groups and driving score boards** use the roster ability; a student
+  sees only their own runs.

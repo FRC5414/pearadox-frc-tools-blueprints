@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Driver Trainer: Score board (mockup)</title><style>
+:root{--background:#f9fafb;--surface:#fff;--surface-raised:#f3f4f6;--edge:#e5e7eb;--edge-strong:#d1d5db;--foreground:#111827;--muted:#4b5563;--subtle:#6b7280;--faint:#9ca3af;--p-green:#5ABF34;--p-dark:#3D5B25;--p-gold:#E2A215;--p-green-light:#eaf7e2;--p-gold-light:#fdf4dc;--red:#dc2626;--red-light:#fee2e2;--cyan:#06b6d4}
+*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--foreground);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.4}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+header.nav{background:var(--surface);border-bottom:1px solid var(--edge)}
+.nav-inner{padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:17px;font-weight:700;color:var(--p-dark)}.brand span{color:var(--p-green)}
+.user{color:var(--subtle);font-size:12px}
+.card{background:var(--surface);border:1px solid var(--edge);border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.card h3{margin:0 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--subtle)}
+.btn{display:inline-block;border:1px solid var(--edge-strong);background:var(--surface);border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600}
+.btn.p{background:var(--p-green);border-color:var(--p-green);color:#fff}.btn.d{background:var(--p-dark);color:#fff;border-color:var(--p-dark)}
+.chip{display:inline-block;border-radius:9999px;padding:1px 8px;font-size:11px;font-weight:600;background:var(--p-green-light);color:var(--p-dark)}
+.chip.g{background:var(--p-gold-light);color:#8a5d00}.chip.r{background:var(--red-light);color:#991b1b}.chip.n{background:var(--surface-raised);color:var(--muted)}
+.row{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid var(--surface-raised)}.row:last-child{border:0}
+.sel{border:1px solid var(--edge-strong);border-radius:6px;padding:4px 8px;background:#fff;display:block;margin:3px 0}
+.muted{color:var(--muted)}.sub{color:var(--subtle);font-size:12px}.big{font-size:26px;font-weight:700}
+table{border-collapse:collapse;width:100%}th{text-align:left;font-size:11px;color:var(--subtle);text-transform:uppercase;padding:6px 8px;border-bottom:1px solid var(--edge-strong)}td{padding:7px 8px;border-bottom:1px solid var(--edge)}
+.layout{display:flex;height:calc(100vh - 45px)}.main{flex:1;padding:12px;min-width:0}.side{width:340px;border-left:1px solid var(--edge);background:var(--surface-raised);padding:12px;overflow:hidden}
+</style></head><body><header class="nav"><div class="nav-inner"><span class="brand">Pearadox <span>Driver Trainer</span></span><span class="user">Signed in as a mentor (Hypatia)</span></div></header><div style="max-width:1100px;margin:0 auto;padding:16px">
+ <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Driver scores</h2><span class="sub">Since season start &nbsp; [ ] Include staff</span></div>
+ <div style="margin:10px 0"><span class="btn d">Shuttle</span> <span class="btn">Circles</span> <span class="btn">Figure 8</span> <span class="btn">S-curve</span> &nbsp; <span class="chip g">vertical</span> <span class="chip n">horizontal</span> &nbsp; <span class="sub">Rank by: top 3 average | best run | fastest leg</span></div>
+ <div class="card"><table><tr><th>Rank</th><th>Driver</th><th>Top 3 average</th><th>Best run</th><th>Fastest leg</th><th>Saved runs</th><th>Last run</th></tr>
+ <tr><td>1</td><td>Marie C.</td><td><b>38.2</b></td><td>40.1</td><td>1.4 s</td><td>22</td><td>Today</td></tr>
+ <tr><td>2</td><td>Ada L. <span class="chip n">near cap</span></td><td><b>36.0</b></td><td>37.5</td><td>1.4 s</td><td>17</td><td>Yesterday</td></tr>
+ <tr><td>2</td><td>Grace H.</td><td><b>36.0</b></td><td>36.8</td><td>1.5 s</td><td>9</td><td>Today</td></tr>
+ <tr><td>4</td><td>Nikola T.</td><td><b>31.9</b></td><td>34.6</td><td>1.7 s</td><td>6</td><td>3 days ago</td></tr>
+ <tr><td>5</td><td>Katherine J.</td><td><b>27.4</b></td><td>29.0</td><td>1.9 s</td><td>4</td><td>5 days ago</td></tr>
+ <tr style="color:var(--subtle)"><td>unranked</td><td>Isaac N.</td><td>needs 3 runs</td><td>22.0</td><td>2.3 s</td><td>2</td><td>1 week ago</td></tr></table></div>
+ <div class="card"><h3>Ada L.: top 3</h3><div class="row"><span>37.5 &nbsp; 38 legs, 2 s penalties (1 wall), cones</span><span class="sub">Yesterday</span></div><div class="row"><span>36.4 &nbsp; 37 legs, 4 s (2 walls), cones</span><span class="sub">4 days ago</span></div><div class="row"><span>34.1 &nbsp; 36 legs, 7 s, tape</span><span class="sub">1 week ago</span></div></div>
+ <div class="sub">Score = units x 120 / (120 + penalty seconds). Walls 2 s, cones and tape 5 s. Scores never compare across boards.</div></div></body></html>

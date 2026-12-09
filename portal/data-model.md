@@ -103,6 +103,15 @@ student into a group, and a day plan is what a student who doesn't need a
 group is doing instead. Which requirements a training program satisfies is
 set once per season and checked live against a student's completions.
 
+**Fee adjustment.** One student's typed amount for a fee requirement (zero is
+a waiver). A payment record notes who reported it, the method, the date, and
+who confirmed it.
+
+**First-pass read.** Per application or mini project write-up: its place in the
+review order, a short summary, a state per answer, a suggested decision,
+drafted feedback, and which submitted version was read. Mentor-only, kept
+apart from everything a student or parent page can read.
+
 ## Season, events, attendance, and hours
 
 **Season.** One year of the team's existence, with a start and end date.
@@ -187,6 +196,32 @@ many different free-text spellings that show up on hours submissions, and
 shared with the team's other tools so everyone points at the same list
 instead of keeping separate copies.
 
+**Pod.** A season's small build group: a name, a kind (competition robot,
+support robot, non-robot team), seats per role and seat type, its mentors, and
+a release switch. A student has one primary seat, at most one secondary seat,
+a few "willing to" tick boxes, optional extra pods, and optional jobs (lead,
+double duty). A log records every pick, move, and job change.
+
+**Timeline row.** A phase or milestone in a pod's plan: planned start and end,
+optional actual start and finish, a done-when line, the rows it waits on, and
+blocked date ranges with a reason, an optional row that caused them, and a
+note. Robots are named groups built from pods. Shaded date ranges mark breaks
+and long meetings.
+
+**Competition answer and pick.** Per poll, each student gives one of four fixed
+answers per competition. Staff add picks and core marks per poll, a soft cap
+and a linked event per competition, and a log of changed answers.
+
+**Volunteer list, spot, and assignment.** A list (season, open or closed, draft
+or published) holds spots (date, how many people, times, pairing, whether
+they eat with the team). An assignment is a person or a named guest holding a
+place, with withdrawal and no-show history. Coordinators per list, templates,
+and per-person contact preferences are kept too.
+
+**Mentoring interval.** The start and stop of a student's mentoring time on a
+mentoring event, where it came from (kiosk or phone), and whether it was real
+or a trial.
+
 ## Staff tools and operations
 
 Most of what staff tools touch is just the entities above, read a different
@@ -225,6 +260,13 @@ kind of hours. A kiosk photo is one submitted photo meant to appear next to
 a person's name on the kiosk screen, with its own review status. A kiosk
 device is one physical machine, tracked on its own since it's shared
 equipment, not linked to any one person.
+
+**Roster group.** A named, shared set of students, each member held by student
+number so a group spans seasons and can filter past rosters.
+
+**Saved driving run.** Which driver, which board, how many units they finished,
+penalties, the score the portal computed, whether it sat near the plausibility
+floor, and a single-use start slip so one run cannot be saved twice.
 
 ## How it all connects
 

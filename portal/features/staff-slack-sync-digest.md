@@ -78,5 +78,7 @@ someone can tell whether last week's scheduled email actually fired.
 ## Related
 
 - staff-roster-import.md
+- staff-slack-tagging.md: tagging people in a thread
+- staff-slack-roster-tools.md: names, groups, poll responses and activity
 - staff-email-layer.md
 - staff-team-chat-invite-card.md

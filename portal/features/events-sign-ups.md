@@ -43,6 +43,21 @@ is required and a slot is open.
   already on the roster.
 - Parents see a read-only summary of their student's sign-ups; they take no
   action here.
+- A drive can switch on **helpers do not use a spot**. Capacity then counts
+  only students who still need their mentoring hours, and students who have
+  already met them join as **helpers** with no limit. Rosters list students
+  needing hours first, with an hours chip, and a student who reaches their
+  hours later becomes a helper and frees a spot for the next qualified student.
+- Sign-ups can close separately for each session, on a weekday and time
+  before it ("the Tuesday before each Saturday meeting"), with the old
+  drive-wide close date kept as an outer limit. The earlier of the two wins.
+- Students, mentors and the hours pages show how many mentoring hours a
+  student has approved, pending and scheduled through sign-ups, and the
+  training progress grid can sort by who is short.
+- A mentor can tag the signed-up and interested students for a session in
+  a Slack thread (see [staff-slack-tagging.md](staff-slack-tagging.md)).
+- On a kiosk set up for mentoring, today's session list shows as small
+  badges beside students (see [staff-kiosk-mentoring-overlay.md](staff-kiosk-mentoring-overlay.md)).
 
 ## How it flows
 
@@ -89,6 +104,12 @@ is required and a slot is open.
   blocked by default**, needing a mentor's explicit override, to avoid an
   awkward situation of a student "helping" at their own school in a role meant
   for an older mentor figure.
+- **A helper is one shared definition** (a student who has met the mentoring
+  requirement), used on the roster chip, the Slack list and the kiosk badge so
+  they cannot disagree. No overflow is ever made of students who still need
+  hours.
+- **Moving a session's date re-runs the close rule,** because the weekday
+  rule follows the date.
 - The import-to-roster action only ever adds names; it is never able to remove
   someone already on the destination roster.
 

@@ -47,11 +47,11 @@ others once the account core exists.
 | Area | In one sentence | Build order |
 |---|---|---|
 | **Accounts and access** | Registration, sign-in, parent linking, roles (including a fenced-in teacher role), granular permissions, view-as, the Tools hub | First. Everything depends on it |
-| **Membership requirements** | A per-season checklist with deadlines, completion tracking, reminders, and holds that revoke access everywhere until cleared | Second. This is the portal's reason to exist |
-| **Applications and training** | A form builder for the student application, rubric review, quizzes with question pools, self-assessments, training days | Third |
-| **Season, events, and sign-ups** | The meeting calendar with competitions and teacher sign-ups and spreadsheets, competition travel rosters and hotel rooms, event sign-ups with capacities, interest polls, food polls | When the season needs them |
+| **Membership requirements** | A per-season checklist with deadlines, completion tracking, season fees, a readiness view, reminders, and holds that revoke access everywhere until cleared | Second. This is the portal's reason to exist |
+| **Applications and training** | A form builder for the student application, rubric review with a mentor-only first pass that orders the queue, a one-day release of decisions with a letter per family, quizzes with question pools, self-assessments, training days | Third |
+| **Season, events, and sign-ups** | The meeting calendar with competitions and teacher sign-ups and spreadsheets, competition travel rosters and hotel rooms, event sign-ups with capacities, interest polls, food polls, competition interest and travel team selection, small build groups (pods) with build timelines, parent volunteer spots | When the season needs them |
 | **Attendance and hours** | Every student's shop hours from the kiosk, outreach and mentoring hours submitted with proof and approved by a mentor, the shared event registry | With the kiosk |
-| **Staff tools** | The admin dashboard, a reports hub gated report by report, roster import, Slack sync and a weekly digest, alumni, backups | As mentors ask |
+| **Staff tools** | The admin dashboard, a reports hub gated report by report, roster import and roster groups, Slack sync, a Tag in Slack control that chases exactly who is missing something, Driver Trainer score boards, alumni, backups | As mentors ask |
 
 The `features/README.md` file lists every feature file, marked core or nice to
 have.

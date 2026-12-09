@@ -30,6 +30,8 @@ can read the answers to help decide who goes where.
   has not answered (with a one-click way to copy the names of everyone who
   has not), and can download every answer as a spreadsheet.
 
+A poll can instead be the **one answer per option** kind, built for choosing a travel team: each student picks one of four fixed answers for every competition, and staff turn the answers into a selection (see [events-competition-interest.md](events-competition-interest.md)).
+
 ## How it flows
 
 1. A mentor creates the poll: title, choices, how many ranks to collect, and

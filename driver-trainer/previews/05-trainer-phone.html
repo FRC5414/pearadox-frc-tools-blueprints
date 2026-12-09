@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Driver Trainer: Phone (mockup)</title><style>
+:root{--background:#f9fafb;--surface:#fff;--surface-raised:#f3f4f6;--edge:#e5e7eb;--edge-strong:#d1d5db;--foreground:#111827;--muted:#4b5563;--subtle:#6b7280;--faint:#9ca3af;--p-green:#5ABF34;--p-dark:#3D5B25;--p-gold:#E2A215;--p-green-light:#eaf7e2;--p-gold-light:#fdf4dc;--red:#dc2626;--red-light:#fee2e2;--cyan:#06b6d4}
+*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--foreground);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.4}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+header.nav{background:var(--surface);border-bottom:1px solid var(--edge)}
+.nav-inner{padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:17px;font-weight:700;color:var(--p-dark)}.brand span{color:var(--p-green)}
+.user{color:var(--subtle);font-size:12px}
+.card{background:var(--surface);border:1px solid var(--edge);border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.card h3{margin:0 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--subtle)}
+.btn{display:inline-block;border:1px solid var(--edge-strong);background:var(--surface);border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600}
+.btn.p{background:var(--p-green);border-color:var(--p-green);color:#fff}.btn.d{background:var(--p-dark);color:#fff;border-color:var(--p-dark)}
+.chip{display:inline-block;border-radius:9999px;padding:1px 8px;font-size:11px;font-weight:600;background:var(--p-green-light);color:var(--p-dark)}
+.chip.g{background:var(--p-gold-light);color:#8a5d00}.chip.r{background:var(--red-light);color:#991b1b}.chip.n{background:var(--surface-raised);color:var(--muted)}
+.row{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid var(--surface-raised)}.row:last-child{border:0}
+.sel{border:1px solid var(--edge-strong);border-radius:6px;padding:4px 8px;background:#fff;display:block;margin:3px 0}
+.muted{color:var(--muted)}.sub{color:var(--subtle);font-size:12px}.big{font-size:26px;font-weight:700}
+table{border-collapse:collapse;width:100%}th{text-align:left;font-size:11px;color:var(--subtle);text-transform:uppercase;padding:6px 8px;border-bottom:1px solid var(--edge-strong)}td{padding:7px 8px;border-bottom:1px solid var(--edge)}
+.layout{display:flex;height:calc(100vh - 45px)}.main{flex:1;padding:12px;min-width:0}.side{width:340px;border-left:1px solid var(--edge);background:var(--surface-raised);padding:12px;overflow:hidden}
+body{width:390px;height:844px;overflow:hidden}.nav-inner{padding:8px 12px}</style></head><body><div style="width:390px;height:844px;overflow:hidden;background:var(--background)"><header class="nav"><div class="nav-inner"><span class="brand">Pearadox <span>Driver Trainer</span></span><span class="user">Ada L.</span></div></header>
+ <div style="height:300px;position:relative;background:#aab3bc"><div style="position:absolute;top:6px;left:0;right:0;text-align:center;z-index:2"><span class="big" style="background:rgba(255,255,255,.9);padding:0 12px;border-radius:8px">1:07 <span class="muted" style="font-size:14px">18 legs</span></span></div><svg viewBox="0 0 820 640" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+ <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd6dd"/><stop offset="1" stop-color="#e8ecef"/></linearGradient>
+ <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8793"/><stop offset="1" stop-color="#5c6672"/></linearGradient></defs>
+ <rect width="820" height="640" fill="url(#sky)"/>
+ <rect x="0" y="0" width="820" height="130" fill="#aab3bc"/>
+ <polygon points="150,130 670,130 810,640 10,640" fill="url(#floor)"/>
+ <polygon points="150,130 670,130 680,150 140,150" fill="#3b4652"/>
+ <g stroke="#e8eaed" stroke-width="2" fill="none" opacity=".75"><line x1="150" y1="130" x2="10" y2="640"/><line x1="670" y1="130" x2="810" y2="640"/><line x1="170" y1="290" x2="650" y2="290"/><line x1="100" y1="420" x2="720" y2="420"/></g>
+ <polygon points="300,190 520,190 540,235 280,235" fill="#4a5662" stroke="#2f3944"/><text x="410" y="217" font-size="11" fill="#cbd2d9" text-anchor="middle">scoring structure</text>
+ <g fill="#f97316" stroke="#fff" stroke-width="2"><polygon points="250,260 262,260 266,278 246,278"/><polygon points="560,262 572,262 576,280 556,280"/><polygon points="248,505 268,505 276,540 240,540"/><polygon points="548,505 568,505 576,540 540,540"/></g>
+ <line x1="258" y1="278" x2="258" y2="505" stroke="#fff" stroke-dasharray="6 6" opacity=".6"/>
+ <g transform="translate(455,470)" opacity=".5"><rect x="-44" y="-26" width="88" height="52" rx="6" fill="#bfe8ff" stroke="#0e7490" stroke-width="2"/><rect x="-44" y="-26" width="88" height="8" fill="#facc15"/></g>
+ <path d="M258 505 C 300 470, 420 440, 455 470" stroke="#0e7490" stroke-width="2" stroke-dasharray="5 5" fill="none" opacity=".7"/>
+ <g transform="translate(330,420)"><rect x="-44" y="-26" width="88" height="52" rx="6" fill="#2563eb" stroke="#1e3a8a" stroke-width="3"/><rect x="-44" y="-26" width="88" height="9" fill="#facc15"/><text y="12" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">robot</text></g>
+ <circle cx="258" cy="278" r="16" fill="none" stroke="#06b6d4" stroke-width="3" opacity=".9"/>
+ <g transform="translate(560,271)"><circle r="0"/></g>
+ <text x="410" y="610" font-size="12" fill="#e5e7eb" text-anchor="middle">near wall</text>
+ </svg></div>
+ <div style="padding:10px"><div class="card"><h3>Drill</h3><span class="sel">Shuttle runs</span><div class="sub">Drive between the two cones.</div></div>
+ <div class="card"><h3>This run</h3><div class="row"><span>Legs</span><b>18</b></div><div class="row"><span>Cone hits</span><b>0</b></div><div class="row"><span>Goal</span><b>on pace for 47</b></div><div style="margin-top:6px"><span class="btn d">Start</span> <span class="btn">Stop</span> <span class="btn">Reset</span></div></div>
+ <div class="card"><h3>Saved runs</h3><span class="chip">Saving as Ada L.</span></div></div></div></body></html>

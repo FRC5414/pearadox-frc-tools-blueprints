@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Driver Trainer: Saved runs and ladder (mockup)</title><style>
+:root{--background:#f9fafb;--surface:#fff;--surface-raised:#f3f4f6;--edge:#e5e7eb;--edge-strong:#d1d5db;--foreground:#111827;--muted:#4b5563;--subtle:#6b7280;--faint:#9ca3af;--p-green:#5ABF34;--p-dark:#3D5B25;--p-gold:#E2A215;--p-green-light:#eaf7e2;--p-gold-light:#fdf4dc;--red:#dc2626;--red-light:#fee2e2;--cyan:#06b6d4}
+*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--foreground);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.4}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+header.nav{background:var(--surface);border-bottom:1px solid var(--edge)}
+.nav-inner{padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:17px;font-weight:700;color:var(--p-dark)}.brand span{color:var(--p-green)}
+.user{color:var(--subtle);font-size:12px}
+.card{background:var(--surface);border:1px solid var(--edge);border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.card h3{margin:0 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--subtle)}
+.btn{display:inline-block;border:1px solid var(--edge-strong);background:var(--surface);border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600}
+.btn.p{background:var(--p-green);border-color:var(--p-green);color:#fff}.btn.d{background:var(--p-dark);color:#fff;border-color:var(--p-dark)}
+.chip{display:inline-block;border-radius:9999px;padding:1px 8px;font-size:11px;font-weight:600;background:var(--p-green-light);color:var(--p-dark)}
+.chip.g{background:var(--p-gold-light);color:#8a5d00}.chip.r{background:var(--red-light);color:#991b1b}.chip.n{background:var(--surface-raised);color:var(--muted)}
+.row{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid var(--surface-raised)}.row:last-child{border:0}
+.sel{border:1px solid var(--edge-strong);border-radius:6px;padding:4px 8px;background:#fff;display:block;margin:3px 0}
+.muted{color:var(--muted)}.sub{color:var(--subtle);font-size:12px}.big{font-size:26px;font-weight:700}
+table{border-collapse:collapse;width:100%}th{text-align:left;font-size:11px;color:var(--subtle);text-transform:uppercase;padding:6px 8px;border-bottom:1px solid var(--edge-strong)}td{padding:7px 8px;border-bottom:1px solid var(--edge)}
+.layout{display:flex;height:calc(100vh - 45px)}.main{flex:1;padding:12px;min-width:0}.side{width:340px;border-left:1px solid var(--edge);background:var(--surface-raised);padding:12px;overflow:hidden}
+</style></head><body><header class="nav"><div class="nav-inner"><span class="brand">Pearadox <span>Driver Trainer</span></span><span class="user">Signed in as Nikola Tesla</span></div></header><div style="display:flex;gap:16px;max-width:1000px;margin:0 auto;padding:16px">
+ <div style="width:340px"><div class="card"><h3>Saved runs</h3><div>Saving runs as <b>Nikola T.</b> <span class="chip">on</span></div><div class="sub" style="margin:4px 0">Will save: 2:00 run, controller, all defaults.</div><span class="btn">Stop saving</span> <span class="btn">Sign out</span></div>
+ <div class="card"><h3>Drill</h3><span class="sel">Shuttle runs</span><span class="sel muted">Circles</span><span class="sel muted">Figure 8s</span><span class="sel" style="background:var(--surface-raised);color:var(--faint)">S-curve routes (locked)</span><span class="sel" style="background:var(--surface-raised);color:var(--faint)">Cycles (locked)</span>
+ <div class="sub" style="margin-top:6px">Next step: save a 2:00 run on a Figure 8 board scoring at least 17.4 to open S-curve routes. Your best so far: 12.8.</div></div></div>
+ <div style="flex:1"><div class="card" style="background:var(--p-green-light);border-color:var(--p-green)"><b>Figure 8s are open.</b> Your saved run scored 31.4 on the vertical shuttle board.</div>
+ <div class="card"><h3>Your top 3: Shuttle, vertical</h3>
+ <table><tr><th>#</th><th>Score</th><th>Legs</th><th>Penalty</th><th>Markers</th></tr>
+ <tr><td>1</td><td><b>34.6</b></td><td>36</td><td>5 s</td><td>cones</td></tr><tr><td>2</td><td>31.4</td><td>34</td><td>9 s</td><td>cones</td></tr><tr><td>3</td><td>29.9</td><td>30</td><td>0 s <span class="chip">clean</span></td><td>tape</td></tr></table></div>
+ <div class="card"><h3>Your top 3: Circles, around the cone</h3><div class="sub">Not driven yet. Open on the ladder after shuttles.</div></div></div></div></body></html>

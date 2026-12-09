@@ -98,6 +98,9 @@ entirely.
   past runs, since the hosting platform doesn't keep detailed logs around
   long enough to check after the fact.
 
+- Volunteering has no "message everyone" blast by design; adding one would be
+  a policy decision, not a missing feature.
+
 ## UX rough edges
 
 - Mobile support is uneven by design: student- and parent-facing screens
@@ -150,3 +153,17 @@ entirely.
   questions; it deliberately shows only totals and patterns today to
   protect student privacy, so it can't yet help a mentor spot one specific
   student needing follow-up.
+
+- Pods: a check that one as-built phase does not start before the phase it
+  waits on finished, quick-tap buttons on the chart for phones, starter phases
+  seeded from last season's real lengths, and a robot lead who records
+  robot-level milestones.
+- A score board for the Driver Trainer's cycles drill.
+- The application first pass relies on a hand-run offline kit, not a tool
+  inside the portal.
+- The readiness tab's family email names no student; whether to add the name
+  is undecided.
+- The Slack activity report keeps only the latest upload, with no
+  week-over-week history.
+- Standard Slack display names are set once and not updated when a person
+  changes their name, and Slack invites are still sent by hand.

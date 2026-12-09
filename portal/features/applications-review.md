@@ -21,13 +21,25 @@ changes without losing the fact that the student met the original deadline.
 - A reviewer can flag an application as a standout or as a concern, leave written feedback
   meant for the student, leave a private note meant only for staff, and record an
   accept or reject decision.
-- The full list of applicants can be filtered by submission status, decision, how much of the
-  reviewer's own scoring is finished, whether the application currently meets the pass bar,
-  the applicant's year group, and by name, and every column can be sorted, including each
-  individual scored question.
-- A "needs my review" shortcut narrows the list to exactly submitted, undecided, applications
-  the current reviewer has not finished scoring yet, which is the queue a reviewer actually
-  works from day to day.
+- Every student has exactly one **stage** on the grid: resubmitted and awaiting review,
+  awaiting review, sent back and waiting on the student, accepted, rejected, drafting (admins
+  only) or not started. Stages show as colored chips with counts at the top; pressing one or
+  several filters the list, and one "where it stands" badge column replaces separate status and
+  decision columns. The grid opens sorted by stage so what needs a reviewer is on top.
+- A resubmission the reviewer has not looked at again outranks the old decision, so an
+  application that was rejected, reopened and resubmitted shows as resubmitted (marked new until
+  the viewer saves a review after the resubmission), because it needs a fresh look.
+- The list can also be filtered by how much of the reviewer's own scoring is finished, whether
+  the application currently meets the pass bar, the applicant's year group, and by name, and
+  every column can be sorted, including each individual scored question.
+- A "needs my review" view narrows the list to submitted, undecided applications the current
+  reviewer has not finished scoring, which is the queue a reviewer works from day to day.
+- Previous and next buttons in the open application walk the current filtered, sorted list, and
+  closing with unsaved edits asks first. The feedback box and Save sit pinned at the bottom of
+  the panel so a reviewer can read and score while typing.
+- A mentor-only quick read can order the grid (see [applications-first-pass.md](applications-first-pass.md)),
+  and results are released to families on one deliberate day (see
+  [applications-decision-release.md](applications-decision-release.md)).
 - A reviewer can reopen a submitted application, which sends it back to the student as an
   editable draft with the reviewer's feedback attached, while keeping the "submitted on time"
   credit intact.
@@ -64,9 +76,10 @@ changes without losing the fact that the student met the original deadline.
 - **"My scoring" means the current reviewer's own progress, not "has anyone reviewed this at
   all."** Each reviewer's scores are their own; a screen showing every reviewer's combined
   progress would need to be built separately.
-- **The header counts and the filter dropdowns must always agree**, because both are driven
+- **The stage counts and the filters must always agree**, because both are driven
   by the exact same underlying rule. A counter that could disagree with what clicking it
   actually shows is worse than no counter at all.
+- **"Sent back, waiting on the student" is a stage of its own.** A reopened application used to look like an ordinary draft to admins and like "not started" to everyone else, so nobody could tell a student who was asked to fix something from a student who never applied. The grid marks any draft that carries a reopen snapshot as sent back, for every reviewer, while still never showing draft answers to non-admins.
 - **Reopening for changes never revokes the original on-time credit.** The maintainer's
   reasoning: deadlines matter, and a student must be able to trust that submitting by the
   deadline locks in credit for being on time, even if a mentor later reopens the same

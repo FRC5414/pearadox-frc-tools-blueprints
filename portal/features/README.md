@@ -45,6 +45,11 @@ before its nice-to-have ones.
 | [training-item-analysis.md](training-item-analysis.md) | A mentor report that flags likely-bad questions from attempt patterns, never students. Nice to have |
 | [training-fall-training-days.md](training-fall-training-days.md) | Seasonal kit-based group sign-ups for two training programs, tied to the requirement engine. Nice to have |
 
+| [applications-decision-release.md](applications-decision-release.md) | One deliberate release day: results become visible, applications needing changes reopen, and one email per family explains why. Nice to have |
+| [applications-first-pass.md](applications-first-pass.md) | A mentor-only quick read that orders the review queue for applications and mini projects, never a score and never seen by students. Nice to have |
+| [requirements-season-fees.md](requirements-season-fees.md) | A season fee as an ordinary requirement: families report payment, mentors confirm, adjust, or waive. Nice to have |
+| [training-required-for-spring.md](training-required-for-spring.md) | One tab with a Ready dot and a dot per requirement group, with copyable student and parent email lists. Nice to have |
+
 ## Season, events, attendance, and hours
 
 | File | What it covers |
@@ -68,6 +73,12 @@ before its nice-to-have ones.
 | [hours-admin-student-view.md](hours-admin-student-view.md) | One student's complete hours history, every status, in one read-only place. Nice to have |
 | [hours-event-registry.md](hours-event-registry.md) | The one shared list of the team's recurring events that every tool in the collection reads from. Nice to have |
 
+| [pods-sign-up-and-board.md](pods-sign-up-and-board.md) | Students pick a primary and a helping seat in a small build group; staff see every pod on one board, with seat rules the database enforces. Nice to have |
+| [pods-build-timeline.md](pods-build-timeline.md) | A planning chart per pod with a staff-set plan, an as-built layer the pod's student lead records, and blocked days. Nice to have |
+| [events-competition-interest.md](events-competition-interest.md) | Students answer one of four choices per competition; staff pick a balanced travel team and import it onto the event. Nice to have |
+| [events-volunteer-spots.md](events-volunteer-spots.md) | Parent volunteering as dated spots with per-list coordinators, reminders, a call list, and a family report. Nice to have |
+| [staff-kiosk-mentoring-overlay.md](staff-kiosk-mentoring-overlay.md) | Mentoring time layered on top of normal attendance, with phone toggles, a trial lane, and sign-up badges. Nice to have |
+
 ## Staff tools
 
 | File | What it covers |
@@ -83,3 +94,8 @@ before its nice-to-have ones.
 | [staff-alumni.md](staff-alumni.md) | Graduated members get a simple landing page instead of re-registration, plus a filterable contact report for mentors. Nice to have |
 | [staff-database-keepalive.md](staff-database-keepalive.md) | A once-a-day background check that keeps a free-tier database from auto-pausing during quiet stretches. Nice to have |
 | [staff-team-chat-invite-card.md](staff-team-chat-invite-card.md) | A dismissible dashboard card inviting students and parents to join the team's group-chat app. Nice to have |
+
+| [staff-slack-tagging.md](staff-slack-tagging.md) | One shared control posts a reply under a mentor's own message, tagging exactly who is missing a form, poll answer, or training. Nice to have |
+| [staff-slack-roster-tools.md](staff-slack-roster-tools.md) | Poll response buckets, an upload-based activity report, standard display names, roster-driven groups, and a stray-account check. Nice to have |
+| [staff-roster-groups.md](staff-roster-groups.md) | Named, shared sets of students (leaders, drive team) used to filter the roster. Nice to have |
+| [staff-driver-trainer-scores.md](staff-driver-trainer-scores.md) | Saved, server-scored runs from the Driver Trainer, ranked on mentor boards, with each student's own best runs. Nice to have |

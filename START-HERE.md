@@ -43,6 +43,7 @@ their own:
 | Fair competition schedules | [Competition Scheduler](event-scheduling/) | Self-contained, the generator is the interesting part |
 | A photo library | [Media Library](media-library/) | Needs Google Drive setup; otherwise self-contained |
 | Outreach history for awards | [The Pearadoc](pearadoc/) | Simple data, a one-time import of your existing spreadsheet |
+| Better student drivers | [Driver Trainer](driver-trainer/) | Needs no database or accounts at all; the physics is the interesting part |
 | Attendance | [Attendance Kiosk](attendance-kiosk/) | Needs a roster of students to sign in, so it wants the portal first |
 | Everything, properly | [The Portal](portal/) | The biggest; build the account core first, then add areas one at a time |
 

@@ -20,6 +20,7 @@ should mean adding one entry, not wiring up three different places by hand.
 - Only shows a card for a report the signed-in staff member's permission labels actually allow; admins see every card
 - Applies the same shared "who counts" filters across every report scoped to team members (for example: everyone, only people who registered, only people who applied, only people accepted), so a count of "62 active members" means the same 62 people in every report that shows it
 - Lets a report be exported to a spreadsheet file with one click
+- Includes team chat reports: who has not answered a message poll, and an upload-based report of which students open the chat at all (see [staff-slack-roster-tools.md](staff-slack-roster-tools.md))
 - Lets some reports copy a list of email addresses straight to the clipboard, ready to paste into an email program
 - Groups household-scoped reports (financial notes, volunteers, employers) by family rather than by student, so both guardians of a family show up, not just one
 - Keeps the hub's menu links and its cards generated from the same underlying list, so they can never drift out of sync with each other
