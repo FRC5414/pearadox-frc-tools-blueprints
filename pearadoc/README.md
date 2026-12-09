@@ -25,6 +25,7 @@ can search, and that shows its own gaps.
 
 - **Any team member**: browse and search; the awards and business teams live
   here during submission season.
+- **Teachers**: can browse and search, but change nothing.
 - **Editors** (impact team students): add and edit records, log assists in
   bulk, keep contacts.
 - **Mentors**: everything, plus deletes, category administration, contact
@@ -40,6 +41,9 @@ can search, and that shows its own gaps.
   student hours, and notes; category chips filter the list; each event links
   to the portal's shared event registry so "Christmas Parade" is one thing
   across the team's tools.
+- **TIGER events**: a list of outreach events built from approved hour entries,
+  with a middle people estimate, expandable rows, editor fixes and merges, and
+  mentor approval; ready for Impact Award paperwork.
 - **Editing with an edit log**: every change is recorded with who and when,
   so the history of the history is kept.
 - **Needs attention**: a queue of records missing dates, counts, or

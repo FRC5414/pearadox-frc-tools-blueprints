@@ -13,10 +13,10 @@ The tool is not useful without these.
 | [shop-queue.md](shop-queue.md) | The live queue, sliced by machine, with table and card views and run grouping |
 | [run-operations.md](run-operations.md) | Starting, finishing, skipping, and reopening shop steps, and how a part's status is computed from them |
 | [edit-routing.md](edit-routing.md) | Adding, removing, and reordering a part's planned steps after submission |
-| [subsystems-and-robot-builds.md](subsystems-and-robot-builds.md) | Staff-managed lists that organize parts by robot area and by robot or purpose |
+| [subsystems-and-robot-builds.md](subsystems-and-robot-builds.md) | Lists, managed by design leads and staff, that organize parts by robot area and by robot or purpose |
 | [part-history.md](part-history.md) | The permanent, read-only timeline on every part's page |
 | [cancel-override-and-delete.md](cancel-override-and-delete.md) | Canceling a part, overriding its displayed status, and permanently deleting one |
-| [roster-and-roles.md](roster-and-roles.md) | Granting the designer and fabricator sub-roles from a staff roster page |
+| [roster-and-roles.md](roster-and-roles.md) | Granting the designer, fabricator and design lead sub-roles from a staff roster page |
 
 ## Nice to have
 

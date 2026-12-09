@@ -70,6 +70,17 @@
   many times it can retry (ideally zero automatic retries), and how long a single
   request is allowed to run, before ever wiring the button up to a real account.
 
+- **Admit by list, not by exclusion.** The sign-in gate first turned away
+  parents and let every other account type in. When the team added a teacher
+  account, that silently gave teachers student-level write power. The gate now
+  names the account types it admits and refuses the rest, so a new type has to
+  be added on purpose, and a read-only type is blocked from writing at the
+  front door and again inside each action.
+- **Never show an ID number or email as a person's name.** A label that fell
+  back to a student ID number or an email address when no name was on file
+  leaked identifiers onto every screen. The rule now: show a real name, or
+  show nothing (or a neutral "no name on file" in lists).
+
 ## What this tool depends on from the portal
 
 This tool was built as one piece of a small family of tools that all share one

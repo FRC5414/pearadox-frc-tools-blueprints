@@ -14,8 +14,15 @@ is left to build or accept.
   who does the maintenance work, but that summary view is not built.
 - **No one-click export for an award submission.** Pulling filtered stats
   and evidence lists together for an award essay is currently a manual job
-  of browsing and copying; a built-in export view is a wish, not a feature
-  yet.
+  of browsing and copying. The TIGER events list covers one section of it
+  with a spreadsheet download, but the rest, and filling in the award's own
+  documentation form straight from the site, are wishes, not features yet.
+- **The TIGER events list has no people total.** It cannot honestly add up
+  estimates until the many spellings of one event are grouped under shared
+  series, which is slow, manual work done in the central tools.
+- **A fix only reaches the central records on a mentor's approval,** and the
+  attendance wall copy of a student's hour status can lag until the next
+  morning after a date fix changes what counts for the year.
 - **No way for a student to request editor access from inside the app.**
   Getting the role still means asking a mentor some other way; there is no
   in-app request button yet.

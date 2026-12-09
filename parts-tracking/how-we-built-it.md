@@ -75,6 +75,29 @@
   for the whole set of tools; this tool avoids fast polling loops and pauses
   any auto-refresh while its tab is not visible.
 
+## Lessons
+
+- **Gate on a list of roles you admit, not a list you refuse.** The first
+  version of the sign-in gate turned away parents and let everyone else in.
+  When the team added a teacher account type, that quietly meant teachers
+  could do everything a student could, including submitting parts. The fix
+  was to flip the gate: the tool names the account types it admits, and any
+  type it does not know is refused until someone adds it on purpose.
+- **A viewer role needs several lines of defense, not one.** Making teachers
+  read only worked best as three layers: refuse every data-changing request
+  at the front door, refuse again inside each action, and make the
+  permission checks themselves answer "no" for that role. Any one layer can
+  be forgotten when a feature is added later; three rarely are.
+- **Split a page's keys off from the whole staff key ring.** Students who
+  lead the design area wanted to maintain subsystems and run the audit, but
+  not delete parts or hand out roles. A narrow sub-role that opens exactly
+  one page was cheaper and safer than loosening any existing power.
+- **Spending a shared allowance deserves a speed bump, not a wall.** Once
+  more people could run the CAD audit, a hard block on repeat runs would
+  have stopped legitimate reruns after a fix. A visible note plus a confirm
+  pop-up keeps the allowance from being burned by accident without taking
+  the choice away.
+
 ## What this tool depends on from the portal
 
 A rebuilder who wants only this one tool, with no sibling apps, needs to

@@ -5,6 +5,14 @@ concepts and how they connect.
 
 ## The record types this tool owns
 
+**Event fix.** A correction an editor makes to the TIGER events list: a merge
+of several rows, or a change to one row's series, name, date or people number.
+It remembers who made it, when, a short summary, and whether it is waiting
+for a mentor, approved, undone, or replaced by a newer fix. It also lists the
+outreach hour entries it touches, with how each looked before (so undo works)
+and how it looks after. The entries themselves belong to the central tools
+and are not copied here.
+
 **Impact document.** One item in the Impact Library: a name, a description,
 a link to the real file, one status (evergreen, current-and-dated, needs an
 update, planned, or archived), who worked on it, and a plain-language note
@@ -73,6 +81,11 @@ Outreach event ----(optional)----> Event series (shared)
                           Volunteer hours + notes (shared, not owned here)
                                         |
                                     Photos (separate tool, read only)
+
+Approved outreach hour entry (shared) <---- Event fix (changes)
+                                                   |
+                                                   +-- the entries it touches,
+                                                       with before and after
 
 Impact document        (stands alone)
 Robot                  (stands alone)

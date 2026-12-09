@@ -64,6 +64,29 @@ rest of the team's tools.
   accumulates, that is plenty fast; a proper full-text search index is an
   upgrade to reach for only if it stops being enough.
 
+## Lessons
+
+- **A total that cannot be trusted is worse than no total.** The TIGER
+  events list first showed a grand total of people reached. Because one event
+  shows up as several rows, each carrying the whole crowd, the total counted
+  the same people many times, and one student's wild guess dominated a year.
+  We removed it and show a middle estimate per row instead. Add a total back
+  only after the underlying rows are grouped.
+- **Let people fix the data, but make a second person confirm.** Typed
+  event names and dates were messy, and waiting for staff to fix each one
+  would never finish. Letting editors fix rows at once, flagged until a
+  mentor approves, kept the list useful while keeping the shared records
+  safe. Write back to the shared records only on approval, and only the one
+  or two fields that are really being corrected.
+- **Keep a shared tool's private fields private.** The name and people
+  number an editor types live only in this app. The central tool keeps the
+  student's original wording forever because other tools read it; changing it
+  from here would have broken them.
+- **Admit by list, not by exclusion.** The gate used to turn away parents and
+  let everything else in. When a teacher account type appeared, that quietly
+  let teachers act like students. Now the app names the account types it
+  admits, refuses the rest, and treats teachers as read only at every layer.
+
 ## What this tool depends on from the portal
 
 A standalone build needs to replace each of these:

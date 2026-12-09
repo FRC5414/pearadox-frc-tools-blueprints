@@ -26,6 +26,7 @@ tracker replaced the post and the folder with a pipeline and an answer bank.
   stages, write and reuse answers.
 - **Any team member**: read everything (it is how students learn where the
   money comes from).
+- **Teachers**: can read everything a student can, and change nothing.
 - **Mentors**: everything, plus deleting, archiving funders, editing the
   reference facts, and granting the member role from the roster page.
 

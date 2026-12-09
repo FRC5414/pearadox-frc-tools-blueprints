@@ -19,6 +19,7 @@ all; nice-to-have features are worth adding once the core works.
 
 | File | What it covers |
 |---|---|
+| [tiger-events.md](tiger-events.md) | A list of outreach events built from approved hour entries, with people estimates, editor fixes and merges, and mentor approval. |
 | [event-series.md](event-series.md) | Grouping the same recurring event across years, pulling in shared volunteer-hour totals. |
 | [bulk-assist-logger.md](bulk-assist-logger.md) | Pasting a whole list of teams and dates to log many assists at once. |
 | [vip-contacts.md](vip-contacts.md) | A restricted-visibility contact list for sponsors, judges, and other program friends. |

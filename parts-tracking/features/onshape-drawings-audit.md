@@ -1,6 +1,6 @@
 # The CAD drawings audit
 
-**Who uses it:** staff only
+**Who uses it:** design leads and staff
 **Part of:** Parts Tracker
 **Builds on:** [subsystems-and-robot-builds.md](subsystems-and-robot-builds.md)
 
@@ -31,6 +31,10 @@ way to import or sync design data.
   unique).
 - The report is cached with the exact time it ran, so staff can revisit it
   without re-running the check every time.
+- If the cached report is recent, an obvious note says how old it is. Running
+  again is still allowed, but a pop-up first warns that a re-run spends the
+  team's limited allowance with the design service, and the person must
+  confirm. It is a soft cooldown, never a block.
 - Nothing here changes any part or drawing; it is read-only, informational,
   and never blocks anything.
 
@@ -58,7 +62,7 @@ way to import or sync design data.
   buckets, because a shared identity breaks every other feature that relies
   on that name being unique.
 - The outside design service is a shared, metered connection, not a private
-  one, so this feature is staff-triggered by a button press, never
+  one, so this feature is triggered by a button press from a design lead or staff member, never
   automatic or run on a timer, and each run's cost is capped.
 - The design software's own naming convention for parts has changed over
   time (an older style with a four-digit year, a newer one with two), and
@@ -98,8 +102,10 @@ with the time it ran.
 - [ ] A custom part with no drawing appears in the missing-drawings bucket.
 - [ ] A default-named part (never renamed by its designer) appears in its
       own bucket.
-- [ ] A team member without staff permission cannot see this page's Run
-      audit control, and cannot reach it at all if they are not staff.
+- [ ] A team member who is neither a design lead nor staff cannot see this
+      page's Run audit control, and cannot reach it at all.
+- [ ] Running the audit twice within a few minutes shows the age note and the
+      confirm pop-up the second time, and confirming still runs it.
 - [ ] Running the audit does not change any part, drawing, or status; only
       the cached report updates.
 

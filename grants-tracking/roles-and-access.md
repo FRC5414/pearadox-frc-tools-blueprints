@@ -4,7 +4,7 @@
 
 | Capability | Parent | Student (view only) | Student (member) or any staff | Staff (management access) |
 |---|---|---|---|---|
-| Sign in to the tool at all | No | Yes | Yes | Yes |
+| Sign in to the tool at all | No | Yes (teachers too, read only) | Yes | Yes |
 | View funders, applications, the answer bank, the dashboard | - | Yes | Yes | Yes |
 | View organization reference facts | - | Yes | Yes | Yes |
 | View anonymized team demographics | - | Yes | Yes | Yes |
@@ -35,7 +35,19 @@ granted the member permission and for any staff account.
   tool is for people doing the team's fundraising and grant-writing work, and
   parent accounts on the team's shared sign-in system are never part of that work
   here.
-- **Any signed-in student, mentor, or admin can view everything by default.**
+- **Only listed kinds of account get in; anything else is refused.** The tool
+  keeps an explicit list of the account types it admits (students, teachers,
+  and staff). Parents, and any account type the team creates later, are
+  refused until someone adds that type on purpose. Failing closed means a new
+  kind of account never gets in by accident.
+- **Teachers are read only.** A teacher account is admitted and can view
+  everything a plain student can view, but every request that would change
+  something is refused at the front door, and each write action and permission
+  check refuses a teacher again on its own, so a stray grant cannot give one
+  write power or reveal access to shared logins. A teacher is never counted as
+  staff, is never offered in the people pickers or the roster, and is not
+  subject to the student standing check, since they are not students.
+- **Any signed-in student, teacher, mentor, or admin can view everything by default.**
   There is no "staff only" wall around ordinary reading in this tool: amounts,
   drafts, and every answer in the bank are visible to the whole team, on the theory
   that grant writing benefits from everyone being able to see what has worked

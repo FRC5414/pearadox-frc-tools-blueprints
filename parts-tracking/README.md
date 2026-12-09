@@ -26,9 +26,12 @@ tap. The tracker replaced the channel with a queue.
   their status, fix and resubmit.
 - **Fabricators** (students on fabrication): pick parts up by machine, start
   and finish each operation, flag problems.
+- **Design leads** (students): manage the subsystem and robot-build lists,
+  link design documents, and run the CAD audit, nothing else.
+- **Teachers**: can look at everything a student can see but change nothing.
 - **Any team member**: view the queue and submit a part.
 - **Mentors**: everything, including deleting parts, overriding status,
-  managing subsystems, setting up shared shop computers, and granting the
+  setting up shared shop computers, and granting the
   designer and fabricator roles from the roster page.
 - **Teams we help**: a guest link lets a team with no accounts request parts
   and follow their status.
