@@ -24,6 +24,11 @@ an entire incoming class at once, at the start of a season.
 - The list can be filtered by whether someone currently meets the team's
   standing requirements, since granting library access to someone who has
   already lost good standing has no effect (see `../roles-and-access.md`).
+- For administrators, a Drive access group card (see
+  `drive-access-group.md`) works out who should be in the storage drive's
+  viewer group.
+- People are listed by name. Someone with no name on file shows "(no name on
+  file)" rather than their login, since a student's login is an ID number.
 - A further section manages any shared upload-station computers (see
   `upload-station.md`): starting one, seeing which are active, and shutting
   one down early.

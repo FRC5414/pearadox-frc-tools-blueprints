@@ -16,6 +16,15 @@ they are just two different questions asked of the same pile of files.
 
 ## What it does
 
+- The page opens with cover tiles for events, categories, and seasons (see
+  `albums.md`), then photos in justified rows (each row fills the width, with
+  photos keeping their shape).
+- A segment switches between all, photos only, and videos only. Filters live
+  in a collapsible panel beside search.
+- The filters, the search, and the open photo are all carried in the page
+  address, so any view can be shared as a link and Back works as expected.
+- Reviewers can tick tiles to select many at once (long press on a phone,
+  shift-click for a run).
 - There is no folder browsing anywhere in the interface. Every photo, video,
   or file is found only through tag filters and search.
 - One filter row per kind of tag: activity, year, exact event, subject,
@@ -37,7 +46,7 @@ they are just two different questions asked of the same pile of files.
    library.
 3. The member taps chips, types a search term, or both.
 4. Results update; scrolling loads more.
-5. Opening a result leads to the full-size viewer (`lightbox-playback.md`),
+5. Opening a result leads to the full-size viewer (`photo-viewer.md`),
    where tagging and (for reviewers) publishing happen.
 
 ## Rules and edge cases
@@ -97,6 +106,6 @@ memory of its own.
 ## Related
 
 - `public-gallery.md`
-- `lightbox-playback.md`
+- `photo-viewer.md`
 - `tagging.md`
 - `drive-indexing.md`

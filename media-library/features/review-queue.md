@@ -29,6 +29,15 @@ without slowing anyone down.
   machine, since the credited uploader typed their own name at a shared
   computer rather than signing in personally (see `upload-station.md`).
 
+- Each card names who sent it with a person's real name, never an ID number.
+  Uploads that came through a guest address say "guest, not signed in" with
+  the typed name, and a signed-in guest-address upload says so (see
+  `guest-upload-links.md`). When any pending file came through a guest
+  address, a line reminds the reviewer that rejected guest files also go to
+  the trash.
+- Anything from a shared lab computer or guest address waits here even if the
+  credited person is staff.
+
 ## How it flows
 
 1. A reviewer opens the review page.
@@ -41,7 +50,7 @@ without slowing anyone down.
 
 ## Rules and edge cases
 
-- Files uploaded by staff never appear here at all. Staff uploads are
+- Files uploaded by staff directly never appear here at all. Staff uploads are
   approved automatically at the moment of upload, since staff already have
   full library access.
 - Deciding a file (approve or reject) and deciding a proposed tag value are

@@ -5,19 +5,27 @@ does not exist yet or works less smoothly than it could.
 
 ## Functional gaps
 
-- **No one has built a way to automatically give team members full viewing
-  access to the underlying storage itself.** The small preview images in the
-  browsing grid work for everyone, since they are copied into the app's own
-  storage ahead of time, but full-size viewing and video playback embed the
-  storage provider's own viewer, which checks that provider's own separate
-  access rules. A signed-in member can end up seeing thumbnails everywhere
-  but getting an access-denied page the moment they try to actually watch a
-  video, unless the storage side is separately configured to allow it. A
-  sketched fix (not built) would keep every member's account synced into one
-  access group automatically from the roster, so access revokes and
-  restores itself the same way the rest of this tool's access already does;
-  a cheaper partial fix is to store a second, larger preview image so most
-  photos (though not video) need no special access at all.
+- **Video playback still needs storage-side access.** Photos show from the
+  app's own stored large previews, but video plays in the storage provider's
+  own player, which checks the viewer's own account. A member outside the
+  storage drive's access group can watch no video. Today an administrator
+  computes the group's additions and removals in the app and applies them by
+  hand; automatically syncing the group from the roster is not built.
+- **Duplicates that are not byte-identical are not found.** The trash and
+  copies tools handle exact copies and removal. Finding look-alike bursts,
+  blurry or badly exposed photos and marking a photo as kept is planned, not
+  built.
+- **Large archives from another photo site need a staged import.** Photos
+  and video from a paid hosting service must be copied into a holding drive,
+  checked, and then moved in. It is not built, and thumbnail storage for a
+  decade of photos will not fit a free tier.
+- **The member upload record step still trusts the file ids it is sent.** A
+  signed-in contributor could name a file that already has an entry. The guest
+  path closes this; the member path has not been tightened yet.
+- **Old upload folders in Drive are still named by login.** The app no longer
+  shows or makes them, but the old folders have not been moved.
+- **Large stored previews never age out.** Older photos keep theirs for good,
+  under the storage budget.
 - **This library does not tag who is in a photo.** That is a deliberate
   design decision described in the tagging feature file, not a missing
   feature waiting to be built.
@@ -32,10 +40,12 @@ does not exist yet or works less smoothly than it could.
   ("unpublish everything matching this filter") is not built.** The
   multi-select tool covers this today, a batch at a time, which is fine for
   a typical event but tedious for a very large one.
-- **Migrating an existing, pre-existing media archive into this system is a
-  manual, one-time bulk-copy step**, not an automatic import. A team with
-  years of existing photos on another platform should expect to plan and run
-  that copy themselves.
+- **Migrating an existing media archive into this system is a manual,
+  one-time bulk-copy step**, not an automatic import. A team with years of
+  photos on another platform should plan and run that copy themselves.
+- **Other ideas not built:** narrowing the library by several tags at once,
+  month headings, untagged and recently added views, and links that show
+  internal photos to people with no account (a policy question first).
 
 ## Operational constraints
 
@@ -78,7 +88,8 @@ does not exist yet or works less smoothly than it could.
   locating it there.
 - The empty state shown before anything has ever been published is a plain,
   generic message rather than anything more polished.
-- A small number of roster entries can show up labeled only by an internal
-  ID number instead of a real name, when that person's profile in the shared
-  account system is incomplete. Fixing that is outside this tool; it shows
-  the name correctly the moment the shared profile is complete.
+- A roster entry with an incomplete profile shows "(no name on file)" rather
+  than a login, since a student's login is an ID number. It shows the real
+  name the moment the shared profile is complete.
+- Guest uploads have not had the same hands-on testing as the member pages;
+  the wording of the guest notice is still to be reviewed.

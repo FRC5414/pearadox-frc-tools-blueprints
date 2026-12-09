@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Media Library preview: photo viewer</title><style>
+:root{--g:#5abf34;--d:#3d5b25}
+*{box-sizing:border-box}
+html,body{margin:0;background:#f9fafb;color:#111827;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.bar{background:var(--d);color:#fff;display:flex;align-items:center;gap:18px;padding:0 24px;height:52px;font-size:13px}
+.bar b{font-size:16px}.bar .sp{flex:1}.bar span.l{opacity:.85}
+.pill{border-radius:999px;padding:6px 14px;font-size:12px;font-weight:600}
+.hero{position:relative;height:190px;background:linear-gradient(120deg,#3d5b25,#5abf34 60%,#8bd36a);color:#fff;padding:36px 32px}
+.hero h1{margin:0;font-size:28px}.hero p{margin:6px 0 0;font-size:13px;opacity:.9}
+.tools{display:flex;align-items:center;gap:10px;padding:12px 24px;font-size:12px;color:#4b5563}
+.tools .crumb{font-weight:600;color:#111827;margin-right:auto}
+.seg{display:flex;border:1px solid #d1d5db;border-radius:999px;overflow:hidden;background:#fff}
+.seg span{padding:6px 12px}.seg .on{background:var(--d);color:#fff}
+.srch{border:1px solid #d1d5db;border-radius:999px;padding:7px 16px;background:#fff;color:#9ca3af;width:200px}
+.btn{border:1px solid #d1d5db;border-radius:8px;padding:6px 12px;background:#fff}
+.sec{padding:4px 24px 8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#6b7280}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 24px 14px}
+.album{border-radius:6px;overflow:hidden;background:#fff;border:1px solid #e5e7eb}
+.album .c{height:96px;display:flex;align-items:center;justify-content:center}.album .c svg{width:30px;height:30px}
+.album .t{padding:7px 10px;font-size:12px;font-weight:600}.album .t i{font-style:normal;color:#9ca3af;font-weight:400;margin-left:4px}
+.rows{padding:0 24px}.row{display:flex;gap:4px;margin-bottom:4px}
+.ph{display:flex;align-items:center;justify-content:center;position:relative}.ph svg{width:26px;height:26px}
+.dur{position:absolute;bottom:5px;right:5px;font-size:10px;font-weight:600;padding:2px 6px;border-radius:4px;background:rgba(0,0,0,.7);color:#fff}
+.pub{position:absolute;top:5px;left:5px;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;background:var(--g);color:#fff}
+
+body{background:#0b0f0a;color:#fff;height:800px;overflow:hidden}
+.v{display:flex;height:800px}.stage{flex:1;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;padding:14px 20px;font-size:13px}.top .sp{flex:1}.top span.b{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 12px;font-size:12px}
+.main{flex:1;display:flex;align-items:center;padding:0 24px;gap:12px}.arrow{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center}
+.big{flex:1;height:100%;max-height:520px;background:#dcd3ef;border-radius:6px;display:flex;align-items:center;justify-content:center}.big svg{width:90px;height:90px;stroke:rgba(30,41,59,.4)}
+.film{display:flex;gap:6px;padding:14px 24px;height:84px}.film div{width:96px;border-radius:4px;display:flex;align-items:center;justify-content:center}.film .cur{outline:2px solid #e3b341}
+.side{width:320px;background:#161b14;border-left:1px solid rgba(255,255,255,.1);padding:20px;font-size:12.5px}
+.side h3{margin:0 0 4px;font-size:15px}.side .m{color:rgba(255,255,255,.55);margin-bottom:14px}
+.side h4{margin:14px 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:rgba(255,255,255,.5)}
+.chip{display:inline-block;border-radius:999px;background:rgba(255,255,255,.12);padding:4px 10px;margin:0 4px 4px 0;font-size:11.5px}.chip.w{background:#e3b341;color:#451a03}
+.act{display:block;border-radius:8px;border:1px solid rgba(255,255,255,.25);padding:8px 12px;margin-top:8px;text-align:center;font-weight:600}.act.g{background:#e3b341;color:#451a03;border:0}
+</style></head><body><div class="v"><div class="stage"><div class="top"><b>IMG_0412.jpg</b><span class="sp"></span><span class="b">Slideshow</span><span class="b">Share</span><span class="b">Full screen</span><span class="b">Close</span></div>
+<div class="main"><div class="arrow">&lsaquo;</div><div class="big"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="rgba(30,41,59,0.5)"><path d="M3 7h3l2-2h8l2 2h3v13H3z"/><circle cx="12" cy="13.5" r="3.5"/></svg></div><div class="arrow">&rsaquo;</div></div>
+<div class="film"><div class="" style="background:#cfe3c0"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="rgba(30,41,59,0.5)"><path d="M3 7h3l2-2h8l2 2h3v13H3z"/><circle cx="12" cy="13.5" r="3.5"/></svg></div><div class="" style="background:#cfe0ef"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="rgba(30,41,59,0.5)"><path d="M3 7h3l2-2h8l2 2h3v13H3z"/><circle cx="12" cy="13.5" r="3.5"/></svg></div><div class="" style="background:#f3e3c0"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="rgba(30,41,59,0.5)"><path d="M3 7h3l2-2h8l2 2h3v13H3z"/><circle cx="12" cy="13.5" r="3.5"/></svg></div><div class="cur" style="background:#f0d3d6"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="rgba(30,41,59,0.5)"><path d="M3 7h3l2-2h8l2 2h3v13H3z"/><circle cx="12" cy="13.5" r="3.5"/></svg></div><div class="" style="background:#dcd3ef"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="rgba(30,41,59,0.5)"><path d="M3 7h3l2-2h8l2 2h3v13H3z"/><circle cx="12" cy="13.5" r="3.5"/></svg></div><div class="" style="background:#c9e6e2"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="rgba(30,41,59,0.5)"><path d="M3 7h3l2-2h8l2 2h3v13H3z"/><circle cx="12" cy="13.5" r="3.5"/></svg></div><div class="" style="background:#ecdcc8"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="rgba(30,41,59,0.5)"><path d="M3 7h3l2-2h8l2 2h3v13H3z"/><circle cx="12" cy="13.5" r="3.5"/></svg></div><div class="" style="background:#cfe0ef"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="rgba(30,41,59,0.5)"><path d="M3 7h3l2-2h8l2 2h3v13H3z"/><circle cx="12" cy="13.5" r="3.5"/></svg></div></div></div>
+<div class="side"><h3>IMG_0412.jpg</h3><div class="m">March 14, 2026, 2:41 PM &middot; 4032 x 3024 &middot; 3.1 MB</div>
+<h4>Event</h4><span class="chip">Example Regional</span><h4>Category</h4><span class="chip">frc</span><h4>Season</h4><span class="chip">2026</span><h4>Subject</h4><span class="chip">robot</span><span class="chip">pit</span><span class="chip w">drivetrain (waiting)</span>
+<span class="act">Add a tag</span><span class="act">Use as cover for this album</span><span class="act g">Publish</span><span class="act">Remove</span><span class="act">Open in Drive</span></div></div></body></html>

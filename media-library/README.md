@@ -3,10 +3,10 @@
 The team's photos and videos, searchable by season, event, and tag, over files
 that stay in Google Drive, with a public gallery that needs no sign-in.
 
-[![The internal library with a facet rail and a grid of tiles](previews/01-library-facets-grid.png)](previews/01-library-facets-grid.png)
+[![The internal library with album tiles and justified rows of photos](previews/01-library-grid.png)](previews/01-library-grid.png)
 
-*The internal library: a facet rail for type, category, season, event,
-subject, and robot, next to a grid of photo and video tiles, some marked
+*The internal library: a hero, a toolbar with search and filters, cover tiles
+for events, and justified rows of photo and video tiles, some marked
 Public. Mockup with invented data; [more screens](#what-it-looks-like) below.*
 
 ## The problem it solved
@@ -37,15 +37,26 @@ already the team's.
   visibility; search; no folder tree anywhere in the interface. Files still
   live in Drive folders, and the index derives tags from folder paths using
   editable path rules.
-- **Lightbox**: opens any item in Drive's own player, so video just works.
+- **Albums**: cover tiles for events, categories, and seasons. An album is
+  just one tag value; reviewers pick covers.
+- **Photo viewer**: full screen, with a stored large preview of each photo so
+  members need no Drive access to see it, a filmstrip, slideshow, details
+  panel, and links that open one photo. Video plays in Drive's own player.
 - **Indexing**: a crawl of the shared drives builds and refreshes the index,
   generates thumbnails, and is safe to run again (a second crawl changes
   nothing).
-- **Uploads**: straight to Drive from the browser, with a required minimum of
+- **Organize workspace**: reviewers select many photos, drag them onto an
+  event or category to tag, publish, set covers, and remove.
+- **Trash and exact copies**: removal goes to Drive's trash for 30 days and
+  nothing is ever deleted for good by the app; identical copies are merged.
+- **Dark theme**: follows the choice made once for all the team's tools.
+- **Uploads**: straight to Drive from the browser, hundreds of files a sitting
+  with drag and drop, with a required minimum of
   tags, a year override (video has no capture date, so it would otherwise land
   in the upload year), and an optional pass to tag each photo.
 - **Upload links**: a shareable link that collects everyone's photos from one
-  event into a collection.
+  event, pre-tagged. A manager can open one to guests with no account; their
+  files all wait for review.
 - **Review queue**: uploads from contributors wait for a reviewer; staff
   uploads are approved on the spot.
 - **Tags and suggestions**: a curated vocabulary per tag kind; anyone can
@@ -68,13 +79,15 @@ These are illustrative mockups built with invented data, not screenshots of the
 live tool. [previews/](previews/) holds every image and the HTML page each one
 was rendered from, which you can open in a browser.
 
-| [![Lightbox view](previews/02-lightbox.png)](previews/02-lightbox.png) | [![Upload form](previews/03-upload-form.png)](previews/03-upload-form.png) |
+| [![Photo viewer](previews/02-photo-viewer.png)](previews/02-photo-viewer.png) | [![Upload form](previews/03-upload-form.png)](previews/03-upload-form.png) |
 |---|---|
-| **Lightbox view.** The full-screen lightbox open on one item, with its tag chips, the tag editor, and the previous, next, and close controls. | **Upload form.** The file picker, per-file progress and status, the year override, and the tag pickers, including one proposed new tag. |
+| **Photo viewer.** The full-screen viewer with a filmstrip, and a details panel holding tags and reviewer actions. | **Upload form.** The file picker, per-file progress and status, the year override, and the tag pickers, including one proposed new tag. |
 | [![Review queue](previews/04-review-queue.png)](previews/04-review-queue.png) | [![Public gallery](previews/05-public-gallery.png)](previews/05-public-gallery.png) |
-| **Review queue.** Tag suggestions waiting for a decision, above a grid of pending uploads with approve and reject actions. | **Public gallery.** Facet chips, search, a grid of published items, and a link to team sign-in. |
+| **Review queue.** Tag suggestions waiting for a decision, above a grid of pending uploads with approve and reject actions. | **Public gallery.** A hero, cover tiles for albums, justified rows of published items, and team sign-in. |
+| [![Organize workspace](previews/06-organize-workspace.png)](previews/06-organize-workspace.png) | |
+| **Organize workspace.** Selected photos being dragged onto an event row in the sidebar to tag them. | |
 
-<p align="center"><a href="previews/05-public-gallery-phone.png"><img src="previews/05-public-gallery-phone.png" alt="The public gallery on a phone" width="200"></a><br><em>On a phone, the facet chips wrap onto their own rows above a two-column grid of tiles.</em></p>
+<p align="center"><a href="previews/05-public-gallery-phone.png"><img src="previews/05-public-gallery-phone.png" alt="The public gallery on a phone" width="200"></a><br><em>On a phone, album tiles sit two across above rows of photos, and filters fold into a button.</em></p>
 
 ## An event in the life
 
@@ -92,10 +105,15 @@ the three photos the grant application needs.
 - **Drive is the storage; the app is an index.** Files never move into the
   app's own storage. Google Workspace for Nonprofits makes the space free, and
   the files outlive the app.
+- **Nothing is deleted for good.** Removing is a move to Drive's own trash,
+  and a purge only hides. Google deletes when its days run out.
+- **A secret address is the whole credential for a guest**, and a guest is
+  never treated as a signed-in member.
 - **Two drives, one line.** The archive drive is never shared broadly.
   Publishing copies a file into a separate public drive. Nothing in the
   archive can leak by a permission slip.
-- **No folder navigation.** Folders are for the crawler; people get facets.
+- **No folder navigation.** Folders are for the crawler; people get tags and
+  album tiles.
 - **Season is the calendar year the content is from**, not the FRC season and
   not the upload year, and a manual tag always wins over a derived one.
 - **Categories, collections, and tags are three different things** and the
@@ -110,7 +128,8 @@ the three photos the grant application needs.
 
 Sign-in and roster come from the portal; a mentor gets "manage media" in the
 portal, and the contributor, reviewer, and member sub-roles are granted on this
-tool's roster page. Event tags are validated against the portal's event
+tool's roster page. Supervising teachers can view but never change anything.
+The dark theme choice is the portal's, shared by every tool. Event tags are validated against the portal's event
 registry. The Pearadoc shows this library's thumbnails for each event through
 read-only links. Standalone notes:
 [shared/building-one-tool-standalone.md](../shared/building-one-tool-standalone.md).

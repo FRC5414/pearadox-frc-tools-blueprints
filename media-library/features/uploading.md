@@ -31,8 +31,17 @@ freshest in the uploader's head at that exact moment.
 - Staff uploads are approved automatically. Anyone else's uploads wait for a
   quick look from a reviewer before joining the shared library (see
   `review-queue.md`).
-- A progress indicator shows per-file status; the page can stay open through
-  many large files at once.
+- One sitting holds hundreds of files. They are sent in small groups, each
+  group saved as it finishes, so a closed tab or dropped connection loses at
+  most one group, and pressing Upload again carries on without sending any
+  file twice.
+- On a computer, files or a whole folder can be dragged anywhere onto the
+  page. The tap picker stays for phones.
+- Files the server would refuse, duplicates, and anything past the limit are
+  skipped and the page says which.
+- Camera formats a browser reports no type for (360 camera files, action
+  camera clips, raw photos) are accepted by recognizing their extension.
+- A progress indicator shows per-file status.
 
 ## How it flows
 
@@ -58,6 +67,10 @@ freshest in the uploader's head at that exact moment.
   tagging anywhere else in the tool (see `tagging.md` and
   `tag-suggestions.md`). Nothing about a file being freshly uploaded changes
   those rules.
+- A file that already reached storage is never uploaded again, only recorded.
+  That one rule is what makes stopping and resuming safe.
+- New uploads are filed under a fixed folder name for the group, never under
+  the uploader's login, because a student's login is an ID number.
 - Large files being unable to pass through a small serverless function is
   exactly why uploads go straight from the uploader's own device to storage.
   The app only ever learns a finished file's details afterward; it never
@@ -104,3 +117,4 @@ approved, or rejected) and Tag.
 - `tagging.md`
 - `drive-indexing.md`
 - `upload-station.md`
+- `guest-upload-links.md`

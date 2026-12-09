@@ -12,6 +12,8 @@
 | Student, review grant (student leader) | Yes | Yes | Only if separately granted | Yes | No |
 | Staff (mentor or other adult/senior leader) | Yes | Yes | Yes | Yes | Only with the extra management grant |
 | Administrator | Yes | Yes | Yes | Yes | Yes |
+| Teacher (supervising adult) | Yes | Only with a library grant, like a student; view only | No | No | No |
+| Guest with a secret upload address | Yes | No | Only through that address, always waiting for review | No | No |
 
 ## The rules behind it
 
@@ -49,6 +51,19 @@
   technical reason, access is allowed rather than the whole library locking
   out everyone by accident. The public gallery never runs this check, since
   it needs no account at all.
+- **Teachers can look, never change.** Only an explicit list of roles is
+  admitted at all (students, teachers, staff), so a role added to the shared
+  account system later is refused until someone adds it on purpose. Every
+  teacher request that would change something is refused at the front door,
+  and the upload, review, and manage checks answer no for a teacher whatever
+  grants the account holds. Teachers never appear in the roster, the upload
+  station picker, or the Drive access group.
+- **Removing is a reviewer action; purging is staff only.** Reviewers can
+  send items to the trash and restore them. Only staff can purge. Everything
+  about a guest address is the manager's to switch on and extend, while any
+  reviewer can switch it off.
+- **A guest is not a member.** A person on a guest address is never given a
+  signed-in identity, so none of the member checks can be fooled by one.
 - **A shared upload station is not an account.** A shared, walk-up computer
   set up for uploading (see `features/upload-station.md`) can only add
   pending uploads; it never counts as a signed-in member and can never

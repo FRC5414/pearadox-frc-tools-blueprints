@@ -49,6 +49,8 @@ tag system first.
   reported real confusion between that meaning and tags, which are the
   tool's actual grouping system. Renaming only the wording (not the
   underlying feature) fixed the confusion.
+- A link can optionally be opened to people with no account (see
+  `guest-upload-links.md`). That is a separate switch, off by default.
 - A link on its own grants no extra access. Someone who is not otherwise
   allowed to upload still cannot use the link; a link only supplies tags,
   never permission.
@@ -89,5 +91,6 @@ And the upload page when opened through one:
 ## Related
 
 - `uploading.md`
+- `guest-upload-links.md`
 - `review-queue.md`
 - `tagging.md`

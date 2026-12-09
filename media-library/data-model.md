@@ -11,12 +11,23 @@ it is, roughly how big it is (and, for video, how long it runs), when it
 happened (its own capture date if it has one, otherwise when it was added),
 who added it, which source it came from, whether it is waiting for review,
 approved, or rejected, whether it is currently published and, if so, a
-reference to its separate public copy, and a reference to its small preview
-image.
+reference to its separate public copy, a reference to its small preview image and to a larger stored preview (either
+can be missing), its file checksum, and, if it was removed, when, by whom, and
+whether it was purged. A file that came through a guest address also
+remembers the address and the typed name or signed-in account.
+
+**Album cover**
+An optional pick of one photo to stand for an event, category, or season tag
+value. Nothing else is stored for an album: the album is the tag value.
+
+**Guest address**
+A secret address attached to one upload link. Remembers: which link, who made
+it, when it ends, its file and size budget and how much is used, whether it is
+on, and a fingerprint of the secret (never the secret itself).
 
 **Source**
-A place the library watches for files: the team's main shared drive, and
-optionally an older personal folder being phased out. Remembers: what it is
+A place the library watches for files: the team's main shared drive. A source
+can be paused while files are being moved. Remembers: what it is
 called, where it points, and how far the most recent scan got.
 
 **Tag**

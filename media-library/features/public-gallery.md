@@ -20,10 +20,15 @@ publish.
   has chosen to make public, newest first.
 - No sign-in is required. It works the same for a stranger, a sponsor, or a
   team member who has not signed in yet.
+- A branded top bar and a hero introduce the page. Above the photos sit cover
+  tiles for published events, categories, and seasons (see `albums.md`), built
+  only from published photos.
+- A theme toggle switches light and dark, and the choice follows the person
+  across the team's tools.
 - Visitors can filter by tag (activity, year, event, subject) and search by
   name or tag, the same way the internal library works.
 - Tapping a tile opens it full size, or plays it, right on the page (see
-  `lightbox-playback.md`).
+  `photo-viewer.md`), with Share and Download buttons.
 - A visible "Team sign in" link switches a team member into the internal
   library once they sign in.
 - If nothing has been published yet, a friendly placeholder message shows
@@ -97,6 +102,6 @@ A simple header, a row of tag filters, a search box, and a grid of tiles.
 ## Related
 
 - `browse-and-search.md` (the internal version of this same filtering)
-- `lightbox-playback.md`
+- `photo-viewer.md`
 - `publishing.md`
 - `roles-and-access.md`

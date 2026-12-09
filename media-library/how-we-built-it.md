@@ -78,6 +78,53 @@
   a machine-level session with no personal account, a required "who is this
   really from" step, and a staff-controlled start and stop.
 
+- **A photo needs a copy we hold, not just Drive's frame.** The first viewer
+  embedded Drive's preview for everything, and it silently checked each
+  viewer's own Google account, so members saw thumbnails and then an
+  access-denied page. Storing one larger preview per photo fixed most of it
+  and made the viewer faster. Every screen still has to work when the preview
+  is missing, and a storage budget stops the previews from filling the shared
+  free tier.
+- **An album is one tag value, never a row or a folder.** We wanted album
+  tiles without a second organizing system. Deriving them from tag counts
+  means nothing can drift, and the only stored thing is an optional cover
+  pick. The public version computes every cover from published photos alone,
+  so no fact about a private photo can reach the public page.
+- **Never delete for good.** Removal moves to the drive's own trash, and the
+  app deliberately has no code path that deletes a file. The rule that
+  prevents a quiet failure: the nightly scan must never move a removal time,
+  or it would restart every 30 day clock. Drive's reply to a permanent delete
+  from a limited account looked like "already gone" while the file stayed
+  public, so verify the end state, never the reply.
+- **A stranger needs a separate door, not a visitor inside the main one.** A
+  guest upload address is its own small surface: its own page, its own two
+  calls, no cookie, and the secret is the only credential. Putting a "guest"
+  inside the signed-in model would have walked guests through every member
+  check. Building it also exposed two older holes that trusted members hid:
+  the nightly scan approved any file nobody had recorded, and the record step
+  trusted any file id it was sent. The scan now files unrecorded uploads as
+  waiting, and the guest path accepts only files in its own folder, insert
+  only.
+- **Do not store a secret you may need to show again; compute it.** Managers
+  lost addresses, but storing the secret meant a database leak would hand out
+  working links. Computing each address from its row and a server secret, and
+  checking it against a stored fingerprint, allows showing it again without
+  storing it.
+- **Resumable beats fast.** Hundreds of files in one sitting only works if
+  each small group is saved as it finishes and a file that reached storage is
+  never sent twice. One refused file used to sink a whole batch.
+- **Names are looked up, never copied from logins.** A student's login is an ID
+  number and a parent's is an email address. One module owns "what is this
+  person called", and a stored folder path passes through one filter before it
+  leaves the server.
+- **Theme is a shared choice.** The dark theme reads the same cookie the other
+  tools use, every color is a named token with a light and a dark value, and a
+  test fails on any fixed color. Nothing follows the operating system, so the
+  tools never disagree with each other.
+- **Add database changes so a deploy before them is safe.** New columns are
+  written by their own small update, and new pages answer "not set up yet"
+  until the database change runs.
+
 ## What this tool depends on from the portal
 
 "The portal" here means a separate, central web app the team already runs

@@ -107,7 +107,7 @@ different spreadsheet grid for every event.
 
 ### [Media Library](media-library/)
 
-<p align="center"><a href="media-library/"><img src="media-library/previews/01-library-facets-grid.png" alt="The media library with facet filters and a grid of tiles" width="720"></a></p>
+<p align="center"><a href="media-library/"><img src="media-library/previews/01-library-grid.png" alt="The media library with album tiles above a grid of photos and videos" width="720"></a></p>
 
 The team's photos and videos, searchable by season, event, and tag, over files
 that stay in Google Drive. Contributors upload after an event, a reviewer

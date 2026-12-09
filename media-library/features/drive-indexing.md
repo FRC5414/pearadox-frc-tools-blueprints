@@ -76,9 +76,18 @@ reads storage, rather than the only door in.
   can only move forward from a file's own embedded date, never backward, and
   "who added this" is set once, the first time a file is ever seen, and
   never changed again after that.
-- More than one storage location can be indexed at once (for example, a main
-  shared drive plus an older personal folder being phased out); each is
-  tracked and reconciled on its own.
+- The design allows more than one storage location (each is tracked and
+  reconciled on its own, and one can be paused while its files are being
+  moved). The team now runs a single shared drive: older personal folders
+  were copied into it by the server, keeping each file's identity so every
+  tag and thumbnail survived, and the copy was checked file by file before the
+  index pointed at the new place.
+- The scan also stores a larger preview for each approved photo (see
+  `photo-viewer.md`), at most a few per scan, and notices files that went to
+  Drive's trash. It never changes the removal time the app already recorded.
+- A new file found under the app's own upload area that nobody recorded is
+  filed as waiting for review, never approved, and the scan never changes the
+  review status of a file it already knows.
 - Reads across "every file in the library" page through results in batches,
   because a single request to the shared database can be silently cut off
   well before it reaches the true end of a large table.
