@@ -1,6 +1,6 @@
 # "View as" (staff preview of another person's screen)
 
-**Who uses it:** admins
+**Who uses it:** admins (start it); mentors (continue one an admin started)
 **Part of:** Portal
 **Builds on:** [accounts-sign-in.md](accounts-sign-in.md), [accounts-roles-and-permissions.md](accounts-roles-and-permissions.md)
 
@@ -14,7 +14,7 @@ without being able to act as them, closes that gap safely.
 
 ## What it does
 
-- An admin can pick any student or parent and preview the site exactly as
+- An admin can pick any student, parent, or teacher and preview the site exactly as
   that person currently sees it: the same banners, the same nag messages,
   the same locked or incomplete states, all reflecting that person's real,
   current situation.
@@ -29,6 +29,14 @@ without being able to act as them, closes that gap safely.
   instead of the live form, so the admin never lands inside someone else's
   half-finished submission.
 - Ending the preview is available at any time from a single control.
+- The menu, name, and role label shown are the previewed person's, not the
+  admin's, so a parent preview shows the parent menu rather than a combined
+  parent-plus-staff menu. Header controls that belong to the admin are hidden
+  while previewing.
+- **Previewing a teacher** lands on the teacher home and shows that teacher's
+  school, roster scope, sign-ups, totals, and print page. The one teacher
+  write (signing up and withdrawing) is blocked, and every button on the
+  sign-up page is disabled under one notice.
 
 ## How it flows
 
@@ -53,6 +61,13 @@ without being able to act as them, closes that gap safely.
   previewed must check that BEFORE it checks the admin's own role, or an
   admin previewing a parent would still be treated as staff on parent-only
   pages, which defeats the whole point.
+- **Starting and ending a preview do a full page load**, not a client-side
+  navigation. The browser's in-memory page cache otherwise kept showing the
+  previously viewed person's screen for a short while after switching. A test
+  guards this.
+- A teacher preview counts only when the real session is an admin and the target
+  really is a teacher; a lingering student or parent marker leaves the teacher
+  pages as they were.
 - A preview expires on its own after a bounded amount of time, so it can't
   be forgotten and left running.
 - A small number of write actions are deliberately allowed to go through
@@ -96,5 +111,7 @@ finished.
 ## Related
 
 - [accounts-disable-account.md](accounts-disable-account.md)
+- [accounts-teacher-accounts.md](accounts-teacher-accounts.md)
+- [accounts-display-names.md](accounts-display-names.md)
 - [accounts-demo-mode.md](accounts-demo-mode.md)
 - [accounts-roles-and-permissions.md](accounts-roles-and-permissions.md)

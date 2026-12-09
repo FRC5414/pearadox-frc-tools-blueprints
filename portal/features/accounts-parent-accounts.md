@@ -18,6 +18,11 @@ a specific student is something an admin signs off on.
 
 ## What it does
 
+- Parent screens (dashboard, checklist, travel form) name a student by legal first
+  name; see [accounts-display-names.md](accounts-display-names.md).
+- A parent whose students have graduated can be converted in place into a
+  teacher account by an admin; the links stay as history and grant nothing
+  (see [accounts-teacher-accounts.md](accounts-teacher-accounts.md)).
 - A parent creates their own account with their own name and their own
   email address. There is no single "the" family account: each guardian who
   wants access registers separately.
@@ -141,3 +146,4 @@ through approval.
 - [accounts-registration.md](accounts-registration.md)
 - [accounts-sign-in.md](accounts-sign-in.md)
 - [accounts-view-as.md](accounts-view-as.md)
+- [accounts-display-names.md](accounts-display-names.md)

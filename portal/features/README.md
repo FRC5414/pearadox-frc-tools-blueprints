@@ -12,11 +12,15 @@ before its nice-to-have ones.
 | [accounts-sign-in.md](accounts-sign-in.md) | Students and parents sign in with a password; staff sign in with a Google button; one shared sign-in works across every team tool. **Core** |
 | [accounts-parent-accounts.md](accounts-parent-accounts.md) | Each guardian registers independently and gets admin-approved access to their student's information. **Core** |
 | [accounts-roles-and-permissions.md](accounts-roles-and-permissions.md) | Roles are broad (student, parent, mentor, admin, committee member); individual abilities are granted person by person, and every gated report ties to exactly one ability. **Core** |
+| [accounts-teacher-accounts.md](accounts-teacher-accounts.md) | A small, fenced-in teacher role: emailed invite, a short list of pages, read-only in every sibling tool, and in-place conversion of a parent. Nice to have |
+| [accounts-teacher-roster-view.md](accounts-teacher-roster-view.md) | A read-only roster (my school, all schools, traveling) and student page built from one short list of what a teacher may see. Nice to have |
+| [accounts-staff-activation.md](accounts-staff-activation.md) | Welcome links for admin-created staff, verified approvals, and sign-in errors that name a real next step. **Core** |
+| [accounts-display-names.md](accounts-display-names.md) | One rule for labeling people (never an ID number or email), and legal versus preferred first names by document. Nice to have |
 | [accounts-request-access.md](accounts-request-access.md) | A staff sign-in attempt with no matching account leads to a request form an admin reviews and approves. **Core** |
 | [accounts-forgot-password.md](accounts-forgot-password.md) | Self-service password reset by email or student number, with no hint about whether an account exists. **Core** |
 | [accounts-student-sub-roles.md](accounts-student-sub-roles.md) | Sibling tools grant their own fine-grained student abilities from their own roster pages, using the same account. Nice to have |
 | [accounts-disable-account.md](accounts-disable-account.md) | An admin can turn off a duplicate or unused login without deleting or moving any of its data. Nice to have |
-| [accounts-view-as.md](accounts-view-as.md) | An admin can preview exactly what a given student or parent sees, read-identical and write-blocked. Nice to have |
+| [accounts-view-as.md](accounts-view-as.md) | An admin can preview exactly what a given student, parent, or teacher sees, read-identical and write-blocked. Nice to have |
 | [accounts-demo-mode.md](accounts-demo-mode.md) | A one-click, browser-only mode that masks personal data and makes the site read-only for safe demos. Nice to have |
 | [accounts-admin-accounts-page.md](accounts-admin-accounts-page.md) | One admin page listing every login, with sign-in activity to help tell duplicate accounts apart. Nice to have |
 | [accounts-conduct-and-handbook.md](accounts-conduct-and-handbook.md) | The code of conduct and team handbook are viewable any time, even before onboarding finishes. Nice to have |
@@ -46,6 +50,9 @@ before its nice-to-have ones.
 | File | What it covers |
 |---|---|
 | [season-meeting-calendar.md](season-meeting-calendar.md) | Every season gets its own permanent calendar of meetings, built from a recurring pattern plus one-off edits, never overwritten by the next season. **Core** |
+| [season-teacher-meeting-signups.md](season-teacher-meeting-signups.md) | Teachers claim whole or half meetings, one per slot, and everyone sees fair-share totals; sign up by weekday in one confirm. Nice to have |
+| [season-competitions-and-teacher-credit.md](season-competitions-and-teacher-credit.md) | A competition as its own calendar entry whose days earn credit by length, with full-event, single-day, and overnight sign-ups. Nice to have |
+| [season-schedule-exports.md](season-schedule-exports.md) | Print by teacher, a schedule workbook, and the school's room request spreadsheet, all from the same numbers as the screens. Nice to have |
 | [events-roster-and-lodging.md](events-roster-and-lodging.md) | Every travel event has a student roster and a separate adult-traveler list, plus self-service hotel room picking. **Core** |
 | [events-travel-checklist.md](events-travel-checklist.md) | Each traveling student gets a three-item checklist: a parent-signed permission form, the travel fee, and the event's food poll. **Core** |
 | [events-payments.md](events-payments.md) | One shared payment block, on every screen that asks for money, that gets the payment details right every time. **Core** |

@@ -14,8 +14,8 @@ sync with the facts behind it.
 ## Accounts and people
 
 **Account.** One login. Represents one person's way into the system.
-Remembers which role it is (student, parent, mentor, admin, or committee
-member), how it identifies itself at sign-in, whether its email has been
+Remembers which role it is (student, parent, teacher, mentor, admin, or
+committee member), how it identifies itself at sign-in, whether its email has been
 proven, whether it's currently allowed to sign in at all, and the list of
 individual extra abilities it holds beyond its role's defaults, including
 any narrow abilities a sibling tool granted it. Every other entity below
@@ -38,6 +38,12 @@ more than one student.
 after proving their email, before any account exists for them. Remembers
 their name, email, which role they think they need, an optional note, and
 its status. Once approved, it results in a brand-new account.
+
+**Teacher account.** An account with the teacher role also remembers which
+school the teacher belongs to. A teacher has no individual abilities. An
+account may also remember an optional alternate email used only for the shared
+drive group, and its light or dark appearance choice, so the choice follows the
+person across browsers and sibling tools.
 
 Two smaller facts live on the account itself rather than as their own
 entities: the list of individually granted staff abilities (a distinct idea
@@ -111,6 +117,32 @@ and which adults are present) or an information-only note that shows on the
 calendar but never counts toward anyone's hours. Meetings can be generated
 in bulk from a saved recurring pattern instead of being entered one at a
 time.
+
+**Meeting split.** A meeting (and a recurring pattern) may carry one split time
+inside its window. It turns one teacher slot into two. It never changes
+student hours.
+
+**Season teacher.** A plain name on a season's teacher list, optionally linked
+to a teacher account (a teacher may never have a login). One teacher entry per
+account per season.
+
+**Teacher assignment.** One teacher's claim on one meeting: either the whole
+meeting (both halves, if split), one half, or admin-set free-form times, plus
+whether the teacher or an admin made it, and when. One per teacher per meeting.
+
+**Season calendar settings.** One record per season holding the date teacher
+counting starts, each teacher's target share of the season's meeting time, and
+the dates where the print page's build and competition portions begin. Missing
+means defaults.
+
+**Competition.** A named, multi-day trip on a season's calendar: how many
+teachers must stay overnight each night, and the extra credit for each night a
+teacher stays. Its days are information-only calendar items pointing back to
+it. Its nights are worked out from the days, never stored. Three kinds of
+sign-up hang off it: **full event** (one per teacher), **single day** (one per
+teacher per day), and **night** (one per teacher per night), each remembering
+whether the teacher or an admin made it and when. Credit per day is worked out
+from the day's length, never stored.
 
 **Event, event member, and event volunteer.** An event is one specific
 happening the team travels to, hosts, or runs: a competition, a camp, or

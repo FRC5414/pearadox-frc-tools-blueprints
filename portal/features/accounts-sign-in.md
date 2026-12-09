@@ -1,6 +1,6 @@
 # Sign-in options for every kind of user
 
-**Who uses it:** students, parents, mentors, admins, committee members
+**Who uses it:** students, parents, teachers, mentors, admins, committee members
 **Part of:** Portal
 **Builds on:** [accounts-registration.md](accounts-registration.md), [accounts-parent-accounts.md](accounts-parent-accounts.md)
 
@@ -31,6 +31,15 @@ portal treats the two groups differently, on purpose.
 - Arriving at the sign-in page already trying to reach one of those other
   tools shows a short banner explaining that the same team login works there
   too, and sends the visitor back to that tool right after signing in.
+- Opening a page while signed out sends you to sign-in with that page
+  remembered, so after signing in you land where you were headed (a paper
+  QR code or an emailed link works). If you are already signed in when you open
+  such a link, you are forwarded straight on.
+- Teachers sign in with email and password after an emailed first-time link,
+  or with the Google button, and land on their own home page.
+- The light or dark appearance follows the account, not the browser, so it
+  survives a school computer that wipes its storage and shows up in every
+  sibling tool.
 - Email sign-in is presented as the preferred option in the interface, but
   the older identifying-number sign-in keeps working indefinitely.
 
@@ -69,6 +78,14 @@ portal treats the two groups differently, on purpose.
 - An account that has been turned off (see disabling an account) is refused
   on every sign-in path, with the same clear message no matter which button
   was used.
+- **Remembering the page works the same for password and Google sign-in**, and
+  the remembered address is carried through the Google round trip and checked
+  again when it returns. Parents always go to their own home regardless. Only
+  whole page loads are remembered: data calls, form posts, the front page, and
+  the dashboard keep a plain sign-in, and a bad or foreign address falls back
+  to the person's normal home.
+- Someone who arrives already signed in but unverified is still caught by the
+  verification gate on the next page.
 - Where a sign-in can send someone back to a different team tool afterward,
   that destination is checked against a strict list of the team's own web
   addresses; it will never bounce a visitor off to somewhere else.
@@ -111,6 +128,7 @@ button below it.
       verified email: lands on the staff home screen.
 - [ ] Arrive at sign-in from a link meant for a different team tool, sign
       in, and confirm you're sent back to that tool afterward.
+- [ ] Open a deep link while signed out, sign in, and land on that page.
 - [ ] **Should NOT work:** signing in with Google using an email that has no
       matching account should land on the request-access form, never
       silently create or grant access to an account.
@@ -124,3 +142,5 @@ button below it.
 - [accounts-request-access.md](accounts-request-access.md)
 - [accounts-forgot-password.md](accounts-forgot-password.md)
 - [accounts-disable-account.md](accounts-disable-account.md)
+- [accounts-staff-activation.md](accounts-staff-activation.md)
+- [accounts-teacher-accounts.md](accounts-teacher-accounts.md)

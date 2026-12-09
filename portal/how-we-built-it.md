@@ -102,6 +102,83 @@ before they reach students, especially the kind of silent data-shape bug
 that a busy volunteer team would otherwise only find by a parent reporting
 it.
 
+**Fence a new role instead of auditing for it.** The first plan for teacher
+accounts was to review every page and data call that accepts "any signed-in
+person" and decide each one. There were dozens, and each decision would
+silently go stale the day someone added another. What worked: keep the new
+role out of every staff list, and put a gate at the front door that lets that
+role reach a short explicit list of paths and refuses everything else before
+any page code runs. The next page anyone adds is closed to teachers by
+default, and a test fails if a staff list ever names the role. The same
+thinking applies in every sibling tool: admit an explicit list of roles, so a
+role invented later fails closed.
+
+**One short list of what an outsider may see, and build every read from it.**
+For the teacher roster the safe rule was not "hide the fee column in the
+screen" but "never fetch it". One file lists the allowed columns per table,
+every teacher read is built from that file, and a test replays the real
+loaders against a mock that records every read and fails on any column outside
+the list. Anything that must still be computed (is this requirement done?)
+gets a narrow mode of the shared rule rather than a copy of it.
+
+**Keep every total in one module.** Teacher totals appear on the teacher's page,
+the sign-up page, the admin tab, a print page, and two spreadsheets. They all
+call one pure module with no database access. An older, simpler summary (hours and distinct days) was
+retired from the admin screen the moment the shared module existed, so the two
+could not drift. If the number appears twice, the code that makes it exists once.
+
+**A competition is not a meeting wearing a hat.** The first competition design
+copied the spreadsheet: a meeting with two teachers and blank times, then a
+typed credit per event and a list of presets. It could not express a load-in
+day, a half-day, one teacher going Friday only, or an overnight stay. What
+worked was making a competition its own entry made of days, computing credit
+from each day's length with a few named cutoffs, and computing nights from the
+days instead of storing them. Never store a number you can derive, especially
+one an admin would have to keep in step by hand. Mark the days information-only
+so every exclusion that already existed (no student hours, no countdown, no
+meal strip) applies with no new code.
+
+**When two people can claim the last slot, insert first, then check.** Plan from
+what you read, write your own row, read the rows again, and take your own row
+back if someone earlier got there. A "check, then write" version loses the race
+silently. Order ties by a timestamp the database stamps, never one the browser
+sends, so every writer sees the same order.
+
+**A bulk action's preview must run the same code as the bulk action.** The
+"sign up by weekday" panel shows a count before confirming. It computes that
+count with the same pure functions the server uses, and a test compares the
+two. When someone else acts in between, the result line says how many were
+skipped and why instead of failing the batch.
+
+**A change to a repeating pattern should not rewrite history.** Setting a split
+on a weekly pattern did not touch meetings already generated, on purpose,
+because some had teacher sign-ups. An explicit Apply button, with a confirm
+that says how many will change, how many already match, and that sign-ups are
+left alone, was the right shape.
+
+**Keep the same message honest about what the person can do next.** A new
+mentor was told to "use the verify banner", on a page that never shows one.
+Creating an account and being able to use it are separate events; if the first
+happens, build the second (a welcome link) in the same change.
+
+**A client-side cache can show the wrong person.** After "view as" started or
+ended, a quick client-side navigation could show the previously viewed person's
+page for several seconds. Starting and ending the preview now reload the whole
+page, and a test pins it. When a screen's identity changes, do not trust
+navigation caches.
+
+**Name people through one helper.** A student's login name is their school ID,
+so any label built from "display name or username" printed ID numbers in the top
+bar. A single lookup now owns every label, falls back to nothing rather than an
+ID, and a different rule for one document (the travel form uses legal names)
+lives in its own helper instead of a global switch.
+
+**Store a preference on the account, not the browser.** Dark mode lived in
+browser storage, so a school computer that wipes it forgot the choice at every
+sign-in, and each sibling tool remembered separately. Saving it on the account
+and setting the cookie at sign-in fixed both. Some browsers also delete
+script-written storage after a week; a cookie set by the server is not capped.
+
 ## What the other tools depend on from the portal
 
 Every sibling tool this team built (a parts tracker, a grant tracker, an
@@ -135,6 +212,9 @@ tool depends on the portal for:
   check-out events from a separate on-site kiosk system, so a sibling tool
   that wants attendance data reads it through the portal rather than
   talking to the kiosk directly.
+- **Which roles may enter.** Each sibling tool keeps its own explicit list of
+  admitted roles and refuses anything else, so a role the portal adds later
+  has to be added to each tool deliberately. Teachers are admitted read only.
 - **A changelog feed.** Each sibling tool publishes its own short,
   plain-language list of recent changes; the portal collects all of them
   onto one page so a student or mentor can see what's new across every

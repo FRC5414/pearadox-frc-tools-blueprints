@@ -13,9 +13,10 @@ entirely.
   no parent has registered at all or because one registered but was never
   approved. This relies on a person noticing and following up by hand, with
   no automatic reminder.
-- A person's display name doesn't resolve the same way on every screen,
-  since the name lives on a per-season record rather than the account
-  itself, and not every screen has been updated to look there.
+- A person's name is looked up from a per-season record rather than the
+  account, and most top-level labels now use one shared helper, but a few
+  smaller screens and a few sibling tools still fall back to older ways of
+  naming someone.
 - A small number of specific requirements (registration, a safety test) are
   recognized internally by matching their exact name rather than a stable
   identity. Renaming one of these in the requirement editor can silently
@@ -46,6 +47,25 @@ entirely.
   joined" until a person fixes it by hand.
 - Alumni tracking is early: no way yet for a graduate to update their own
   information, and nothing tracks what a graduate does after leaving.
+- Teacher accounts are early. There is no button to turn a teacher back into
+  a parent. A converted parent's open sign-in keeps its old role until they
+  sign out. A teacher cannot yet answer meal polls at a regular meeting (a
+  teacher present is typed in as a guest name). Teachers cannot be reminded by
+  email or calendar invite about days they signed up for.
+- A calendar competition is not linked to the travel event that holds its
+  student roster and paperwork, so the two are entered separately.
+- A competition has no cap on teachers per day and no admin confirmation before
+  credit counts; only overnight nights are limited.
+- The facilities request sheet guesses suggested times around competitions
+  and its room rules are fixed constants, edited in code rather than on a
+  settings screen.
+- A student cannot yet be converted into a staff account in place; parent to
+  staff and parent to teacher exist.
+- The settings that decide when teacher counting starts and how a season is
+  split can lose a change if two admins save at the same moment.
+- When a role is added, every sibling tool's role list has to be updated by
+  hand, tool by tool, which is safe (unknown roles are refused) but easy to
+  forget.
 - A season's date boundaries and its competition window can currently only
   be changed by someone comfortable editing the database directly; there's
   no settings screen for it yet.

@@ -1,6 +1,6 @@
 # Season meeting calendar
 
-**Who uses it:** mentors and admins (build it), students and parents (read it)
+**Who uses it:** admins (build it), mentors, teachers, students and parents (read it)
 **Part of:** Team Portal
 **Builds on:** nothing
 
@@ -32,9 +32,25 @@ individually editable record instead of a pattern plus exceptions.
   house, a note that "there is no meeting today." These show on the calendar
   but never count toward anyone's hours.
 - Mentors can mark specific dates as competition-eligible, which matters for
-  how a student's percentage-of-attendance number is calculated later.
+  how a student's percentage-of-attendance number is calculated later. (That
+  is about student hours only; it is unrelated to a competition entry.)
 - Meetings can be cancelled without being deleted. A cancelled meeting still
   shows (struck through) so nobody wonders where it went.
+- A meeting can be **split** into two sign-up times (for example a long Saturday
+  where one teacher takes the morning and another the afternoon). A recurring
+  pattern can carry a split too, and one button applies a pattern's split to
+  the upcoming matching meetings already on the calendar after confirming the
+  count. The split only affects teacher sign-up slots, never student hours.
+- A **competition** is its own kind of entry made of days, not a meeting; see
+  [season-competitions-and-teacher-credit.md](season-competitions-and-teacher-credit.md).
+- Each season keeps a list of supervising teachers (names, optionally linked to
+  teacher accounts, and copyable from last season) who sign up themselves; see
+  [season-teacher-meeting-signups.md](season-teacher-meeting-signups.md).
+- A few per-season settings: the date teacher counting starts, each teacher's
+  target share of the season, and the dates where the print page's "build"
+  and "competition" portions begin.
+- Admins can print by teacher and download spreadsheets of the schedule and the
+  school's room request; see [season-schedule-exports.md](season-schedule-exports.md).
 - Mentors can select many days at once (a whole month's Saturdays, for example)
   and apply the same change to all of them: assign a supervising adult, mark
   them competition-eligible, cancel them, or add a short note.
@@ -85,11 +101,23 @@ individually editable record instead of a pattern plus exceptions.
 - **Cancelling keeps the record.** Deleting a meeting is possible but
   discouraged, because a cancelled meeting that used to be scheduled is useful
   history (it explains a gap in attendance).
+- **A rule's split is not retroactive on its own.** Changing a pattern never
+  silently rewrites meetings already generated; an explicit Apply button does,
+  with a confirm that gives the count, the time, how many already have a
+  split, and how many the time does not fit. It targets real meetings on that
+  weekday from today forward (not cancelled, not information-only, not a
+  competition day, both times set), and it counts a hand-made meeting too,
+  because no meeting records which rule made it. Existing teacher sign-ups
+  are left alone and flagged if their times no longer match a slot.
+- A split must lie strictly inside the meeting's times; saving a meeting as
+  information-only clears its split.
+- A repeating pattern will not generate a meeting on a date that holds a
+  competition.
 - A supervising adult can be assigned to a whole meeting window or to just part
   of it (a "split day," where one adult covers the morning and another covers
   the afternoon). Assigning two adults to the same window with no split gives
   both of them credit for the whole day, matching how the team's old paper
-  scheduling worked for competition days.
+  scheduling worked. (Competition days no longer use this convention.)
 
 ## What it needs to remember
 
@@ -100,8 +128,9 @@ its start and end time (if any), whether it is cancelled, whether it is an
 information-only note, whether it counts as competition-eligible, an optional
 short note, and which supervising adults are present (and for how much of the
 window, if split). Separately, a short list of upcoming deadlines (a date and a
-label) and a checklist of recurring reminders a mentor wants to watch for each
-season.
+label), a checklist of recurring reminders a mentor wants to watch for each
+season, a list of supervising teachers, and a handful of per-season settings
+(see above).
 
 ## What the screen looks like
 
@@ -137,6 +166,10 @@ it; clicking a weekday header selects that whole column for a bulk action.
 
 ## Related
 
+- [accounts-teacher-accounts.md](accounts-teacher-accounts.md)
+- [season-competitions-and-teacher-credit.md](season-competitions-and-teacher-credit.md)
+- [season-teacher-meeting-signups.md](season-teacher-meeting-signups.md)
+- [season-schedule-exports.md](season-schedule-exports.md)
 - [attendance-hours-classifier.md](attendance-hours-classifier.md): reads this
   calendar to decide which time windows count.
 - [../data-model.md](../data-model.md)

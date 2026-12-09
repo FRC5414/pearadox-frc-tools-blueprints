@@ -17,8 +17,10 @@ so access always matches what one specific person actually needs to do.
 
 ## What it does
 
-- Every account has exactly one role: student, parent, mentor, admin, or
-  committee member.
+- Every account has exactly one role: student, parent, teacher, mentor, admin, or
+  committee member. A teacher is deliberately NOT a staff role: every "any staff"
+  check keeps refusing it, and it holds no individual abilities (see
+  [accounts-teacher-accounts.md](accounts-teacher-accounts.md)).
 - Admins can do anything, everywhere, with no exceptions and nothing to
   configure.
 - Committee members (people who help run logistics and events, not
@@ -69,6 +71,10 @@ so access always matches what one specific person actually needs to do.
   single specific mentor as its reviewer, and that named mentor can act on
   just that one item with no ability grant at all. This is meant for
   one-off, per-item assignments, not as a substitute for a standing ability.
+- **Keep one list of roles, and make each gate name the roles it admits.** A role
+  added later is then refused everywhere until someone opts it in on purpose,
+  which is the safe direction to be wrong in. The same applies to every sibling
+  tool: each admits an explicit list of roles.
 
 ## What it needs to remember
 
@@ -112,6 +118,7 @@ grouped by category.
 
 ## Related
 
+- [accounts-teacher-accounts.md](accounts-teacher-accounts.md)
 - [accounts-student-sub-roles.md](accounts-student-sub-roles.md)
 - [accounts-disable-account.md](accounts-disable-account.md)
 - [accounts-admin-accounts-page.md](accounts-admin-accounts-page.md)

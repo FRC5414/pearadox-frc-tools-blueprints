@@ -29,7 +29,11 @@ make the actual call.
   of creating a second, separate one.
 - An admin reviewing the queue can approve it (creating the real account,
   optionally choosing a different role than what was requested) or deny it.
-- Once approved, the person signs in normally the same way going forward.
+- Once approved, the person's email is marked proven (it came from Google
+  itself) and they are emailed that they can sign in with Google.
+- The request also records the name Google reports for that account, so a
+  reviewer can spot a typed name that does not match (a familiar name on a joke
+  address, say).
 
 ## How it flows
 
@@ -94,3 +98,4 @@ denied), along with who reviewed it and when.
 
 - [accounts-sign-in.md](accounts-sign-in.md)
 - [accounts-roles-and-permissions.md](accounts-roles-and-permissions.md)
+- [accounts-staff-activation.md](accounts-staff-activation.md)

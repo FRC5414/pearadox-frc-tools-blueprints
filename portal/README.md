@@ -28,6 +28,8 @@ a mentor sees the whole team.
   waivers, training quizzes, an application, a mini project), submit outreach
   hours, see their attendance, sign up for events, answer polls, play a
   vocabulary game.
+- **Teachers**: a narrow account for the supervising teachers: look up
+  students, sign up for meetings and competition days, and see their share.
 - **Parents**: their own account linked to their student after a mentor
   approves; travel forms, payments, and a read-only view of the student's
   progress and attendance.
@@ -44,10 +46,10 @@ others once the account core exists.
 
 | Area | In one sentence | Build order |
 |---|---|---|
-| **Accounts and access** | Registration, sign-in, parent linking, roles, granular permissions, view-as, the Tools hub | First. Everything depends on it |
+| **Accounts and access** | Registration, sign-in, parent linking, roles (including a fenced-in teacher role), granular permissions, view-as, the Tools hub | First. Everything depends on it |
 | **Membership requirements** | A per-season checklist with deadlines, completion tracking, reminders, and holds that revoke access everywhere until cleared | Second. This is the portal's reason to exist |
 | **Applications and training** | A form builder for the student application, rubric review, quizzes with question pools, self-assessments, training days | Third |
-| **Season, events, and sign-ups** | The meeting calendar, competition travel rosters and hotel rooms, event sign-ups with capacities, interest polls, food polls | When the season needs them |
+| **Season, events, and sign-ups** | The meeting calendar with competitions and teacher sign-ups and spreadsheets, competition travel rosters and hotel rooms, event sign-ups with capacities, interest polls, food polls | When the season needs them |
 | **Attendance and hours** | Every student's shop hours from the kiosk, outreach and mentoring hours submitted with proof and approved by a mentor, the shared event registry | With the kiosk |
 | **Staff tools** | The admin dashboard, a reports hub gated report by report, roster import, Slack sync and a weekly digest, alumni, backups | As mentors ask |
 
@@ -90,9 +92,10 @@ tells mentors who is falling behind.
 
 ## Design decisions that matter
 
-- **Roles are coarse; permissions are fine.** Five roles decide which side of
+- **Roles are coarse; permissions are fine.** A handful of roles decide which side of
   the site you see. Dozens of permission labels decide what a mentor can do
-  there. Admins bypass all checks. See
+  there. Admins bypass all checks. A newer, narrower role (teacher) is kept
+  outside the staff roles and fenced to a short list of pages. See
   [roles-and-access.md](roles-and-access.md).
 - **Membership is per season.** One account, one membership record per year,
   so returning students keep their history and standing resets cleanly.
