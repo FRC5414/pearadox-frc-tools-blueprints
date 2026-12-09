@@ -48,6 +48,45 @@ standard "progressive web app" pattern, needing no app-store install.
   devices, it is a single link holding a long random secret, checked on the
   server on every request; regenerating the link is the same as revoking
   every copy of it.
+- **Measure the generator against a bound, not against a feeling.** The
+  first real run looked unfair, but "unfair" was a hunch. Before changing
+  anything we computed the best possible spread for that roster by handing
+  out every shift one at a time to whoever was furthest below their share.
+  That showed a fair schedule was reachable and the generator was far from
+  it, which turned a vague complaint into a target.
+- **Fix the score, then fix the result.** A forward-only greedy has a floor
+  it cannot beat, because it cannot know the future. We improved the score
+  (balance utilization instead of counts, fill the tightest day and job
+  first, make preference rank a nudge) and then added a pass that rebalances
+  the finished grid. A quota planner built up front was tried and dropped:
+  it was a second allocator that did not know about the first one's
+  preferences. Random noise was also tried and made things worse every time.
+- **Repair passes need a janitor.** The step that rescues a student's
+  scouting shift sometimes empties another seat, and for a while nothing
+  offered that seat to anyone else, so it surfaced as a coverage gap with
+  free people sitting there. A final backfill pass that only fills, never
+  empties, closed that loop. The order of passes matters: the rebalancer
+  runs last, because running the repair passes over a balanced grid just
+  moved the gaps around.
+- **Make "is this seat staffed right now?" a single question in a single
+  place.** Sub-event jobs, match-only jobs, lunch seats, and playoff seats
+  all started as special cases in separate screens. Moving them into one
+  shared function that the generator, the rule checker, the grid, the export,
+  and copy-an-event all call is what kept them in agreement.
+- **Deleting and retyping is not the same as editing.** When agenda entries
+  could only be added and deleted, a lead fixing a typo silently unlinked
+  every job that followed that entry. If other things point at a record,
+  give it a real edit action.
+- **A refresh that can fail must not be allowed to fail loudly.** The venue
+  screen refreshed itself with a method that, on a network error, made the
+  browser show its offline page. The fix was to check that the server
+  answers first, and to keep the last good grid up (marked out of date) when
+  it does not. Anything meant to run unattended on bad wifi needs this.
+- **Check the whole path when a role is added to the portal.** The tool let
+  in "everyone except parents", which would have quietly admitted any new
+  kind of account. An explicit allow list that fails closed is safer, and a
+  read-only role is enforced in one place at the door rather than by hiding
+  buttons.
 - **Business-rule constants live as clearly labeled, easy-to-find numbers in
   the code**, not buried in a database table, because several of them
   (the comfortable shift length, the two free-time-warning thresholds) are

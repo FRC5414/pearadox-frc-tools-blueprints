@@ -35,6 +35,9 @@ signal.
 - **Event setup**: days, time slots (30 or 60 minutes), and roles (pit crew,
   scouting, media, drive team, pit support for other teams), from templates
   for a regional versus an offseason event with two robots.
+- **Match play, lunch, and playoffs**: jobs can follow a side program or the
+  match blocks, keep fewer seats at lunch or in the playoffs, and playoff
+  scouting goes to leads without counting toward the scouting minimum.
 - **Availability**: each member marks when they are and are not there, or a
   per-day hour budget for part-timers.
 - **Role preferences**: each member ranks roles; leads can seed preferences
@@ -43,13 +46,14 @@ signal.
   minimum, keeps shifts in roughly one-hour blocks, honors all-day roles like
   drive team, spreads roles by target shares, and warns when a student is
   overscheduled or barely scheduled.
-- **The grid editor**: drag or click to assign, multi-slot assignment, pit
-  scouting pairs, coverage gaps and rule warnings shown live.
+- **The grid editor**: click a cell to assign, replace, or move someone in a
+  dialog, multi-slot assignment, pit scouting pairs, optional who-is-free
+  rows, jobs in sections, coverage gaps and rule warnings shown live.
 - **Publish and the companion page**: publishing freezes a version; every
   member opens the event's companion page, adds it to their home screen, and
   sees their own shifts and who else is on with them, offline.
 - **Pit display**: a link for a venue laptop that shows the current and next
-  slots for everyone.
+  slots for everyone, and keeps the last good grid up if the wifi drops.
 - **Copy an event, export**: start next year's event from this one; export to
   a spreadsheet for the people who insist.
 - **Roster sync**: build the event roster from the portal's sign-up drive.
@@ -97,12 +101,16 @@ next time they have a bar of signal.
   and the docs say which.
 - **Part-time is a budget, not a window.** People say "I can do four hours
   Saturday," not "9 to 1," because that is how they actually talk.
+- **Fair means an equal share of your own time.** Balancing raw shift counts
+  punished people who came for one day. The generator balances utilization
+  and then rebalances the finished grid.
 - **Repair over refuse.** If the only way to give a student a scouting shift
   is to vacate one of their other slots, the generator does it and surfaces
   the gap as a warning rather than leaving the student under the minimum.
-- **Rotating drive teams are not modeled.** The offseason template assigns a
-  second robot's rotation all day and leaves the per-match split informal.
-  Modeling matches would have doubled the app for one event a year.
+- **Match play is modeled as a window, not a schedule.** The tool knows when
+  matches, lunch, and playoffs happen so it can staff jobs only then, but not
+  which match a given driver plays. The offseason template assigns a second
+  robot's rotation all day and leaves the per-match split informal.
 - **The companion page is a separate, tiny site.** Offline-first, one event
   per link, no sign-in, nothing to break at the venue.
 

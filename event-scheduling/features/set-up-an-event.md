@@ -31,6 +31,9 @@ spreadsheet copy.
 - A lead adds agenda notes across the top of the grid (doors open, lunch,
   awards) and can mark a side program that runs alongside the normal
   schedule (an inclusion event, a mentor meetup) as its own staffed block.
+  Entries can also be marked as match play, lunch, or playoffs, and a lead
+  can edit an entry later instead of deleting and retyping it. See
+  [staff-jobs-around-the-day.md](staff-jobs-around-the-day.md).
 - A lead adds, edits, or removes jobs at any time while the event is still a
   draft: a name, which group it belongs to (Pit, Scouting, Media, ...), how
   many people that job needs at once, and a handful of switches described
@@ -42,7 +45,9 @@ spreadsheet copy.
   whole day instead of one per time slot (a fixed drive team, the team
   mascot), is this a mentor-only row, does it pair up an experienced person
   with someone learning, and is a gap in this job's coverage acceptable or
-  something that should be flagged.
+  something that should be flagged. A job can
+  also be limited to a side program, to match play, or to custom hours, with
+  its own lunch and playoff seat counts.
 - A lead can spin up a demo event filled with made-up names and a made-up
   roster, just to try the schedule generator before trusting it with a real
   event.
@@ -75,6 +80,8 @@ spreadsheet copy.
   number of seats (one pair per two seats); the app warns but does not
   block saving an odd number, since a lead may intentionally leave one seat
   open.
+- The time pickers on the agenda form list real clock times for the chosen
+  day, so a lead never types a slot number.
 - Renaming a job does not affect anyone already assigned to it, but it does
   change what a portal poll import (see role preferences) will match against
   going forward.

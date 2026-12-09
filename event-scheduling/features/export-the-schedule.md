@@ -19,7 +19,8 @@ version of the same full schedule students already see.
 
 - A lead can download the whole event's schedule as a spreadsheet-friendly
   file, laid out the same way the team's old grids were: one section per
-  day, jobs down the side, time slots across the top.
+  day, jobs down the side (in the same sections by group as the grid), time
+  slots across the top.
 - The download uses everyone's full name, since it is only available to
   leads and mentors, unlike the phone view students use, which shortens
   names for space and privacy.

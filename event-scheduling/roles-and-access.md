@@ -24,6 +24,15 @@
   page in this tool, including the students' own event pages. A student who
   wants to share their schedule with a parent does it themselves, for
   example with a screenshot.
+- **Teachers can look but not change anything.** A teacher signed in through
+  the team portal sees what a plain student sees (published schedules and
+  their own page) and every attempt to save a change is refused, except
+  signing out. They never count as staff or schedule leads, and they are
+  not offered in the lists leads pick people from.
+- **Access is an explicit list of roles, not "everyone except parents".**
+  Students, teachers, and staff are let in. Parents and any role the portal
+  invents later are turned away until someone adds them on purpose, so a new
+  kind of account fails closed instead of quietly gaining access.
 - **A student in poor standing with the team loses access automatically.**
   If a student has missed a team-wide requirement (a deadline, a
   membership check the whole team enforces), every one of this tool's pages

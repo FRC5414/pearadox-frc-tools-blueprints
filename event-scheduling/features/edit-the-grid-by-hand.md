@@ -18,6 +18,9 @@ scanning a spreadsheet.
 - The whole event's schedule is laid out as one grid per day: time slots
   across the top, jobs (and each seat within a job) down the side, with the
   day's agenda notes shown as a thin row above the jobs.
+- Clicking any cell opens a dialog over the grid, titled with the cell being
+  edited (the sidebar stays read-only). On a wide multi-day grid a panel in
+  the sidebar was never near the cell that had just been clicked.
 - Clicking an empty seat opens a list of people to assign there, with the
   job's own dedicated members shown first (best-fit member on top) and
   everyone else who is actually free for that slot below them, sorted by
@@ -26,7 +29,24 @@ scanning a spreadsheet.
   stretch that same assignment across several consecutive slots at once
   ("until" a chosen end time) instead of clicking every slot one at a time.
 - Clicking a filled seat opens options to lock it in place (so a later
-  regeneration cannot move it) or remove it.
+  regeneration cannot move it), remove it, or **replace** the person. Replace
+  swaps someone in on the spot: the seat and its time range stay put, the
+  shift is never briefly empty, and the new assignment is locked so
+  regeneration leaves it alone.
+- People who already hold a seat in that slot are listed too, marked with
+  where they are working, and choosing one **moves** them. Only the
+  overlapping part of their other shift moves: a 2 to 5 PM shift displaced by
+  a 3 to 4 PM cell becomes 2 to 3 PM and 4 to 5 PM, and the freed hour is left
+  empty on purpose for the lead to refill. A locked shift or an all-day job
+  is greyed out with the reason instead of being taken.
+- A **Show who is free** toggle adds rows under each day: a count per slot
+  of people with nothing scheduled and no unavailability, then one row per
+  free person, packed so the block is only as tall as the busiest slot
+  needs. It is off by default because in a quiet hour it is most of the
+  roster.
+- Jobs are shown in sections by their group label (Pit, Scouting, Media, and
+  so on), with a header row and some white space above each section. A job
+  added after the template used to land at the bottom, far from its group.
 - Anything placed by hand is locked automatically, the same as anything a
   lead explicitly locks: only unlocked, generator-placed seats are ever
   touched by a regeneration.
@@ -67,6 +87,13 @@ scanning a spreadsheet.
   spans every slot.
 - Locking and unlocking never itself moves anyone; it only changes whether
   the next regeneration is allowed to touch that seat.
+- The arithmetic for moving someone (which part of their shift overlaps, what
+  is left over) is one shared piece of code used by both the dialog and the
+  server. If the dialog greys a row, the server refuses it for the same
+  reason, and a refusal can never leave a person freed from one seat and
+  not placed in the other.
+- Free means no seat in that slot and no unavailability, so someone with an
+  all-day job or a day off never appears in the free rows.
 - The findings and shift-counter math run the exact same rules the
   generator itself follows (see generating a schedule), so a hand edit that
   would have been illegal for the generator to make shows up as the same
@@ -109,6 +136,12 @@ whether it is currently locked against regeneration.
       shows it as an error.
 - [ ] Stretch one assignment across three consecutive slots in one action
       and confirm all three slots show that person.
+- [ ] Click a person already working elsewhere in that slot, move them, and
+      confirm only the overlapping hour moved and the leftover hours are
+      empty.
+- [ ] Replace someone in a filled cell and confirm the cell never showed as
+      empty and the new person is locked.
+- [ ] Should NOT happen: moving a person whose other shift is locked.
 - [ ] Unlock a hand-placed assignment, regenerate, and confirm it can now be
       replaced (locking it again first, it should not be).
 

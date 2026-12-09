@@ -12,6 +12,19 @@ when, only what is missing or rough today.
   set from a read of past spreadsheets, not from running this tool at an
   actual competition. Expect them to need adjusting once real feedback
   comes in.
+- **No per-person target utilization yet.** The generator aims everyone at
+  the same share of their available time. Leads want a default target with
+  a higher one for a few core students in key jobs. It is a small change in
+  the scoring, but it needs a place to store the number, a roster field, and
+  a few decisions about who may set it.
+- **Day-off blocks from a sign-up drive can go stale.** A student who skipped
+  a day gets a full-day block. If the day is later made longer, the block
+  still ends where the day used to, so the student looks available for the
+  new slots until someone re-runs the sync.
+- **Match play is a time window, not a match list.** The tool cannot assign
+  a specific driver to a specific match.
+- **Student help text is not yet reviewed**, and the availability page has
+  none.
 - **One poll answer can only feed into one job.** An event that splits a
   job into two versions (two pit crews for a two-robot event, for example)
   needs a lead to hand-copy people onto the second version after importing

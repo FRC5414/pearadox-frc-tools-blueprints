@@ -26,6 +26,13 @@ schedule with nobody signed in at all.
 - The display refreshes itself automatically every so often, and pauses
   refreshing whenever the laptop's screen is off or the browser tab is not
   in front, so it does not sit there working when nobody can see it anyway.
+- If the venue wifi drops, the screen keeps showing the last good grid
+  (marked as out of date, with the time of the last successful check) instead
+  of turning into the browser's offline error page. The current-time
+  highlight keeps moving because it runs off the laptop's own clock, and the
+  display refreshes as soon as the connection returns.
+- The same optional **Show who is free** rows as the editor are available,
+  off by default and remembered by the browser.
 - The link shows exactly the same information every signed-in student
   already sees on their own phone: short names and their shifts, nothing
   more private than that.
@@ -64,6 +71,15 @@ schedule with nobody signed in at all.
 - A wrong or expired link always looks like a plain "page not found", on
   purpose, so nobody can tell the difference between a typo, an
   unpublished event, and a link that was deliberately turned off.
+- The offline hold works by checking that the server answers before asking
+  for a refresh. A failed refresh makes some browsers swap the page for their
+  own offline screen, which is the opposite of what a wall display wants. A
+  revoked link still clears the wall, because "page not found" counts as the
+  server answering.
+- Showing who is free needs the published copy to know who was away. It
+  carries only the time ranges, never the reason someone typed. A schedule
+  published before that was added shows the rows with a note asking a lead to
+  publish again.
 - The venue screen never shows anything beyond the read-only grid: no sign
   in, no editing controls, no other tabs. It is a dead end by design, not a
   shortcut into the rest of the tool.

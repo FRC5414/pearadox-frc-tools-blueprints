@@ -21,9 +21,10 @@ tight pit-scouting shifts), and whether it is the day the team's
 impact-focused activities happen. An event has one or more days.
 
 **Agenda entry.** A note shown across the top of a day's grid: either a
-plain label like "lunch" or "awards" with no staffing attached, or a
+plain label like "lunch" or "awards" with no staffing attached, a
 concurrent side program (an inclusion event running alongside the normal
-schedule) that needs its own staffed rows underneath it.
+schedule) that needs its own staffed rows underneath it, a block of match
+play, a lunch break, or the elimination rounds.
 
 **Job.** A role that needs covering during an event (Pit Crew, Scout,
 Media, Drive Team, and so on). Holds a name, which group it is shown under,
@@ -33,7 +34,10 @@ excluded from scouting entirely, whether its members are excused from
 scouting only on the impact day, whether it is filled once for the whole
 day instead of once per time slot, whether it is a mentor-only row, whether
 it pairs an experienced person with a learner, and whether a gap in its
-coverage is acceptable or something to flag. An event has many jobs.
+coverage is acceptable or something to flag. A job can also be tied to a side program (staffed only during it),
+limited to match play, given a smaller number of seats for lunch and for the
+playoffs, or marked as the scout lead job whose members are preferred for
+playoff scouting. An event has many jobs.
 
 **Person.** Someone on an event's roster: a student, mentor, parent,
 teacher, or other volunteer. Linked to their team portal account when they

@@ -11,6 +11,7 @@ The tool is not useful without these.
 | [set-role-preferences.md](set-role-preferences.md) | Who is willing to work which job, in what priority order, with an optional target share, entered by hand or seeded from a team interest poll |
 | [generate-a-schedule.md](generate-a-schedule.md) | The rules the schedule must never break, the fairness the app tries to achieve, and the one-click generator that builds a full draft |
 | [edit-the-grid-by-hand.md](edit-the-grid-by-hand.md) | Touching up the generated draft in the same grid the old spreadsheets used, with live rule checking |
+| [staff-jobs-around-the-day.md](staff-jobs-around-the-day.md) | Tying jobs to the rhythm of the day: side programs, match play, lunch, and playoffs, including playoff scouting rules and seats that stay quiet on purpose |
 | [publish-a-schedule.md](publish-a-schedule.md) | Locking in a draft as the version everyone can see and rely on |
 | [see-your-schedule-at-the-event.md](see-your-schedule-at-the-event.md) | The installable, offline-capable page each member uses at the venue to see their own shifts and the full schedule |
 
