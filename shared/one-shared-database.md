@@ -1,10 +1,12 @@
 # One shared database
 
-All seven tools use one hosted Postgres database. That choice made single
-sign-on, a shared roster, and cross-tool features (attendance feeding the
-portal, media photos showing in The Pearadoc) almost free. It also means a
+Every tool that stores data uses one hosted Postgres database (the driver
+trainer keeps nothing of its own; its saved runs live in the portal). That
+choice made single sign-on, a shared roster, and cross-tool features
+(attendance feeding the portal, media photos showing in The Pearadoc) almost
+free. It also means a
 careless change in one tool can break another in production. These are the
-rules that let one database serve seven apps safely.
+rules that let one database serve every app safely.
 
 ## Ownership by prefix
 

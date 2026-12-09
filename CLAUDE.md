@@ -80,7 +80,7 @@ templates/             the file shapes used here, for teams documenting their ow
 
 Every tool README embeds its mockups so a visitor sees the tool before reading
 about it; `previews/README.md` stays the full index with the long descriptions.
-The shape is identical in all seven tools (`parts-tracking/README.md` is the
+The shape is identical in every tool (`parts-tracking/README.md` is the
 reference):
 
 - **Hero.** Right under the opening paragraph: the `01-` desktop render as a

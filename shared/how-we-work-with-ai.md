@@ -1,6 +1,6 @@
 # How we work with AI
 
-One mentor and AI coding agents built all seven tools over one summer and
+One mentor and AI coding agents built all eight tools over one summer and
 fall. The AI wrote nearly all of the code. What made the result trustworthy
 was not the model; it was a set of working practices, most of them learned by
 getting burned. This is that list. The examples name Claude Code because that

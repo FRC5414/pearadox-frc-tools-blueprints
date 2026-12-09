@@ -32,8 +32,10 @@ kind.
 The mapping from a raw badge number to something meaningful: a display
 name, what kind of person they are (student, mentor, alumnus, or outside
 visitor), an optional link to their account in the team's other systems,
-an optional approved photo, and whether an admin still needs to give them
-a name. This is deliberately its own thing, separate from the team's main
+an optional approved photo, whether an admin still needs to give them
+a name, and a short list of today-or-later mentoring sign-ups (date, session
+name, and whether they are signed up, a helper, or interested) copied in from
+the membership system for the wall's chips. This is deliberately its own thing, separate from the team's main
 membership records, because mentors, alumni, and visitors often are not in
 that system at all, and because the kiosk needs to work even for someone
 whose membership record is incomplete.
@@ -55,6 +57,9 @@ actively mentoring, tied to a mentoring session's own time window. This is
 never a visit of its own; it is a marker layered on top of a student's
 ordinary attendance, used only to work out how much of their normal visit
 should count as mentoring time.
+
+A visit never stores any of this: sign-up chips are display-only and are
+discarded by date once a day passes.
 
 ## Things this tool reads but does not own
 

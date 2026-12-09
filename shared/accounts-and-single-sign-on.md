@@ -1,16 +1,19 @@
 # Accounts, roles, permissions, and single sign-on
 
 The portal is the account system for every tool. This file describes how
-accounts work and how six other apps recognize a portal sign-in, so that a
+accounts work and how the other apps recognize a portal sign-in, so that a
 student signs in once and never creates a second account. If you are building
 one tool alone, read
 [building-one-tool-standalone.md](building-one-tool-standalone.md) instead.
 
 ## Accounts and roles
 
-Every person has one account with one **role**: student, parent, mentor,
-admin, or committee member. The role decides which side of the portal they see
-(a student's to-do list, a parent's view of their students, the admin side).
+Every person has one account with one **role**: student, parent, teacher,
+mentor, admin, or committee member. The role decides which side of the portal
+they see (a student's to-do list, a parent's view of their students, a
+teacher's own section, the admin side). The list of roles, and which page each
+role lands on after signing in, lives in one place in the code; every check
+asks that list instead of spelling roles out again.
 
 - **Students** register themselves and verify an email address before the
   account is fully active. A student's membership is tracked per season in a
@@ -21,6 +24,13 @@ admin, or committee member. The role decides which side of the portal they see
 - **Mentors and admins** sign in with Google, matched to the email a mentor
   entered for them. There is no password to forget or share.
 - **Committee members** are supporters who get specific permissions only.
+- **Teachers** are school staff who chaperone and cover meetings. An admin
+  invites them by email; they set a password or use Google. A teacher is
+  deliberately **not** a staff role: a teacher session is fenced into a short
+  list of pages (their own section, the public schedule, the code of conduct,
+  the tools page), and every other page sends them home. Adding a role that
+  sits outside "student, parent, or staff" was the change that taught us the
+  next rule.
 
 ## Permissions are labels, not roles
 
@@ -44,7 +54,7 @@ Two rules make this scale across tools:
    write only its own labels. Everything else about an account is the portal's
    to change.
 
-## Single sign-on: how six apps share one sign-in
+## Single sign-on: how the apps share one sign-in
 
 The tools live on subdomains of the team's domain (one each), and the portal
 sets its sign-in cookie for the **whole domain**, so every subdomain receives
@@ -60,10 +70,48 @@ it. Each tool:
 3. Reads the account's current role, permissions, and standing from the shared
    database on every request that needs them, rather than trusting anything
    stale in the cookie.
-4. Never writes the cookie itself. Only the portal signs people in and out.
+4. Never writes the cookie itself. Only the portal signs people in. Each app
+   does have a Log out button that clears the cookie, because students share
+   school computers and must be able to sign out wherever they are.
+
+Sign-in remembers where you were going: a signed-out visitor who opens a deep
+link lands on the login page and, after signing in, on the page they asked
+for, not on a generic home page.
+
+## Each app admits an explicit list of roles
+
+Every sibling app keeps its own short list of roles it lets in (students,
+teachers, and staff, for most), and **refuses any role that is not on the
+list**, the same way it refuses a parent. We first wrote the gate as "anyone
+but a parent", and that looked fine until the portal gained a teacher role:
+overnight, every sibling app would have let teachers in with whatever a
+student or staff member could do, because nobody had decided otherwise. With
+an allow list, the next new role is shut out everywhere until someone decides
+what it should get, app by app.
+
+Two related habits:
+
+- **A read-only role is enforced twice.** Every app refuses any change a
+  teacher tries (one central check turns away every request that is not a
+  read), and every permission check also answers "no" for a teacher, in case
+  a label was granted to their account by mistake.
+- **A new role is not a member.** People pickers, rosters, and directories in
+  the sibling apps list students and staff only, so a teacher never shows up
+  as someone a part can be assigned to.
+
+## Name people by name, never by login
+
+A student's login is their school ID number and a parent's is their email
+address, so any label built from the login ("signed in as ...") printed an ID
+number or an address on a shared screen. Every app now has one small helper
+that turns an account into a label: a student by their profile name, anyone
+else by their display name, and a neutral "no name on file" when there is
+none. A login that looks like an ID number or an email address is never the
+fallback. Tell your AI this on day one; it is easy to get right at the start
+and tedious to hunt down later.
 
 The cookie's exact shape is a **contract** between the portal and every
-consumer: change it in one place and five apps break in production. Each repo
+consumer: change it in one place and every app breaks in production. Each repo
 has a test that checks the cookie format against the same fixture, so a change
 fails a test in every repo before it ships. Copy that idea even if you copy
 nothing else.
@@ -90,6 +138,17 @@ Design details worth copying:
   ("missed deadlines" versus "inactive"), so a mentor sees one vocabulary
   everywhere.
 
+## Shared preferences travel the same way
+
+Dark mode is a second, much smaller contract. The portal saves a person's
+light or dark choice to their account and also sets a small, non-secret
+preference cookie for the whole team domain, and each app reads that cookie
+before the page draws, so the theme follows a person from tool to tool with
+no flash of the wrong colors. Light is the default and nothing follows the
+operating system's setting, because a page that changes on its own confuses
+students on shared computers. Only the portal saves the choice; the other
+apps just read it and flip the page.
+
 ## Why we did not use the database vendor's built-in sign-in
 
 At the time, the built-in option required email verification and the team had
@@ -110,3 +169,7 @@ easier path; see the standalone file.
   request. Write a contract test for the cookie shape in every app."
 - "A student who is not in good standing for the active season is blocked from
   every tool except the portal. Fail open on read errors."
+- "Each app admits an explicit list of roles and refuses any other role, so a
+  role added later is shut out until we decide what it gets."
+- "Never show a login as a person's name. Use one helper that names a person
+  by profile or display name, with a neutral fallback."

@@ -58,6 +58,35 @@ personal account login.
   control, not just an unguessable file name. Every photo request mints a
   temporary link that expires, rather than handing out a permanent public
   URL.
+- **When a screen rearranges itself under a finger, delay the redraw, not
+  the save.** The first mentoring toggle redrew and re-sorted the whole wall
+  after every tap, so the next person's tile moved as the mentor reached for
+  it, and a second tap during a save was dropped. The tempting fix is to
+  queue the writes, but the start and end of each toggle are what earn
+  credit, so queuing would distort hours and lose work if the tab closed. We
+  kept every write immediate, flipped the tapped tile locally, and refreshed
+  the wall once after a quiet pause, replacing the guess with the server's
+  answer and undoing it on error.
+- **Mirror status, do not mirror controls.** Students wanted to confirm they
+  were clocked in to mentoring from the screen they actually pass. We
+  showed rings and a quiet label on every device but left taps there meaning
+  attendance. A mentoring toggle on a second screen would have made one tap
+  ambiguous.
+- **Push finished answers onto the wall instead of letting it ask.** Sign-up
+  chips, warning rings and names all arrive as small precomputed fields on
+  the person's record, written by the membership system when something
+  changes and refreshed nightly. The wall then needs no extra reads, and
+  entries tagged with a date silence themselves when the day passes, so no
+  clean-up job is needed. Adding a new kind later only needed one extra
+  field, and treating a missing one as the old default meant either side
+  could ship first.
+- **A first draft of a status marker blurred two meanings.** One gold chip
+  once covered both "needs hours" and "already has hours", so mentors could
+  not tell who was there to earn. Splitting it into three kinds that match
+  the membership system's own lists fixed it. Keep one visual shape per
+  meaning.
+- **A screen left on for weeks has to update itself.** The wall reloads when
+  a new release is detected, but never mid-scan.
 - **A school or venue network may filter or block things unexpectedly.**
   Testing on the actual network the kiosk would run on, before committing
   to an architecture, surfaced that the hosting provider's default shared

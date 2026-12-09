@@ -93,3 +93,21 @@ considered and dropped, not built.
 
 The screen uses one fixed, dark color scheme matching the team's branding.
 There is no light-mode option or user-adjustable theme.
+
+## Sign-up chips appear only on the mentoring device
+
+The ordinary sign-in kiosk mirrors who is mentoring but not who is expected.
+Showing students there that they are on today's sign-up list would be a small
+addition, since the data is already on each person's record.
+
+## Mentoring toggles cannot be changed from other devices
+
+The mirror is read only. A student who sees they are not clocked in must go
+to the mentoring device or a mentor; a normal kiosk tap never touches
+mentoring.
+
+## The mentoring device's wall lags other sign-ins during a batch
+
+While a mentor is marking several people, the wall deliberately does not
+refresh for about half a minute after the last tap, so a new arrival at the
+main kiosk appears only after that pause.

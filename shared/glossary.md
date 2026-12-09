@@ -26,6 +26,11 @@ familiar with FIRST robotics.
   perform, to plan alliances. Every student usually takes scouting shifts.
 - **Drive team**: the students who operate the robot during matches, plus a
   coach. **Media**: students photographing and filming.
+- **Swerve drive**: a robot drive where every wheel can steer on its own, so the
+  robot can move in any direction while facing any other. Hard to drive well,
+  which is why the driver trainer exists.
+- **Pod**: a small build group of students with a few seats, a mentor or two,
+  and a student lead, working on one piece of the robot.
 - **Pearatrooping**: our team's word for helping other teams in the pits at an
   event (the team is Pearadox, so the puns write themselves). Other teams call
   this pit support or volunteering.
@@ -59,7 +64,11 @@ familiar with FIRST robotics.
 - **Committee member**: a parent or supporter who helps run the team without
   mentoring; gets specific permissions only.
 - **Alumni**: former students; kept for contact and history.
+- **Teacher**: a school staff member with their own account who chaperones
+  and covers meetings. Not "staff" in our sense: a teacher can look but not
+  change anything in the sibling tools.
 - **Staff**: shorthand for mentors, admins, and committee members together.
+  Teachers are not included.
 - **Standing**: whether a student is a member in good standing for the active
   season. Missing a requirement deadline puts a student on hold, and every tool
   reads standing before letting a student in.
@@ -79,6 +88,8 @@ familiar with FIRST robotics.
   GitHub.
 - **Single sign-on (SSO)**: signing in once and being recognized by several
   apps.
+- **Guest link**: a long secret web address that lets someone with no account
+  do one small job, such as sending photos for review.
 - **Cookie**: a small token the browser holds after sign-in so the site knows
   who you are on the next page.
 - **Permission**: a label on an account that unlocks a specific capability.

@@ -49,7 +49,11 @@ reads. There is no sync because there is nothing to sync.
 - **Event mode**: take attendance at an off-site event or outreach, with a
   staff unlock to switch modes and the records tagged with the event.
 - **Mentoring overlay**: mentors mark time spent mentoring so it lands in the
-  right bucket for their own hours.
+  right bucket for their own hours. Every kiosk device rings
+  whoever is mentoring, taps are saved at once while the wall waits to
+  re-sort, and a "Mentoring first" switch groups them at the top.
+- **Sign-up chips**: on the mentoring device, tiles show who signed up, who
+  is there as a helper, and who is only interested.
 - **Participation hold banner**: a student on a deadline hold sees it at the
   door, from the same standing rule every tool uses.
 - **Cheap to run**: the wall refreshes on a slow interval, pauses when the

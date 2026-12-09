@@ -24,3 +24,4 @@ situations that do not come up every meeting.
 | [event-attendance.md](event-attendance.md) | Pointing a device at a special off-site or on-site event with its own hours category |
 | [mentoring-toggle.md](mentoring-toggle.md) | Marking which students are actively mentoring a visiting younger team during a normal meeting |
 | [wall-alerts.md](wall-alerts.md) | Warning rings for outstanding requirements and a separate banner for a standing hold |
+| [signup-badges.md](signup-badges.md) | Signed up, helper, and interested chips on tiles for the person running a mentoring session |

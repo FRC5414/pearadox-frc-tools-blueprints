@@ -31,6 +31,10 @@ room.
   everyone present is actually signed in.
 - A sort button cycles the order between arrival order (the default),
   first name, and last name.
+- While any mentoring session is running, a "Mentoring first" switch groups
+  currently mentoring people above everyone else in both panels, with the
+  sort above still ordering each group. It does nothing when no session is
+  running and starts off.
 - The newest arrival is kept scrolled into view automatically, as long as
   nobody is searching or sorting by name.
 - The student panel's header also shows a small warning count when one or
@@ -40,7 +44,9 @@ room.
 - The screen checks for updates on its own on a schedule: quickly while
   people are actively arriving or leaving, more slowly when the room has
   been empty for a while, and not at all while the browser tab is not
-  visible. See [how-we-built-it.md](../how-we-built-it.md) for why that
+  visible. An open wall also reloads itself when a new version of the app
+  is released, but only when nobody is mid-scan, so a screen left up all
+  week stays current. See [how-we-built-it.md](../how-we-built-it.md) for why that
   matters on a low-cost hosting plan.
 
 ## How it flows
@@ -120,6 +126,9 @@ search-and-sort bar sitting above two scrollable panels of small tiles.
 - [ ] Search for a name that belongs to someone NOT currently signed in
       (even if they are a known member): the search shows no results,
       since the wall only ever lists people currently present.
+- [ ] While a mentoring session runs anywhere, turn on "Mentoring first":
+      mentoring people move to the top of each panel and the sort still
+      applies inside each group.
 - [ ] Cover the tile's photo path with a broken link (or wait for one to
       expire): the tile falls back to initials instead of a broken image.
 

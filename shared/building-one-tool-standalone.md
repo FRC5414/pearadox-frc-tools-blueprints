@@ -1,6 +1,6 @@
 # Building one tool without the portal
 
-Six of the seven tools were built to lean on the portal for sign-in, the
+Most of the tools were built to lean on the portal for sign-in, the
 roster, permissions, standing, and the event registry. You do not have to
 build the portal to have one of them. This file says what each tool borrows
 and what to tell your AI to replace it with.
